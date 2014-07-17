@@ -1,10 +1,10 @@
-= <span class="mw-headline" id="Feature_Description">Feature Description</span> =
+= Feature Description =
 
 <span class="mw-headline">Cell level authorization provides the ability to control visibility of individual rows and/or cell values accessible to different groups of users.&nbsp;</span>Cell level Access Control using Tags to controll the data visibility using the existing Access Controller coprocessor,&nbsp;this feature has been enabled in hbase 0.98.4.&nbsp;
 
 
 
-= <span class="mw-headline" id="Prerequisites">Prerequisites</span> =
+= Prerequisites =
 
 <span style="color: rgb(0, 0, 0); font-family: sans-serif; font-size: 13px; line-height: 19.049999237060547px;">Before using the feature, we should provide HBase with some extra configurations.</span>
 
