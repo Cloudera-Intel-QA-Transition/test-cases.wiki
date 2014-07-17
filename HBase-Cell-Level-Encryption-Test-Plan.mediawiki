@@ -1,0 +1,583 @@
+= Feature Description =
+
+HBase Cell Level Encryption is a feature that provides a mechanism to encrypt/decrypt HBase Cell. Also, it provides mechanisms to protect users' secrets such as keys. Please note that the feature is mainly implemented at client side. So, it should be able to co-work with 'HBase Transparent Encryption' perfectly. Besides, the cell data should be encrypted/decrypted at the client side.&nbsp;
+
+To users, the feature only provides API. Inserting/Searching data are not transparent to end users, they should use specific [https://raw.github.com/intel-hadoop/hbase-rhino/d26f2ea/src/main/java/org/apache/hadoop/hbase/client/EncryptedHTable.java APIs].
+
+
+
+== Feature Limitations ==
+
+*Key store is the only key provider for the feature.
+*Key store is&nbsp;<span id="tran_1_3">unprotected by any extra mechanisms.</span>
+*Only AES is supported.
+
+
+
+= Prerequisites =
+
+Before using the feature, we should provide HBase with some extra configurations.
+
+
+
+== Master Key Related Configurations ==
+
+Encryption keys are the secret used to encrypt users' data. Keys are stored in JKS/JCEKS.
+
+
+
+=== Configure Key Provider ===
+
+Key provider is a mechanism to provide master key. Currently, all the master keys are stored in JKS or JCEKS.
+
+<source lang="xml"><property>
+ <name>hbase.client.crypto.keyprovider</name>
+ <value>org.apache.hadoop.io.crypto.KeyStoreKeyProvider</value>
+</property></source>
+
+
+
+=== Specify Key Store Related Configurations ===
+
+We need to provide HBase with JKS location, key store type and key store password.
+
+<source lang="xml"><property>
+ <name>hbase.client.crypto.keyprovider.parameters</name>
+ <value><![CDATA[keyStoreUrl=file:///path/to/hbase/client/conf/hbase.jks&keyStoreType=JCEKS&password=password]]></value>
+</property></source>
+
+Note that,&nbsp; XML characters in the value should be escaped, so that the string value can be used as simple text in hbase-site.xml：
+
+*& -> &amp;
+
+e.g.&nbsp;keyStoreUrl=file:///tmp/hbase_cell.keystore&amp;keyStoreType=JCEKS&amp;password=123456
+
+
+
+=== Specify User-Table-Key Mappings ===
+
+We should define a s<span id="tran_1_7">tatute to tell HBase how to use keys&nbsp;</span><span id="tran_5_5">explicitly. The master key is a table-level key. That means each HBase user can specify a master key for a table. The master key should be used by the user who specified key only.&nbsp;</span>
+
+<source lang="xml"><property>
+ <name>hbase.crypto.user.key.mapping</name>
+ <value>%t-%u</value>
+</property></source>
+
+%t&nbsp;represents table name and&nbsp;%u means user name. E.g. According to the above statute, if user A wants to specify his/her master key for table B. The key alias must be B-A.
+
+
+
+== How to Generate Key Store & Keys ==
+
+You can use Java key store tool to generate your keystore.
+
+E.g. Create a JCEKS whose password is 123456 and &nbsp;import a key named B-A to the keystore.
+
+<source lang="">keytool -keystore /path/to/hbase/client/conf/keystore.jks \
+ -storetype jceks -storepass 123456 \
+ -genseckey -keyalg AES -keysize 256 \
+ -alias B-A</source>
+
+
+
+= Test Scenarios =
+
+== Construct EncryptedHTable ==
+
+[https://raw.github.com/intel-hadoop/hbase-rhino/d26f2ea/src/main/java/org/apache/hadoop/hbase/client/EncryptedHTable.java EncryptedHTable] is the user programming interface just like HTable. It provides extra mechenism for encryption. There are 4 approaches to&nbsp;<span id="tran_2_6">instantiate it.</span>
+
+=== Instantiate EncryptedHTable with Table name and Configuration ===
+
+Approach 1
+
+<source lang="java">EncryptedHTable htable = new EncryptedHTable(TestContext.HBASE_CONF, Bytes.toBytes(TEST_TBL_1));</source>
+
+
+
+Approach 2
+
+<source lang="java">EncryptedHTable htable = new EncryptedHTable(TestContext.HBASE_CONF, Bytes.toBytes(TEST_TBL_1), POOL);</source>
+
+
+
+=== Instantiate EncryptedHTable with a Thread Pool ===
+
+Create a simple thread pool first, then, instantiate EncryptedHTable
+
+<source lang="java">private static final ExecutorService POOL = Executors.newCachedThreadPool();</source>
+
+
+
+Approach 1
+
+<source lang="java">EncryptedHTable htable = new EncryptedHTable(TestContext.HBASE_CONF, Bytes.toBytes("tbl_1"), POOL);</source>
+
+
+
+Approach 2
+
+<source lang="java">HConnection hConn = HConnectionManager.createConnection(TestContext.HBASE_CONF);
+EncryptedHTable htable = new EncryptedHTable(Bytes.toBytes("tbl_1"), hConn, POOL);</source>
+
+
+
+== EncryptedHTableFactory ==
+
+The feature provides a factory to instantiate and release EncryptedHTables.
+
+=== Instaniate EncryptedHTable ===
+
+<source lang="java">EncryptedHTableFactory factory = new EncryptedHTableFactory();
+HTableInterface htable = factory.createHTableInterface(TestContext.HBASE_CONF, Bytes.toByte("tbl_1"));</source>
+
+
+
+=== Release EncryptedHTable ===
+
+<source lang="java">factory.releaseHTableInterface(Bytes.toByte("tbl_1"));</source>
+
+
+
+== DML ==
+
+=== Write encrypted data ===
+
+*'''Write single record:'''
+
+Write normal data
+
+<source lang="java">final Configuration conf = HBaseConfiguration.create(TestContext.HBASE_CONF);
+final byte[] data = Bytes.toBytes("value");
+EncryptedHTable htable = new EncryptedHTable(conf, TEST_TBL_1);
+final byte[] rowKey = Bytes.toBytes(UUID.randomUUID().toString());
+htable.put(new Put(rowKey).add(TEST_TBL_1_CF1, TEST_TBL_1_QUALIFIER1, data));
+htable.close();</source>&nbsp;
+
+
+
+Write data twice
+
+the previous data will be overwritten
+
+<source lang="java">final Configuration conf = HBaseConfiguration.create(TestContext.HBASE_CONF);
+final byte[] data = Bytes.toBytes("value");
+final byte[] data2 = Bytes.toBytes("value2");
+EncryptedHTable htable = new EncryptedHTable(conf, TEST_TBL_1);
+final byte[] rowKey = Bytes.toBytes(UUID.randomUUID().toString());
+htable.put(new Put(rowKey).add(TEST_TBL_1_CF1, TEST_TBL_1_QUALIFIER1, data));
+htable.put(new Put(rowKey).add(TEST_TBL_1_CF1, TEST_TBL_1_QUALIFIER1, data2));
+htable.close();</source>
+
+
+
+Write big data
+
+<source lang="java">Configuration conf = HBaseConfiguration.create(TestContext.HBASE_CONF);
+final byte[] data = Bytes.toBytes("qwertyuiopasdfghjklzxcvbnm1234567890qwertyuiop[]asdfgh"
++ "jkl;'zxcvbnm,.1234567890-=qwertyuiopasdfghjklzxcvbnm1234567890qwertyuiop[]asdfgh"
++ "jkl;'zxcvbnm,.1234567890-=qwertyuiopasdfghjklzxcvbnm1234567890qwertyuiop[]asdfgh"
++ "jkl;'zxcvbnm,.1234567890-=qwertyuiopasdfghjklzxcvbnm1234567890qwertyuiop[]asdfgh"
++ "jkl;'zxcvbnm,.1234567890-=qwertyuiopasdfghjklzxcvbnm1234567890qwertyuiop[]asdfgh"
++ "jkl;'zxcvbnm,.1234567890-=qwertyuiopasdfghjklzxcvbnm1234567890qwertyuiop[]asdfgh"
++ "jkl;'zxcvbnm,.1234567890-=" + 23454801);
+htable = new EncryptedHTable(conf, TEST_TBL_1);
+byte[] rowId = Bytes.toBytes(UUID.randomUUID().toString());
+htable.put(new Put(rowId).add(TEST_TBL_1_CF1, TEST_TBL_1_QUALIFIER1, data));</source>
+
+
+
+Write empty data
+
+will get empty data when get the value
+
+<source lang="java">final Configuration conf = HBaseConfiguration.create(TestContext.HBASE_CONF);
+final byte[] data = Bytes.toBytes("");
+EncryptedHTable htable = new EncryptedHTable(conf, TEST_TBL_1);
+final byte[] rowKey = Bytes.toBytes(UUID.randomUUID().toString());
+htable.put(new Put(rowKey).add(TEST_TBL_1_CF1, TEST_TBL_1_QUALIFIER1, data));
+htable.close();</source>&nbsp;
+
+
+
+Write null data
+
+will get null when get the value
+
+<source lang="java">final Configuration conf = HBaseConfiguration.create(TestContext.HBASE_CONF);
+final byte[] data = null;
+EncryptedHTable htable = new EncryptedHTable(conf, TEST_TBL_1);
+final byte[] rowKey = Bytes.toBytes(UUID.randomUUID().toString());
+htable.put(new Put(rowKey).add(TEST_TBL_1_CF1, TEST_TBL_1_QUALIFIER1, data));
+htable.close();</source>
+
+
+
+*'''Write multiple records:'''
+
+<source lang="java">final Configuration conf = HBaseConfiguration.create(TestContext.HBASE_CONF);
+EncryptedHTable htable = new EncryptedHTable(conf, TEST_TBL_1);
+Puts puts = HBaseUtils.generatePut(10, TEST_TBL_1_CF2, TEST_TBL_1_QUALIFIER1);
+htable.put(puts.puts);</source>&nbsp;
+
+*'''Check and write:'''
+
+Atomically checks if a row/family/qualifier value matches the expected value. If it does, it adds the put.&nbsp; If the passed value is null, the check is for the lack of column.
+
+Check is passed and write a new data
+
+<source lang="java">Configuration conf = HBaseConfiguration.create(TestContext.HBASE_CONF);
+EncryptedHTable htable = new EncryptedHTable(conf, TEST_TBL_1);
+final byte[] data = Bytes.toBytes("value");
+final byte[] data2 = Bytes.toBytes("value2");
+htable.addFamily(TEST_TBL_1_CF2);
+byte[] rowId = Bytes.toBytes(UUID.randomUUID().toString());
+htable.put(new Put(rowId).add(TEST_TBL_1_CF1,TEST_TBL_1_QUALIFIER1, data));
+if (!htable.checkAndPut(rowId, TEST_TBL_1_CF1, TEST_TBL_1_QUALIFIER1, data,
+new Put(rowId).add(TEST_TBL_1_CF1, TEST_TBL_1_QUALIFIER1, data2))) {
+throw new RuntimeException("Check failed!");}</source>
+
+Check is not passed and won't write a new data
+
+<source lang="java">Configuration conf = HBaseConfiguration.create(TestContext.HBASE_CONF);
+EncryptedHTable htable = new EncryptedHTable(conf, TEST_TBL_1);
+final byte[] data = Bytes.toBytes("value");
+final byte[] data2 = Bytes.toBytes("value2");
+htable.addFamily(TEST_TBL_1_CF2);
+byte[] rowId = Bytes.toBytes(UUID.randomUUID().toString());
+htable.put(new Put(rowId).add(TEST_TBL_1_CF1,TEST_TBL_1_QUALIFIER1, data));
+if (htable.checkAndPut(rowId, TEST_TBL_1_CF1, TEST_TBL_1_QUALIFIER1, data2, new Put(rowId).add(
+TEST_TBL_1_CF1, TEST_TBL_1_QUALIFIER1, data2))) {throw new RuntimeException("Check failed!");}</source>&nbsp;
+
+Check will also be failed if there's no data
+
+<source lang="java">Configuration conf = HBaseConfiguration.create(TestContext.HBASE_CONF);
+final byte[] data = Bytes.toBytes("value");
+final byte[] data2 = Bytes.toBytes("value2");
+htable = new EncryptedHTable(conf, TEST_TBL_1);
+htable.addFamily(TEST_TBL_1_CF2);
+byte[] rowId = Bytes.toBytes(UUID.randomUUID().toString());
+if (htable.checkAndPut(rowId, TEST_TBL_1_CF1, TEST_TBL_1_QUALIFIER1, data, new Put(rowId).add(
+TEST_TBL_1_CF1, TEST_TBL_1_QUALIFIER1, data2))) {
+throw new RuntimeException("Check failed!");}</source>
+
+*'''Write by mutateRow:'''
+
+Performs multiple mutations atomically on a single row.
+
+<source lang="java">Configuration conf = HBaseConfiguration.create(TestContext.HBASE_CONF);
+EncryptedHTable htable = new EncryptedHTable(conf, TEST_TBL_1);
+byte[] rowId = Bytes.toBytes(UUID.randomUUID().toString());
+RowMutations rmadd = new RowMutations(rowId);
+rmadd.add(new Put(rowId).add(TEST_TBL_1_CF1, TEST_TBL_1_QUALIFIER1, data));
+rmadd.add(new Put(rowId).add(TEST_TBL_1_CF1, TEST_TBL_1_QUALIFIER2, data));
+htable.mutateRow(rmadd);</source>
+
+=== Edit encrypted data: ===
+
+*'''Increase the value'''
+
+Increments one or more columns within a single row.&nbsp; The amount to increment the cell can be either positive or negative.&nbsp; If overflow the maximun value, it will cycle to the minimun value(example: 9223372036854775807 + 1 = -9223372036854775808).
+
+Increment one or more columns within a single row
+
+<source lang="java">Configuration conf = HBaseConfiguration.create(TestContext.HBASE_CONF);
+EncryptedHTable htable = new EncryptedHTable(conf, TEST_TBL_1);
+final byte[] data = Bytes.toBytes(123L);
+final byte[] result = Bytes.toBytes(124L);
+htable.addFamily(TEST_TBL_1_CF2);
+byte[] rowId = Bytes.toBytes(UUID.randomUUID().toString());
+htable.put(new Put(rowId).add(TEST_TBL_1_CF1,TEST_TBL_1_QUALIFIER1, data));
+htable.increment(new Increment(rowId).addColumn(TEST_TBL_1_CF1, TEST_TBL_1_QUALIFIER1,1));</source>
+
+
+
+Increment a column value
+
+<source lang="java">Configuration conf = HBaseConfiguration.create(TestContext.HBASE_CONF);
+EncryptedHTable htable = new EncryptedHTable(conf, TEST_TBL_1);
+final byte[] data = Bytes.toBytes(123L);
+final byte[] result = Bytes.toBytes(124L);
+htable.addFamily(TEST_TBL_1_CF2);
+byte[] rowId = Bytes.toBytes(UUID.randomUUID().toString());
+htable.put(new Put(rowId).add(TEST_TBL_1_CF1,TEST_TBL_1_QUALIFIER1, data));
+htable.incrementColumnValue(rowId, TEST_TBL_1_CF1, TEST_TBL_1_QUALIFIER1, 1);</source>&nbsp;
+
+
+
+Increment a negative amount
+
+<source lang="java">Configuration conf = HBaseConfiguration.create(TestContext.HBASE_CONF);
+final byte[] data = Bytes.toBytes(123L);
+final byte[] result = Bytes.toBytes(-1L);
+htable = new EncryptedHTable(conf, TEST_TBL_1);
+htable.addFamily(TEST_TBL_1_CF2);
+byte[] rowId = Bytes.toBytes(UUID.randomUUID().toString());
+htable.put(new Put(rowId).add(TEST_TBL_1_CF1, TEST_TBL_1_QUALIFIER1, data));
+htable.incrementColumnValue(rowId, TEST_TBL_1_CF1, TEST_TBL_1_QUALIFIER1, -124);</source>
+
+
+
+Overflow when increment
+
+<source lang="java">Configuration conf = HBaseConfiguration.create(TestContext.HBASE_CONF);
+final byte[] data = Bytes.toBytes(9223372036854775807L);
+final byte[] result = Bytes.toBytes(-9223372036854775808L);
+htable = new EncryptedHTable(conf, TEST_TBL_1);
+htable.addFamily(TEST_TBL_1_CF2);
+byte[] rowId = Bytes.toBytes(UUID.randomUUID().toString());
+htable.put(new Put(rowId).add(TEST_TBL_1_CF1, TEST_TBL_1_QUALIFIER1, data));
+htable.incrementColumnValue(rowId, TEST_TBL_1_CF1, TEST_TBL_1_QUALIFIER1, 1);</source>
+
+
+
+Increment a column value and write logs
+
+<source lang="java">Configuration conf = HBaseConfiguration.create(TestContext.HBASE_CONF);
+EncryptedHTable htable = new EncryptedHTable(conf, TEST_TBL_1);
+final byte[] data = Bytes.toBytes(123L);
+final byte[] result = Bytes.toBytes(124L);
+htable.addFamily(TEST_TBL_1_CF2);
+byte[] rowId = Bytes.toBytes(UUID.randomUUID().toString());
+htable.put(new Put(rowId).add(TEST_TBL_1_CF1,TEST_TBL_1_QUALIFIER1, data));
+htable.incrementColumnValue(rowId, TEST_TBL_1_CF1, TEST_TBL_1_QUALIFIER1, 1, true);</source>
+
+*'''Append the string'''
+
+Appends values to one or more columns within a single row.
+
+<source lang="java">Configuration conf = HBaseConfiguration.create(TestContext.HBASE_CONF);
+EncryptedHTable htable = new EncryptedHTable(conf, TEST_TBL_1);
+final byte[] data = Bytes.toBytes("a");
+final byte[] data2 = Bytes.toBytes("b");
+htable = new EncryptedHTable(conf, TEST_TBL_1);
+htable.addFamily(TEST_TBL_1_CF2);
+byte[] rowId = Bytes.toBytes(UUID.randomUUID().toString());
+htable.put(new Put(rowId).add(TEST_TBL_1_CF1,TEST_TBL_1_QUALIFIER1, data));
+htable.append(new Append(rowId).add(TEST_TBL_1_CF1,TEST_TBL_1_QUALIFIER1, data2));</source>&nbsp;
+
+If append null, nothing will be done
+
+<source lang="java">Configuration conf = HBaseConfiguration.create(TestContext.HBASE_CONF);
+EncryptedHTable htable = new EncryptedHTable(conf, TEST_TBL_1);
+final byte[] data = Bytes.toBytes("a");
+final byte[] data2 = null;
+htable = new EncryptedHTable(conf, TEST_TBL_1);
+htable.addFamily(TEST_TBL_1_CF2);
+byte[] rowId = Bytes.toBytes(UUID.randomUUID().toString());
+htable.put(new Put(rowId).add(TEST_TBL_1_CF1,TEST_TBL_1_QUALIFIER1, data));
+htable.append(new Append(rowId).add(TEST_TBL_1_CF1,TEST_TBL_1_QUALIFIER1, data2));</source>
+
+=== Read encrypted data ===
+
+*'''Read data by Get:'''
+
+<source lang="java">byte[] rs = htable.get(new Get(rowKey)).getValue(TEST_TBL_1_CF1,TEST_TBL_1_QUALIFIER1);</source>
+
+=== Scan encrypted data ===
+
+*'''Scan by&nbsp;given family and column:'''
+
+<source lang="java">Configuration conf = HBaseConfiguration.create(TestContext.HBASE_CONF);
+EncryptedHTable htable = new EncryptedHTable(conf, TEST_TBL_1);
+ResultScanner scanner = htable.getScanner(TEST_TBL_1_CF2,TEST_TBL_1_QUALIFIER1);</source>&nbsp;
+
+*'''Scan by&nbsp;given family:'''
+
+<source lang="java">Configuration conf = HBaseConfiguration.create(TestContext.HBASE_CONF);
+EncryptedHTable htable = new EncryptedHTable(conf, TEST_TBL_1);
+ResultScanner scanner = htable.getScanner(TEST_TBL_1_CF2);</source>
+
+*'''Scan by specified object:'''
+
+<source lang="java">Configuration conf = HBaseConfiguration.create(TestContext.HBASE_CONF);
+EncryptedHTable htable = new EncryptedHTable(conf, TEST_TBL_1);
+Scan scan = new Scan();
+scan.setMaxVersions(1);
+scan.addColumn(TEST_TBL_1_CF2, TEST_TBL_1_QUALIFIER1);
+ResultScanner scanner = htable.getScanner(scan);
+Iterator<Result> it = scanner.iterator();
+while (it.hasNext()) {
+Result rs = it.next();
+if (!IDS.contains(Bytes.toString(rs.getRow()))) {
+assertTrue("Test result is out of the expected data.",false);}
+else {KeyValue[] kvs = rs.raw();
+for (KeyValue kv : kvs) {
+if (Bytes.equals(Bytes.toBytes("value"), kv.getValue())) {
+assertTrue("Unexpected test result.", false);}}}}</source>&nbsp;
+
+nonexistent data won't be scanned
+
+<source lang="java">Configuration conf = HBaseConfiguration.create(TestContext.HBASE_CONF);
+EncryptedHTable htable = new EncryptedHTable(conf, TEST_TBL_1);
+Scan scan = new Scan();
+scan.setMaxVersions(1);
+scan.addColumn(TEST_TBL_1_CF2, TEST_TBL_1_QUALIFIER1);
+ResultScanner scanner = htable.getScanner(scan);
+Iterator<Result> it = scanner.iterator();
+while (it.hasNext()) {
+Result rs = it.next();
+if (!IDS.contains(Bytes.toString(rs.getRow()))) {
+assertTrue("Test result is out of the expected data.",false);}
+else {KeyValue[] kvs = rs.raw();
+for (KeyValue kv : kvs) {
+if (Bytes.equals(Bytes.toBytes("value123"), kv.getValue())) {
+assertTrue("Unexpected test result.", false);}}}}</source>
+
+*'''Scan and return row:'''
+
+<source lang="java">Configuration conf = HBaseConfiguration.create(TestContext.HBASE_CONF);
+EncryptedHTable htable = new EncryptedHTable(conf, TEST_TBL_1);
+Result rs = htable.getRowOrBefore(Bytes.toBytes(rowId),TEST_TBL_1_CF2);
+if (!Bytes.equals(Bytes.toBytes("value"),rs.getValue(TEST_TBL_1_CF2, TEST_TBL_1_QUALIFIER1)))
+{throw new RuntimeException("Data is fetched & decrypted failed!");}</source>&nbsp;
+
+nonexistent data won't be scanned
+
+<source lang="java">Configuration conf = HBaseConfiguration.create(TestContext.HBASE_CONF);
+EncryptedHTable htable = new EncryptedHTable(conf, TEST_TBL_1);
+Result rs = htable.getRowOrBefore(Bytes.toBytes(rowId),TEST_TBL_1_CF2);
+if (!Bytes.equals(Bytes.toBytes("value123"),rs.getValue(TEST_TBL_1_CF2, TEST_TBL_1_QUALIFIER1)))
+{throw new RuntimeException("Data is fetched & decrypted failed!");}</source>
+
+=== Delete encrypted data ===
+
+*'''Check and delete:'''
+
+Atomically checks if a row/family/qualifier value matches the expected value. If it does, it adds the delete.&nbsp; If the passed value is null, the&nbsp;check is for the lack of column.
+
+Check is passed and delete the data
+
+<source lang="java">Configuration conf = HBaseConfiguration.create(TestContext.HBASE_CONF);
+EncryptedHTable htable = new EncryptedHTable(conf, TEST_TBL_1);
+htable.addFamily(TEST_TBL_1_CF2);
+byte[] rowId = Bytes.toBytes(UUID.randomUUID().toString());
+htable.put(new Put(rowId).add(TEST_TBL_1_CF1,TEST_TBL_1_QUALIFIER1, data));
+if (!htable.checkAndDelete(rowId, TEST_TBL_1_CF1, TEST_TBL_1_QUALIFIER1, data,
+new Delete(rowId).deleteColumn(TEST_TBL_1_CF1, TEST_TBL_1_QUALIFIER1))) {
+throw new RuntimeException("Check failed!");}</source>&nbsp;
+
+
+
+Check is not passed and won't delete the data
+
+<source lang="java">Configuration conf = HBaseConfiguration.create(TestContext.HBASE_CONF);
+final byte[] data = Bytes.toBytes("value");
+final byte[] data2 = Bytes.toBytes("value2");
+htable = new EncryptedHTable(conf, TEST_TBL_1);
+htable.addFamily(TEST_TBL_1_CF2);
+byte[] rowId = Bytes.toBytes(UUID.randomUUID().toString());
+htable.put(new Put(rowId).add(TEST_TBL_1_CF1, TEST_TBL_1_QUALIFIER1, data));
+if (htable.checkAndDelete(rowId, TEST_TBL_1_CF1, TEST_TBL_1_QUALIFIER1, data2,
+new Delete(rowId).deleteColumn(TEST_TBL_1_CF1, TEST_TBL_1_QUALIFIER1))) {
+throw new RuntimeException("Check failed!");}</source>
+
+*'''Delete by mutateRow:'''
+
+Performs multiple mutations atomically on a single row.
+
+<source lang="java">Configuration conf = HBaseConfiguration.create(TestContext.HBASE_CONF);
+EncryptedHTable htable = new EncryptedHTable(conf, TEST_TBL_1);
+byte[] rowId = Bytes.toBytes(UUID.randomUUID().toString());
+RowMutations rmdelete = new RowMutations(rowId);
+rmdelete.add(new Delete(rowId).deleteColumn(TEST_TBL_1_CF1, TEST_TBL_1_QUALIFIER1));
+rmdelete.add(new Delete(rowId).deleteColumn(TEST_TBL_1_CF1, TEST_TBL_1_QUALIFIER2));
+htable.mutateRow(rmdelete);</source>&nbsp;
+
+=== Batch operate&nbsp; ===
+
+Method that does a batch call on Deletes, Gets, Puts, Increments, Appends and RowMutations.
+
+<source lang="java">Configuration conf = HBaseConfiguration.create(TestContext.HBASE_CONF);
+final byte[] data1 = Bytes.toBytes("a");
+final byte[] data2 = Bytes.toBytes("b");
+final byte[] data3 = Bytes.toBytes(2L);
+final byte[] data4 = Bytes.toBytes(3L);
+final byte[] data = Bytes.toBytes("ab");
+htable = new EncryptedHTable(conf, TEST_TBL_1);
+byte[] rowId = Bytes.toBytes(UUID.randomUUID().toString());
+byte[] rowId2 = Bytes.toBytes(UUID.randomUUID().toString());
+byte[] rowId3 = Bytes.toBytes(UUID.randomUUID().toString());
+htable.addFamily(TEST_TBL_1_CF2);
+htable.put(new Put(rowId).add(TEST_TBL_1_CF1, TEST_TBL_1_QUALIFIER1, data1));
+htable.put(new Put(rowId3).add(TEST_TBL_1_CF1, TEST_TBL_1_QUALIFIER1, data3));
+List<Row> action = new ArrayList<Row>();
+Put put = new Put(rowId2).add(TEST_TBL_1_CF1, TEST_TBL_1_QUALIFIER1, data1);
+action.add(put);
+Append append = new Append(rowId).add(TEST_TBL_1_CF1, TEST_TBL_1_QUALIFIER1, data2);
+action.add(append);
+Increment increment = new Increment(rowId3).addColumn( TEST_TBL_1_CF1, TEST_TBL_1_QUALIFIER1, 1);
+action.add(increment);
+Get get = new Get(rowId).addColumn(TEST_TBL_1_CF1, TEST_TBL_1_QUALIFIER1);
+action.add(get);
+htable.batch(action);</source>
+
+== Edit Column Family ==
+
+=== Add Column Family ===
+
+<source lang="java">Configuration conf = HBaseConfiguration.create(TestContext.HBASE_CONF);
+EncryptedHTable htable = new EncryptedHTable(conf, TEST_TBL_1);
+htable.addFamily(Bytes.toBytes("cf1"));
+Collection<byte[]> family = htable.getFamilySet();</source>&nbsp;
+
+Add&nbsp; a family twice
+
+When add a family already in the familyset, action is allowed but nothing will be done.
+
+<source lang="java">Configuration conf = HBaseConfiguration.create(TestContext.HBASE_CONF);
+EncryptedHTable htable = new EncryptedHTable(conf, TEST_TBL_1);
+htable.addFamily(Bytes.toBytes("cf1"));
+htable.addFamily(Bytes.toBytes("cf1"));
+Collection<byte[]> family = htable.getFamilySet();</source>
+
+=== Remove Column Family ===
+
+<source lang="java">Configuration conf = HBaseConfiguration.create(TestContext.HBASE_CONF);
+EncryptedHTable htable = new EncryptedHTable(conf, TEST_TBL_1);
+htable.removeFamily(Bytes.toBytes("cf1"));
+Collection<byte[]> family = htable.getFamilySet();</source>&nbsp;
+
+Remove&nbsp; a family twice
+
+When&nbsp;remove a family&nbsp;not in the familyset, action is allowed but nothing will be done.
+
+<source lang="java">Configuration conf = HBaseConfiguration.create(TestContext.HBASE_CONF);
+EncryptedHTable htable = new EncryptedHTable(conf, TEST_TBL_1);
+htable.removeFamily(Bytes.toBytes("cf1"));
+htable.removeFamily(Bytes.toBytes("cf1"));
+Collection<byte[]> family = htable.getFamilySet();</source>
+
+=== Set Column Family ===
+
+<source lang="java">Configuration conf = HBaseConfiguration.create(TestContext.HBASE_CONF);
+EncryptedHTable htable = new EncryptedHTable(conf, TEST_TBL_1);
+List<byte[]> family = new ArrayList<byte[]>();
+family.add(TEST_TBL_1_CF1);
+family.add(TEST_TBL_1_CF2);
+htable.setFamilySet(family);</source>&nbsp;
+
+=== Get Column Family ===
+
+<source lang="java">family = htable.getFamilySet();</source>&nbsp;&nbsp;
+
+
+
+= Test Driver Guide =
+
+== Prerequisites ==
+
+Please configure hbase client crypto related configurations before running test cases. The keystore named hbase-cell.keystore has been put in resource dir of the test driver. The password of keystore is 123456 and store type is JCEKS.
+
+
+
+== Download ==
+
+<source lang="">svn co https://sh-ssvn.sh.intel.com/ssg_repos/svn_hadoop/hadoop/hadoop/QA/Basic_feature_test/trunk/hbase-encryption-cell/</source>
+
+
+
+== Execution ==
+
+Please execute the test driver with user root.
+
+<source lang="">ant runner</source>
