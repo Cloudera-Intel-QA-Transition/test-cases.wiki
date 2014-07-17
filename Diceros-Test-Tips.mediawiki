@@ -110,9 +110,9 @@ You can specify test scope via editing conf/whack-cases.xml.
 
 sh bin/run.sh
 
-= <span style="font-family: verdana, geneva, sans-serif;">Get started with performance test</span> =
+= Get started with performance test =
 
-== <font face="verdana, geneva, sans-serif">Overview</font> ==
+== Overview ==
 
 <font face="verdana, geneva, sans-serif">We use&nbsp;</font>'''microbenchmarks.jar''', a tool accepting different parameters and thus test different models of diceros. Such parameters include Encryption/Decryption, data unit size,&nbsp;Encryption/Decryption model(e.g. AES/CBC/NoPadding), Security provider(e.g. SunJCE, DC). A typical test command is&nbsp;:
 
