@@ -15,7 +15,7 @@
 | HBase 0.98 Cell-based Authorization
 | Andrew
 | Zhu, Bin / Yuyun<br/>
-| [https://bigdata-wiki.ic.intel.com:8444/wiki/index.php/Cell_Level_Authorization_of_HBase_TestPlan Test Plan]
+| [[HBase-Cell-Level-Authorization-Test-Plan | Test Plan]]
 | 
 Discussing the test scope with Andrew.
 
