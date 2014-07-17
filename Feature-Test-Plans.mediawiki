@@ -113,7 +113,7 @@ Test plan in progress
 | Diceros
 | Fu, Dian
 | Yao, Yi / Yuyun / Ni, Weiming<br/>
-| [https://bigdata-wiki.ic.intel.com:8444/wiki/QA%20Diceros Test Plan]<br/>
+| [[Diceros-Test-Plan | Test Plan]]<br/>
 | 
 Test plan, cases, drivers are ready.
 
