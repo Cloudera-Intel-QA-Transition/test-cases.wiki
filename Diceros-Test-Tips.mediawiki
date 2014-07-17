@@ -1,0 +1,160 @@
+= AES-NI Relating Tips =
+
+=== How to see if your CPU supports AES-NI? ===
+
+Check the output of "cat /proc/cpuinfo | grep aes | wc -l" , the output value should be larger than 0 if your CPU suports AES-NI.
+
+*For a list of Intel processors that support the AES-NI engine, refer to: Intel's [http://ark.intel.com/search/advanced/?s=t&AESTech=true ARK].
+
+
+
+=== How to know whether AES-NI is enabled or not? ===
+
+[http://www.etallen.com/cpuid/ CPUID&nbsp;] tool can be used to make accurate determination. Check the output of 'cpuid | grep "AES instruction"'. All the outputs should be 'AES instruction&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; = true'.
+
+
+
+=== How to see if OpenSSL supports AES-NI run openssl engine ===
+
+openssl engine
+
+*Direct support in V1.0 (experimental version)
+
+0.9.8k or later via patch
+
+
+
+=== How to see your JDK supports AES-NI ===
+
+java -XX:+PrintFlagsFinal -version | find "UseAES"
+
+If supporting AES-NI:
+
+----
+<pre style="" class="lang-java prettyprint prettyprinted">&nbsp;&nbsp;&nbsp;&nbsp; bool UseAES&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; = true&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; {product}
+&nbsp;&nbsp;&nbsp;&nbsp; bool UseAESIntrinsics&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; = true&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; {product}</pre>
+----
+
+If not supporting AES-NI:
+
+----
+<pre style="" class="lang-java prettyprint prettyprinted">&nbsp;&nbsp;&nbsp;&nbsp; bool UseAES&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; = false&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; {product}
+&nbsp;&nbsp;&nbsp;&nbsp; bool UseAESIntrinsics&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; = false&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; {product}</pre>
+----
+
+
+
+=== How to enable/disable AES-NI for OpenSSL ===
+
+Disable aes-ni:
+
+----
+
+export OPENSSL_ia32cap=~0x200000200000000
+
+----
+
+Enable aes-ni:
+
+----
+
+unset&nbsp; OPENSSL_ia32cap
+
+----
+
+
+
+= RNG Relating Tips =
+
+=== How to see if your CPU supports RNG? ===
+
+&nbsp;Check the output of "cat /proc/cpuinfo | grep rdrand | wc -l" , the output value should be larger than 0 if your CPU suports AES-NI.
+
+
+
+= Get Started with Functional Test =
+
+== Environment Preparation ==
+
+Please refer to [https://github.com/intel-hadoop/diceros README.md] for details. You can use bin/install_openssl.sh to upgrade your openssl to 1.0.1g.
+
+For static deploy mode, please copy libdiceros.so.1.2.0 to JDK_HOME/jre/lib/amd64
+
+
+
+== Download Test Driver ==
+
+Please access to&nbsp; samba server 'asip-repos.sh.intel.com' and fetch the binary from directory QA/security_test/diceros/x_y_z/whack-dist-1.0-SNAPSHOT-bin.zip. x_y_z is the diceros version.
+
+e.g. You can download Diceros-1.2.0 test driver from \\asip-repos.sh.intel.com\public\QA\security_test\diceros\1_2_0
+
+
+
+== Configure Test Driver ==
+
+=== JDK ===
+
+You can specify JDK used to test via 2 approaches. First, export JAVA_HOME=${YOUR_JDK_HOME_DIR}. Second, specify your JDK major version in conf/whack-env.sh. e.g. If your wanna test JDK7, please specify JAVA_MAJOR=7, then test driver will detect JDK home dir.
+
+=== Diceros Relating ===
+
+Please specify diceros home dir via export DICEROS_HOME=xxx.
+
+=== Test Scope ===
+
+You can specify test scope via editing conf/whack-cases.xml.
+
+
+
+== Execute test cases ==
+
+sh bin/run.sh
+
+= <span style="font-family: verdana, geneva, sans-serif;">Get started with performance test</span> =
+
+== <font face="verdana, geneva, sans-serif">Overview</font> ==
+
+<font face="verdana, geneva, sans-serif">We use&nbsp;</font>'''microbenchmarks.jar''', a tool accepting different parameters and thus test different models of diceros. Such parameters include Encryption/Decryption, data unit size,&nbsp;Encryption/Decryption model(e.g. AES/CBC/NoPadding), Security provider(e.g. SunJCE, DC). A typical test command is&nbsp;:
+
+'''''java -jar microbenchmarks.jar .*encryptPerfTest -wi 5 -i 15 -f 1 -p buffer_size=256 -p provider=SunJCE -p mode=AES/CTR/NoPadding -p directBuffer=true'''''
+
+This means&nbsp;: Do&nbsp;Encrypt Performance Test, using 256KB data unit size, mode is&nbsp;AES/CTR/NoPadding, and security provider is DC.
+
+To cover Encryption/Decrytion、Enable/Disable AES-NI、3 kindsof mode and different data unit size, there are in total 180 commands. So, we have a automated test script wrote in java.
+
+== Step by step Guide ==
+
+#Make sure your Runtime Environment has enabled diceros function, if you have any doubt about it, please refer to "Get Started with Functional Test"
+#Check out the source code and automated script from&nbsp;[https://sh-ssvn.sh.intel.com/ssg_repos/svn_hadoop/hadoop/hadoop/QA/security_test/BRANCH/auto_performance https://sh-ssvn.sh.intel.com/ssg_repos/svn_hadoop/hadoop/hadoop/QA/security_test/BRANCH/auto_performance].
+#run '''run.sh,&nbsp;'''the script will ask if you want AES-NI to be enabled, type 'y' or 'n'(default 'y').&nbsp;
+#After the execution is over, we will get a '''result.txt,'''which contains the throughput of each command in command text'''. '''If'''&nbsp;'''you'''&nbsp;'''type 'y', then the result cantains 12 lines, and each line contains 15 numbers. Line 1-6 is the result of encryption and 7-12 decryption. Each Line reflect to one module in the '''''diceros_perf_cmd.txt'''''. For example, the first line reflect to the first module&nbsp;'''Encryption, AES/CBC/NoPadding, ByteBuffer, DC&nbsp;''', and so forth. It is very convenience tp paste the result to excel. But if you type 'n', the result only contains 6 lines, and it reflects '''''to&nbsp;diceros_DC_withoutAESNI.txt.'''''
+
+If any problems occurs, please using one typical single command to get the error info, as the script will hide some message and just get the throughput of each command.
+
+= Problems and Solvings =
+
+== Conduct Diceros Test On SLES 11 ==
+
+=== Problem Description ===
+
+The default openssl version of SLES 11 is 0.9.8, this maybe a bit low for Diceros. So, we should rebuild Diceros native code and jar files on openssl 1.0.0 or higher. The BKM for the whole process is as follows.
+
+=== BKM ===
+
+#Make sure the SLES machine is connected to the corp public network. If the machine can't directly connect to the network by wire, but one of the machines in the LAN can, then we can configure NAT on that machine and let the gateway of the SLES node direct to the NAT machine. for more details please refer to [http://blog.csdn.net/hehenwm/article/details/37561127 http://blog.csdn.net/hehenwm/article/details/37561127&nbsp;]
+#Upload and decompression maven package， export MAVEN_HOME and JAVA_HOME, edit settings.xml both in '''conf '''and'''.m2 '''directories and add proxy settings.
+#install '''''gcc , gcc-c++, cmake,yasm''''' for the purpose of making diceros source code.
+#Download latest openssl package from official website. Upload the package and decompression. Configure,make, install. E.g., we installed the openssl to path '''/usr/local/openssl-1.0.1h'''
+#Get the diceros source from Github, and upload. Switch to the diceros root dir and using the following command to build package.&nbsp;
+<p style="text-align: center;">'''''mvn clean package -Dmaven.test.skip=true -Dcrypto.prefix=/usr/local/openssl-1.0.1h -Dcrypto.lib=/usr/local/openssl-1.0.1h/lib'''''</p><ol start="6">
+<li>''&nbsp;Register the diceros-1.2.0.jar to JVM by using:''</li>
+</ol>
+<p style="text-align: center;">'''''jarsigner -keystore jcakeystore -storepass jcapass321 target/diceros-1.2.0.jar jcadsakp'''''</p>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; you can require the&nbsp;'''''jcakeystore&nbsp;'''''file from Yao, yi.&nbsp;
+<ol start="7">
+<li>Create a softlink for&nbsp;'''''libcrypt.so.1''''', as the diceros requires library of an alias of&nbsp;'''''libcrypto.so.'''''</li>
+</ol>
+<p style="text-align: center;">'''''ln -s /usr/local/openssl-1.0.1h/lib/libcrypto.so /usr/local/openssl-1.0.1h/lib/libcrypt.so.1&nbsp;'''''</p><ol start="8">
+<li>Copy the native library and jar files that &nbsp;have been built to the right place. Before you start run the performance test, remember to '''''export LD_LIBRARY_PATH=/usr/local/openssl-1.0.1h/lib/.'''''</li>
+<li>Start the performance test.</li>
+</ol>
