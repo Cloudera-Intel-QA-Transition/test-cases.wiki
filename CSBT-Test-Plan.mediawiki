@@ -1,0 +1,3396 @@
+= <span class="mw-headline" id="CSBT.C2.A0Feature_Overview">CSBT&nbsp;Feature Overview</span> =
+
+== <span class="mw-headline" id="Feature_Description">Feature Description</span> ==
+
+The cross-site table extends the Apache HBase to make it well-suited for cross-datacenter and cross-regional deployments, providing the capabilities of creating and accessing HBase tables that are partitioned and backed-up over a number of distributed datacenters.<br/>The data in the cross-site table is a virtual table. It’s composed of several physical tables in the data centers, and the physical tables in the data centers are where the data are actually stored.<br/>The data in the virtual table are partitioned into different data centers by rules. Each data center could have peers for the data replication, which could improve the availability and disaster recovery.
+
+The current solution is a totally client-side solution. Try to implement the following.
+<ul style="/* insecure input */">
+<li>The basic functions should work well in the cross site table the same with HTable.</li>
+<li>Scan against the cross site table.</li>
+<li>Zookeeper HA. All the operations in the cross site table rely on the global zookeeper, it records all the clusters, cross site tables and hierarchy information. It’s very important to keep the HA of the global zookeeper.</li>
+<li>Failover&nbsp;</li>
+</ul>
+
+== <span class="mw-headline" id="High_Level_Design_Doc">Status Tracking</span> ==
+
+{| style="width: 1000px" border="1" cellpadding="1" cellspacing="1" width="857"
+|-
+! scope="row" bgcolor="#3399ff" | '''Category'''<br/>
+! scope="col" bgcolor="#3399ff" | '''Items'''<br/>
+! scope="col" bgcolor="#3399ff" | '''Description/Comment'''<br/>
+! scope="col" bgcolor="#3399ff" | '''Dead Line'''<br/>
+! scope="col" bgcolor="#3399ff" | '''Status'''<br/>
+|-
+! scope="row" | Test Env Setup<br/>
+| Basic VM Test Env (4 single node clusters, 1 global zookeeper)<br/>
+| 
+First trial for OpenSource HBase test env setup.
+
+Used for test driver development and basic functionality test
+
+| WW29.1<br/>
+| 100%<br/>
+|-
+! scope="row" | <br/>
+| Formal VM Test Env Setup ( 4 mult-nodes clusters, 5 nodes to compose a global zookeeper. )<br/>
+| Used for real CSBT functionality test, zookeeper HA test and failover test.&nbsp;<br/>
+| WW30.1<br/>
+| 0%<br/>
+|-
+! scope="row" | Functionality Test Driver<br/>
+| Prepare Test Driver for OpenSource HBase Test<br/>
+| 
+Develop HBase Test Driver based on old Self Load test, to enable Open Source HBase Test(remove IDH dependency)
+
+| WW29.2<br/>
+| 100%<br/>
+|-
+! scope="row" | <br/>
+| Test Report Generation Enhancement<br/>
+| TestNG/ReportNG integration with current JUnit4 test cases, to enhance test report generation.<br/>
+| WW30.2<br/>
+| 80%, need further enhancement along with test case dev.<br/>
+|-
+! scope="row" | Functionality Test Case Development/Enhancement<br/>
+| Old CSBT api test case porting (basic api cases)<br/>
+| 
+This is to review and reuse old CSBT api test case as much as possible
+
+| WW29.2<br/>
+| 100%<br/>
+|-
+! scope="row" | <br/>
+| Add new API cases for new added API<br/>
+| 
+7 new APIs are new added, 2 APIs have interfance change. Are some of them are hard to implement automation.&nbsp;
+
+&nbsp; (NOTE: for those hard to implement automation, will develop manual case as first step)
+
+| WW29.4<br/>
+| 100%<br/>
+|-
+! scope="row" | <br/>
+| compact' API test case enhancement<br/>
+| 
+Enhance&nbsp; test cases for 'compact' operation, to improve coverage
+
+| WW29.5<br/>
+| 0%<br/>
+|-
+! scope="row" | <br/>
+| create table test case enhancement<br/>
+| 
+Enhance all the create table test cases, to add real data write and read logic to ensure the correctness.
+
+| WW30.1.<br/>
+| 0%<br/>
+|-
+! scope="row" | <br/>
+| cluster hierarchy test case enhancement<br/>
+| 
+Add more CSBT API test cases into cluster hierarchy test, based on designing more typical cluster hierarchy.
+
+| WW30.2<br/>
+| 0%<br/>
+|-
+! scope="row" | <br/>
+| MapReduce over HBase test case enhancement<br/>
+| 
+Port MapReduce over HBase example cases into current test driver. Add more test cases to improve coverage.
+
+| WW30.5<br/>
+| 0%<br/>
+|-
+! scope="row" | Test Execution + Bug Report + Debug Support
+| CSBT API Test 1 (NONE compression)<br/>
+| 
+(auto test) &nbsp;Validate the CSBT basic functionality via CSBT API.&nbsp; 3 parts are included here:&nbsp;
+
+*CrossSiteHtable API cases ,
+*CrossSiteHBaseAdmin API cases
+*MapReduce Over HBase API cases.
+
+| WW31.1<br/>
+| 30%<br/>
+|-
+! scope="row" | <br/>
+| CSBT API Test 2 (SNAPPY compression)<br/>
+| 
+(auto test) Validate the CSBT basic functionality via CSBT API.&nbsp; 3 parts are included here: &nbsp;
+
+*CrossSiteHtable API cases ,&nbsp;
+*CrossSiteHBaseAdmin API cases
+*MapReduce Over HBase API cases.
+
+| WW31.2<br/>
+| 0%<br/>
+|-
+! scope="row" | <br/>
+| CSBT HBase Shell Test<br/>
+| 
+(manual test)
+
+Validate the CSBT basic functionality via HBase Shell
+
+| WW31.3<br/>
+| 0%<br/>
+|-
+! scope="row" | <br/>
+| Zookeeper HA Test<br/>
+| 
+(manual test)
+
+Validate the functionality for Zookeeper HA
+
+| WW31.4<br/>
+| 0%<br/>
+|-
+! scope="row" | <br/>
+| CSBT Failover Test<br/>
+| 
+(manual test)
+
+Validate the functionality for CSBT failover
+
+| WW31.4<br/>
+| 0%<br/>
+|}
+
+== <span class="mw-headline">Related Document</span> ==
+
+{| style="width: 800px;" border="1" cellpadding="1" cellspacing="1"
+|-
+! style="background-color: rgb(51, 153, 255);" scope="col" | Document<br/>
+! style="background-color: rgb(51, 153, 255);" scope="col" | Description<br/>
+|-
+| [https://github.com/intel-hadoop/CSBT Current Dev Branch]<br/>
+| <span dir="ltr" style="font-family:'Segoe UI'; word-wrap:break-word; color:#000000; font-size:10pt; direction:ltr">Dev Branch on GitHub (intel-hadoop account): </span><br/>
+[https://github.com/intel-hadoop/CSBT https://github.com/intel-hadoop/CSBT]
+
+|-
+| [[High-level Design Document for Cross Site Big Table|High Level Design Doc]]<br/>
+| 
+High Level Design Document for CSBT:
+
+[https://bigdata-wiki.ic.intel.com:8444/wiki/index.php/High-level_Design_Document_for_Cross_Site_Big_Table https://bigdata-wiki.ic.intel.com:8444/wiki/index.php/High-level_Design_Document_for_Cross_Site_Big_Table]
+
+|}
+
+
+
+== <span class="mw-headline" id="CSBT_API.C2.A0Supported_Scope">CSBT API&nbsp;Supported Scope</span> ==
+
+=== <span class="mw-headline" id="CrossSiteHBaseAdmin">CrossSiteHBaseAdmin</span> ===
+
+The following shows the CSBT&nbsp;API supported scope summarized by DEV team:
+
+As known, the cross site tables are created across the distributed data centers, we allow users to create/delete clusters and peers before/after the cross site tables are created. These APIs are provided in the CrossSiteHBaseAdmin.
+
+The CrossSiteHBaseAdmin playes the role of the HBaseAdmin. The CrossSiteHBaseAdmin has the same APIs with HBaseAdmin, besides, we add several APIs to manipulate the clusters.
+
+1.&nbsp;addCluster:
+
+Add clusters for the cross site tables.
+
+NOTE: In the addCluster method, if there’s an existing cross site table, we need create the HTable in this newly added cluster.
+
+2.&nbsp;deleteCluster:
+
+Delete the cluster.
+
+NOTE: Not delete the tables in the cluster.
+
+3.&nbsp;addPeers:
+
+Add the peers for the target cluster:
+<ul style="/* insecure input */">
+<li>Enable the data replication for the target cluster.</li>
+<li>Creates the slave tables in the peers.</li>
+</ul>
+
+4.&nbsp;deletePeers:
+
+Delete the peers from the target cluster, meanwhile delete the slave tables from the peers.
+
+5. listClusters:
+
+List all the clusters.
+
+6. listPeers:
+
+List all the peer of one cluster.
+
+7. addHierarchy:
+
+Add a hierarchy among the clusters.
+
+8. deleteHierarchy:
+
+Delete the hierarchy among the clusters.
+
+'''Limitations:'''
+
+1.&nbsp;Only the APIs of the methods createTable, deleteTable, modifyTable, modifyColumn, addColumn,deleteColumn, disableTable, enableTable, isTableEnabled, isTableDisabled, tableExists, isTableAvailable, getTableNames, getTableDescriptors, listTables, flush and close are supported.
+
+2.&nbsp;The other methods are not supported currently.
+
+'''Why the hierarchy is needed?'''&nbsp;Some users have special usages, for example the governments. They need to build the cluster into a hierarchy, like the country->state->city. They could indicate one cluster or multiple clusters when they do the scan, then all the children clusters including themselves will be counted into this scan. If there’s no hierarchy, only the target cluster will be counted.
+
+==== <span class="mw-headline" id="APIs_Summary">APIs Summary</span> ====
+
+{| style="font-size: 12.727272033691406px; color: rgb(0, 0, 0); font-family: sans-serif; line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="1058"
+|-
+| bgcolor="#3399ff" | '''Items'''<br/>
+| bgcolor="#3399ff" | '''Description'''<br/>
+| bgcolor="#3399ff" | '''Covered'''<br/>
+|-
+| createTable(HTableDescriptor )<br/>
+| Creates a new table.<br/>
+| Y<br/>
+|-
+| createTable(HTableDescriptor desc, byte[][] splitKeys)<br/>
+| Creates a new table with an initial set of empty regions defined by the specified split keys<br/>
+| Y<br/>
+|-
+| createTable(HTableDescriptor desc, byte[] startKey, byte[] endKey, int numRegions)<br/>
+| Creates a new table with the specified number of regions.<br/>
+| Y<br/>
+|-
+| createTable(HTableDescriptor desc, byte[] startKey, byte[] endKey, int numRegions,&nbsp; ClusterLocator locator,&nbsp; boolean createAgainIfAlreadyExists)<br/>
+| with clusterLocator param.<br/>
+| Y<br/>
+|-
+| createTable(final HTableDescriptor desc, final byte[][] splitKeys,ClusterLocator locator, boolean createAgainIfAlreadyExists)<br/>
+| with clusterLocator param.<br/>
+| Y<br/>
+|-
+| enableTable(final String tableName)<br/>
+| enable a table<br/>
+| Y<br/>
+|-
+| enableTable(byte[] tableName)<br/>
+| enable a table<br/>
+| Y<br/>
+|-
+| isTableEnabled(byte[] tableName)<br/>
+| check table status<br/>
+| Y<br/>
+|-
+| isTableEnabled(byte[] tableName, boolean perClusterCheck)<br/>
+| perClusterCheck<br/>
+| Y<br/>
+|-
+| isTableEnabled(String tableName)<br/>
+| check table status<br/>
+| Y<br/>
+|-
+| isTableEnabled(String tableName, boolean perClusterCheck)<br/>
+| perClusterCheck<br/>
+| Y<br/>
+|-
+| isTableDisabled(byte[] tableName)<br/>
+| check table status<br/>
+| Y<br/>
+|-
+| isTableDisabled(byte[] tableName, boolean perClusterCheck)<br/>
+| perClusterCheck<br/>
+| Y<br/>
+|-
+| isTableDisabled(String tableName)<br/>
+| check table status<br/>
+| Y<br/>
+|-
+| isTableDisabled(String tableName, boolean perClusterCheck)<br/>
+| perClusterCheck<br/>
+| Y<br/>
+|-
+| isTableAvailable(String tableName)<br/>
+| check if all regions of the table are available<br/>
+| Y<br/>
+|-
+| isTableAvailable(String tableName, boolean perClusterCheck)<br/>
+| check if all regions of the table are available<br/>
+| Y<br/>
+|-
+| isTableAvailable(byte[] tableName)<br/>
+| check if all regions of the table are available<br/>
+| Y<br/>
+|-
+| isTableAvailable(byte[] tableName, boolean perClusterCheck)<br/>
+| check if all regions of the table are available<br/>
+| Y<br/>
+|-
+| listTables()<br/>
+| List all the userspace tables.<br/>
+| Y<br/>
+|-
+| listTables(Pattern pattern)<br/>
+| List all the userspace tables matching the given pattern.<br/>
+| Y<br/>
+|-
+| listTables(String regex)<br/>
+| List all the userspace tables matching the given regular expression.<br/>
+| Y<br/>
+|-
+| addCluster(final String name, final String address)<br/>
+| add a new cluster into the current csbt clusters<br/>
+| Y<br/>
+|-
+| addCluster(final String name, final String address, final boolean createTableAgainIfAlreadyExists)<br/>
+| If false, just enable it if the table is existent, create it if the table is not existent<br/>
+| Y<br/>
+|-
+| deleteCluster(String clusterName)<br/>
+| delete a cluster<br/>
+| Y<br/>
+|-
+| addPeer(final String clusterName, final Pair&lt;String, String&gt; peer)<br/>
+| Add a peer for this cluster<br/>
+| Y<br/>
+|-
+| deletePeers(final String clusterName)<br/>
+| Deletes all the peers of the cluster<br/>
+| Y<br/>
+|-
+| deletePeers(final String clusterName, String[] peerNames)<br/>
+| Deletes the peers of the cluster<br/>
+| Y<br/>
+|-
+| disablePeer(String clusterName, String peerName)<br/>
+| Disables replication on the given peer that belongs to the specified cluster.<br/>
+| Y<br/>
+|-
+| enablePeer(String clusterName, String peerName)<br/>
+| enablePeer(String clusterName, String peerName)<br/>
+| Y<br/>
+|-
+| listClusters()<br/>
+| Gets all the clusters.<br/>
+| Y<br/>
+|-
+| listPeers(String clusterName)<br/>
+| Gets the peers of a cluster.<br/>
+| Y<br/>
+|-
+| addHierarchy(String parent, String[] children)<br/>
+| Adds the hierarchy<br/>
+| Y<br/>
+|-
+| deleteHierarchy(String parent)<br/>
+| Deletes all the hierarchy of this cluster.<br/>
+| Y<br/>
+|-
+| deleteHierarchy(String parent, String[] children)<br/>
+| Deletes part of the hierarchy.<br/>
+| Y<br/>
+|-
+| listChildClusters(String parent)<br/>
+| Lists all the names of the child clusters.<br/>
+| Y<br/>
+|-
+| listDescendantClusters(String parent)<br/>
+| Lists all the names of the descendant clusters.<br/>
+| Y<br/>
+|-
+| getClusterStatus()<br/>
+| gets cluster status<br/>
+| Y<br/>
+|-
+| getTableDescriptors(List&lt;String&gt; tableNames)<br/>
+| Get tableDescriptors<br/>
+| Y<br/>
+|-
+| getTableDescriptor(final byte[] tableName)<br/>
+| Method for getting the tableDescriptor<br/>
+| Y<br/>
+|-
+| getTableDescriptor(final String tableName)<br/>
+| Method for getting the tableDescriptor<br/>
+| Y<br/>
+|-
+| disableTable(String tableName)<br/>
+| Disable the cross site table and wait on completion.<br/>
+| Y<br/>
+|-
+| disableTable(byte[] tableName)<br/>
+| Disable the cross site table and wait on completion.<br/>
+| Y<br/>
+|-
+| deleteTable(String tableName)<br/>
+| Deletes a table.<br/>
+| Y<br/>
+|-
+| deleteTable(byte[] tableName)<br/>
+| Deletes a table.<br/>
+| Y<br/>
+|-
+| tableExists(String tableName)<br/>
+| check if table exists<br/>
+| Y<br/>
+|-
+| tableExists(byte[] tableName)<br/>
+| check if table exists<br/>
+| Y<br/>
+|-
+| getTableNames()<br/>
+| Lists all of the names of cross site tables.<br/>
+| Y<br/>
+|-
+| getTableNames(Pattern pattern)<br/>
+| Lists all of the names of cross site tables matching the given pattern<br/>
+| Y<br/>
+|-
+| getTableNames(String regex)<br/>
+| Lists all of the names of cross site tables matching the given regex<br/>
+| Y<br/>
+|-
+| addColumn(String tableName, HColumnDescriptor column)<br/>
+| Adds a column to an existing cross site table<br/>
+| Y<br/>
+|-
+| addColumn(byte[] tableName, HColumnDescriptor column)<br/>
+| Adds a column to an existing cross site table<br/>
+| Y<br/>
+|-
+| deleteColumn(final byte[] tableName,final String columnName)<br/>
+| Deletes a column from a cross site table<br/>
+| Y<br/>
+|-
+| deleteColumn(String tableName, String columnName)<br/>
+| Deletes a column from a cross site table<br/>
+| Y<br/>
+|-
+| modifyColumn(byte[] tableName, HColumnDescriptor column)<br/>
+| Modifies an existing column family on a cross site table<br/>
+| Y<br/>
+|-
+| modifyColumn(String tableName, HColumnDescriptor column)<br/>
+| Modifies an existing column family on a cross site table<br/>
+| Y<br/>
+|-
+| modifyTable(String tableName, HTableDescriptor htd)<br/>
+| Modifies an existing column family of a cross site table.<br/>
+| Y<br/>
+|-
+| modifyTable(byte[] tableName, HTableDescriptor htd)<br/>
+| Modifies an existing column family of a cross site table.<br/>
+| Y<br/>
+|-
+| close()<br/>
+| <br/>
+| Y<br/>
+|-
+| '''compact(String tableNameOrRegionName)'''<br/>
+| Compacts a table or an individual region for a cross site big table.<br/>
+| &nbsp;Y<br/>
+|-
+| '''compact(byte[] tableNameOrRegionName)'''<br/>
+| Compacts a table or an individual region for a cross site big table.<br/>
+| &nbsp;Y<br/>
+|-
+| '''compact(String tableOrRegionName, String columnFamily)'''<br/>
+| Compacts a column family within a table or an individual region for a cross site big table.<br/>
+| &nbsp;Y<br/>
+|-
+| '''compact(byte[] tableNameOrRegionName, byte[] columnFamily)'''<br/>
+| Compacts a column family within a table or an individual region for a cross site big table.<br/>
+| &nbsp;Y<br/>
+|-
+| '''majorCompact(String tableNameOrRegionName)'''<br/>
+| Major compacts a table or an individual region<br/>
+| &nbsp;Y<br/>
+|-
+| '''majorCompact(byte[] tableNameOrRegionName)'''<br/>
+| Major compacts a table or an individual region<br/>
+| &nbsp;Y<br/>
+|-
+| '''majorCompact(String tableNameOrRegionName, String columnFamily)'''<br/>
+| Major compacts a column family within a table or region<br/>
+| &nbsp;Y<br/>
+|-
+| '''majorCompact(byte[] tableNameOrRegionName, byte[] columnFamily)'''<br/>
+| Major compacts a column family within a table or region.<br/>
+| &nbsp;Y<br/>
+|}
+
+=== <span class="mw-headline" id="CrossSiteHTable">CrossSiteHTable</span> ===
+
+Like the HTable, The CrossSiteHTable implements the interface HTableInterface. Beside the existing APIs in the HTableInterface, we add some more APIs in the CrossSiteHTable.<br/>1.&nbsp;getScanner(Scan scan, String[]clusterNames):
+
+Get a scanner against the cross site table. Users could indicate the clusters that they want to scan. If a hierarchy exists, all the child clusters of these assigned clusters will be counted in the scan.<br/>2.&nbsp;coprocessorService:
+
+Beside the two APIs in the HTables, we add two more APIs to execute the coprocessor. Both of the APIs allow users to indicate the cluster names. The execution only occurs in the indicated clusters and its children if the hierarchy exists.
+
+==== <span class="mw-headline" id="APIs_Summary_2">APIs Summary</span> ====
+
+{| style="font-size: 12.727272033691406px; color: rgb(0, 0, 0); font-family: sans-serif; line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="1073"
+|-
+| bgcolor="#3399ff" | '''Items'''<br/>
+| bgcolor="#3399ff" | '''Description'''<br/>
+| bgcolor="#3399ff" | '''Covered'''<br/>
+|-
+| bgcolor="#ffffff" | getTableName()<br/>
+| bgcolor="#ffffff" | get table name in byte form.<br/>
+| bgcolor="#ffffff" | Y<br/>
+|-
+| bgcolor="#ffffff" | getName()<br/>
+| bgcolor="#ffffff" | get TableName object.<br/>
+| bgcolor="#ffffff" | Y<br/>
+|-
+| bgcolor="#ffffff" | setScannerCaching(int)<br/>
+| bgcolor="#ffffff" | set Scanner Caching number<br/>
+| bgcolor="#ffffff" | Y<br/>
+|-
+| bgcolor="#ffffff" | getScannerCaching()<br/>
+| bgcolor="#ffffff" | get Scanner Caching number<br/>
+| bgcolor="#ffffff" | Y<br/>
+|-
+| bgcolor="#ffffff" | getTableDescriptor()<br/>
+| bgcolor="#ffffff" | Gets the table descriptor for this table.<br/>
+| bgcolor="#ffffff" | Y<br/>
+|-
+| bgcolor="#ffffff" | exists(Get)<br/>
+| bgcolor="#ffffff" | Test for the existence of columns in the table, as specified by the Get<br/>
+| bgcolor="#ffffff" | Y<br/>
+|-
+| bgcolor="#ffffff" | '''exists(List&lt;Get&gt;)'''<br/>
+| bgcolor="#ffffff" | Test for the existence of columns in the table, as specified by the Gets<br/>
+| bgcolor="#ffffff" | Y<br/>
+|-
+| bgcolor="#ffffff" | batch(List&lt;?extends Row&gt; ,Object[] )<br/>
+| bgcolor="#ffffff" | Method that does a batch call on Deletes, Gets, Puts, Increments, Appends and RowMutations<br/>
+| bgcolor="#ffffff" | Y<br/>
+|-
+| bgcolor="#ffffff" | '''batchCallback(final List&lt;? extends Row&gt; actions,final Object[] results, final Callback&lt;R&gt; callback)'''<br/>
+| bgcolor="#ffffff" | <br/>
+| bgcolor="#ffffff" | Y<br/>
+|-
+| bgcolor="#ffffff" | '''batchCallback(List&lt;? extends Row&gt; actions, Callback&lt;R&gt; callback)'''<br/>
+| bgcolor="#ffffff" | <br/>
+| bgcolor="#ffffff" | Y<br/>
+|-
+| bgcolor="#ffffff" | get(Get )<br/>
+| bgcolor="#ffffff" | Extracts certain cells from a given row.<br/>
+| bgcolor="#ffffff" | Y<br/>
+|-
+| bgcolor="#ffffff" | get(List&lt;Get&gt;)<br/>
+| bgcolor="#ffffff" | Extracts certain cells from the given rows, in batch.<br/>
+| bgcolor="#ffffff" | Y<br/>
+|-
+| bgcolor="#ffffff" | getScanner(Scan , String[] clusterNames)<br/>
+| bgcolor="#ffffff" | Get a scanner against the cross site table. Users could indicate the clusters that they want to scan. If a hierarchy exists, all the child clusters of these assigned clusters will be counted in the scan.<br/>
+| bgcolor="#ffffff" | Y<br/>
+|-
+| bgcolor="#ffffff" | getScanner(Scan )<br/>
+| bgcolor="#ffffff" | Returns a scanner on the current table as specified by the<code>scan </code>object<br/>
+| bgcolor="#ffffff" | Y<br/>
+|-
+| bgcolor="#ffffff" | getScanner(byte[] family)<br/>
+| bgcolor="#ffffff" | Gets a scanner on the current table for the given family<br/>
+| bgcolor="#ffffff" | Y<br/>
+|-
+| bgcolor="#ffffff" | getScanner(byte[] family, byte[] qualifier)<br/>
+| bgcolor="#ffffff" | Gets a scanner on the current table for the given family and qualifier.<br/>
+| bgcolor="#ffffff" | Y<br/>
+|-
+| bgcolor="#ffffff" | put(Put put)<br/>
+| bgcolor="#ffffff" | Puts some data in the table.<br/>
+| bgcolor="#ffffff" | Y<br/>
+|-
+| bgcolor="#ffffff" | put(List&lt;Put&gt; puts)<br/>
+| bgcolor="#ffffff" | Puts some data in the table, in batch<br/>
+| bgcolor="#ffffff" | Y<br/>
+|-
+| bgcolor="#ffffff" | checkAndPut(byte[] row, byte[] family, byte[] qualifier, byte[] value, Put put)<br/>
+| bgcolor="#ffffff" | Atomically checks if a row/family/qualifier value matches the expected value<br/>
+| bgcolor="#ffffff" | Y<br/>
+|-
+| bgcolor="#ffffff" | delete(Delete delete)<br/>
+| bgcolor="#ffffff" | Deletes the specified cells/row.<br/>
+| bgcolor="#ffffff" | Y<br/>
+|-
+| bgcolor="#ffffff" | delete(List&lt;Delete&gt; deletes)<br/>
+| bgcolor="#ffffff" | Deletes the specified cells/rows in bulk.<br/>
+| bgcolor="#ffffff" | Y<br/>
+|-
+| bgcolor="#ffffff" | checkAndDelete(byte[] row, byte[] family, byte[] qualifier, byte[] value,Delete delete)<br/>
+| bgcolor="#ffffff" | Atomically checks if a row/family/qualifier value matches the expected value.<br/>
+| bgcolor="#ffffff" | Y<br/>
+|-
+| bgcolor="#ffffff" | mutateRow(RowMutations rm)<br/>
+| bgcolor="#ffffff" | Performs multiple mutations atomically on a single row<br/>
+| bgcolor="#ffffff" | Y<br/>
+|-
+| bgcolor="#ffffff" | append(Append append)<br/>
+| bgcolor="#ffffff" | Appends values to one or more columns within a single row<br/>
+| bgcolor="#ffffff" | Y<br/>
+|-
+| bgcolor="#ffffff" | increment(Increment increment)<br/>
+| bgcolor="#ffffff" | Increments one or more columns within a single row.<br/>
+| bgcolor="#ffffff" | Y<br/>
+|-
+| bgcolor="#ffffff" | incrementColumnValue(byte[] row, byte[] family, byte[] qualifier, long amount)<br/>
+| bgcolor="#ffffff" | Atomically increments a column value.<br/>
+| bgcolor="#ffffff" | Y<br/>
+|-
+| bgcolor="#ffffff" | '''incrementColumnValue(final byte[] row, final byte[] family, final byte[] qualifier, final long amount, final Durability durability)'''<br/>
+| bgcolor="#ffffff" | Atomically increments a column value.<br/>
+| bgcolor="#ffffff" | Y<br/>
+|-
+| bgcolor="#ffffff" | close()<br/>
+| bgcolor="#ffffff" | Releases any resources held or pending changes in internal buffers.<br/>
+| bgcolor="#ffffff" | Y<br/>
+|-
+| bgcolor="#ffffff" | '''coprocessorService(byte[] row)'''<br/>
+| bgcolor="#ffffff" | <br/>
+| bgcolor="#ffffff" | Y<br/>
+|-
+| bgcolor="#ffffff" | coprocessorService(Class&lt;T&gt; protocol, byte[] startKey, byte[] endKey, Call&lt;T, R&gt; callable)<br/>
+| bgcolor="#ffffff" | Creates an instance of the given service subclass for each table region spanning the range from the startKey row to endKey row (inclusive), and invokes the passed <code>Batch.Call.call(T)</code> method with each service instance.<br/>
+| bgcolor="#ffffff" | Y<br/>
+|-
+| bgcolor="#ffffff" | coprocessorService(Class&lt;T&gt; protocol, byte[] startKey, byte[] endKey, String[] clusterNames, Call&lt;T, R&gt; callable)<br/>
+| bgcolor="#ffffff" | against the specific clusters.<br/>
+| bgcolor="#ffffff" | Y<br/>
+|-
+| bgcolor="#ffffff" | '''batchCoprocessorService(Descriptors.MethodDescriptor methodDescriptor, Message request,byte[] startKey, byte[] endKey, R responsePrototype)'''<br/>
+| bgcolor="#ffffff" | Creates an instance of the given service subclass for each table region spanning the range from the startKey row to endKey row (inclusive), all the invocations to the same region server will be batched into one call.<br/>
+| bgcolor="#ffffff" | Y<br/>
+|-
+| bgcolor="#ffffff" | '''batchCoprocessorService( final Descriptors.MethodDescriptor methodDescriptor, final Message request, byte[] startKey, byte[] endKey, String[] clusterNames, final R responsePrototype, final Callback&lt;R&gt; callback)'''<br/>
+| bgcolor="#ffffff" | against the specific clusters.<br/>
+| bgcolor="#ffffff" | Y<br/>
+|-
+| bgcolor="#ffffff" | setWriteBufferSize(long writeBufferSize)<br/>
+| bgcolor="#ffffff" | Sets the size of the buffer in bytes.<br/>
+| bgcolor="#ffffff" | Y<br/>
+|-
+| bgcolor="#ffffff" | getWriteBufferSize()<br/>
+| bgcolor="#ffffff" | Returns the maximum size in bytes of the write buffer for this HTable.<br/>
+| bgcolor="#ffffff" | Y<br/>
+|-
+| bgcolor="#ffffff" | setOperationTimeout(int operationTimeout)<br/>
+| bgcolor="#ffffff" | <br/>
+| bgcolor="#ffffff" | Y<br/>
+|-
+| bgcolor="#ffffff" | getOperationTimeout()<br/>
+| bgcolor="#ffffff" | <br/>
+| bgcolor="#ffffff" | Y<br/>
+|-
+| bgcolor="#ffffff" | getRegionLocation(String row)<br/>
+| bgcolor="#ffffff" | Find region location hosting passed row using cached info<br/>
+| bgcolor="#ffffff" | &nbsp;Y<br/>
+|-
+| bgcolor="#ffffff" | getRegionLocation(byte[] row)<br/>
+| bgcolor="#ffffff" | Finds the region on which the given row is being served.<br/>
+| bgcolor="#ffffff" | &nbsp;Y<br/>
+|-
+| bgcolor="#ffffff" | getRegionLocation(byte[] row, boolean reload)<br/>
+| bgcolor="#ffffff" | Finds the region on which the given row is being served<br/>
+| bgcolor="#ffffff" | &nbsp;Y<br/>
+|-
+| bgcolor="#ffffff" | getRegionLocations()<br/>
+| bgcolor="#ffffff" | Gets all the regions and their address for this table.<br/>
+| bgcolor="#ffffff" | &nbsp;Y<br/>
+|-
+| bgcolor="#ffffff" | getRegionsInRange(byte[] startKey, byte[] endKey)<br/>
+| bgcolor="#ffffff" | Get the corresponding regions for an arbitrary range of keys.<br/>
+| bgcolor="#ffffff" | &nbsp;Y<br/>
+|-
+| bgcolor="#ffffff" | getRegionsInRange(final byte[] startKey, final byte[] endKey,final boolean reload)<br/>
+| bgcolor="#ffffff" | Get the corresponding regions for an arbitrary range of keys.<br/>
+| bgcolor="#ffffff" | &nbsp;Y<br/>
+|}
+
+=== <span class="mw-headline" id="CSBT_support_in_HBase_Shell">CSBT support in HBase Shell</span> ===
+
+Here is the HBase Shell functions summary supported currently.
+
+{| style="font-size: 12.727272033691406px; color: rgb(0, 0, 0); font-family: sans-serif; line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="807"
+|-
+! scope="col" bgcolor="#3399ff" | '''Category'''
+! scope="col" bgcolor="#3399ff" | Description<br/>
+|-
+| add_cluster<br/>
+| add a cluster for the current clusters,and create crosssite tables in the cluster.<br/>
+|-
+| delete_cluster<br/>
+| Delete the cluster,Not delete the tables in the cluster
+|-
+| add_peers<br/>
+| Add the peers for the target cluster
+|-
+| delete_peers<br/>
+| delete the peers for the target cluster
+|-
+| create_crosssite table<br/>
+| Creates a new cross site table
+|-
+| enable_crosssite table<br/>
+| Enable a cross site table.
+|-
+| disable_crosssite table<br/>
+| Disable a cross site table.
+|-
+| delete_crosssite table<br/>
+| Deletes a cross site table
+|-
+| list_crosssite tables<br/>
+| List the cross site tables.
+|-
+| list_clusters<br/>
+| List all the clusters.
+|-
+| list_peers<br/>
+| List all the peers.
+|-
+| add_hierarchy<br/>
+| Add a hierarchy among the clusters.
+|-
+| delete_hierarchy<br/>
+| Delete the hierarchy among the clusters.
+|-
+| crosssite_put<br/>
+| put data into csbt
+|-
+| crosssite_scan<br/>
+| scan csbt
+|-
+| crosssite_delete<br/>
+| delete data from csbt
+|-
+| list_childclusters<br/>
+| list all child clusters
+|-
+| list_descendantclusters<br/>
+| list only the direct child clusters
+|}
+
+You can refer to&nbsp;[[QA CSBT SHELL|QA_CSBT_HBaseShell_Details]]&nbsp;for test details.
+
+= <span class="mw-headline" id="Test_Category.2FScenario.C2.A0Summary.5Bedit.5D"><span id="Test_Category.2FScenario.C2.A0Summary" class="mw-headline">Test Category/Scenario&nbsp;Summary</span></span> =
+
+== Test Category Matrix ==
+
+{| style="width: 800px" border="1" cellpadding="1" cellspacing="1"
+|-
+! scope="col" style="background-color: rgb(153, 204, 255)" | #
+! scope="col" style="background-color: rgb(153, 204, 255)" | Test Category
+! scope="col" style="background-color: rgb(153, 204, 255)" | Description
+! scope="col" style="background-color: rgb(153, 204, 255)" | Test Case No.
+! scope="col" style="background-color: rgb(153, 204, 255)" | Test Dev Status
+! scope="col" style="background-color: rgb(153, 204, 255)" | Test Result
+|-
+| 1
+| 
+Functionaltity Test for CrossSiteHBaseAdmin
+
+| 
+Java API Test to cover all the interfaces in&nbsp;CrossSiteHBaseAdmin&nbsp;
+
+| -
+| -
+| -
+|-
+| 2
+| 
+Functionaltity Test for CrossSiteHTable
+
+| 
+Java API Test to cover all the interfaces in&nbsp;CrossSiteHTable
+
+| -
+| -
+| -
+|-
+| 3
+| 
+Zookeeper HA Test
+
+| 
+Validate CSBT functionality when there are some global zookeepers node down
+
+| -
+| -
+| -
+|-
+| 4
+| 
+Failover Test
+
+| 
+Validate get/scan failover functionality for CSBT
+
+| -
+| -
+| -
+|-
+| 5
+| 
+HBase Shell Test
+
+| 
+Validate CSBT functionality via HBase Shell
+
+| -
+| -
+| -
+|-
+| 6
+| 
+MapReduce over HBase Test
+
+| 
+Validate MapReduce over HBase functionality for CSBT
+
+| -
+| -
+| -
+|}
+
+== Test Category 1: Functionaltity Test for CrossSiteHBaseAdmin ==
+
+Here is the case summaries. You can refer to the case details in the last chapter.And due to space limitations,we only provide the positive cases details.The reference case numbers of the positive cases for each api are noted in the column "Reference Detail Case NO.".
+
+
+
+{| style="font-size: 12.727272033691406px; color: rgb(0, 0, 0); font-family: sans-serif; line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="1007"
+|-
+! scope="col" bgcolor="#3399ff" | Test API<br/>
+! scope="col" bgcolor="#3399ff" | Reference Detail Case NO.<br/>
+! scope="col" bgcolor="#3399ff" | Positive Cases<br/>
+! scope="col" bgcolor="#3399ff" | Negative Cases<br/>
+! scope="col" bgcolor="#3399ff" | Comment<br/>
+|-
+| Create a cross site table
+| case1-1<br/>
+| 1. Create Cross-Site Big Table directly<br/>
+| <span lang="EN-US">1. Create&nbsp;&nbsp;</span><span lang="EN-US">a Cross-Site Big Table again when there is an existing table</span>
+<span lang="EN-US">2.<span lang="EN-US">Create&nbsp;</span>a Cross-Site Big Table when there is no glocal zookeeper configured (or&nbsp; incorrect zookeeper configuration)</span>
+
+<span lang="EN-US">3.<span lang="EN-US">Create&nbsp;</span>Cross-Site Big Table with special characters (e.g. "," "-")</span>
+
+| 
+<span lang="EN-US">For&nbsp;</span>each test scenario, we will cover all kinds of&nbsp; parameters:
+
+<span lang="EN-US">1.</span><span lang="EN-US">no split keys, default locator</span>&nbsp;<span lang="EN-US"><span lang="EN-US">2.</span><span lang="EN-US">split keys, default locator</span></span>
+
+<span lang="EN-US">3.</span><span lang="EN-US">start/end keys, default locator</span>
+
+<span lang="EN-US">4.</span><span lang="EN-US">split keys, prefix locator</span>
+
+<span lang="EN-US">5.</span><span lang="EN-US">start/end keys, prefix locator</span>
+
+<span lang="EN-US">6.</span><span lang="EN-US">split keys, Suffix locator</span>
+
+<span lang="EN-US">7.</span><span lang="EN-US">start/end keys, Suffix locator</span>
+
+<span lang="EN-US">8.</span><span lang="EN-US">split keys, Substring locator</span>
+
+<span lang="EN-US">9.</span><span lang="EN-US">start/end keys, Substring locator</span>
+
+<span lang="EN-US">10</span>.<span lang="EN-US">split keys, CompositeSubstring locator</span>
+
+<span lang="EN-US">11.</span><span lang="EN-US">start/end keys, CompositeSubstring locator</span>
+
+|-
+| delete the cross site table
+| case1-2<br/>
+| 1.<span lang="EN-US">Delete</span>
+<span lang="EN-US">a Cross-Site Big Table when existing table is disabled</span>
+
+| 1.<span lang="EN-US">Delete&nbsp;</span><span lang="EN-US">a Cross-Site Big Table when existing table is not disabled</span>
+<span lang="EN-US">2. Delete a Cross-Site Big Table when there is no existing table</span>
+
+| 
+<span lang="EN-US">For each test scenario, we will cover all kinds of&nbsp; parameters:</span>
+
+<span lang="EN-US">1.table name: St</span>ring<br/>2.table name:byte[]
+
+|-
+| modify the cross site table
+| case1-3<br/>
+| 1.<span lang="EN-US">Modify</span>
+<span lang="EN-US">a Cross-Site Big Table when existing table is disabled</span>
+
+| 
+1.<span lang="EN-US">Modify&nbsp;<span lang="EN-US">a Cross-Site Big Table when existing table is not disabled</span></span>
+
+<span lang="EN-US"><span lang="EN-US">2.<span lang="EN-US">Modify&nbsp;</span><span lang="EN-US">Cross-Site Big Table when there is no existing table</span></span></span>
+
+| 
+<span lang="EN-US">For each test scenario, we will cover all kinds of&nbsp; parameters:</span>
+
+<span lang="EN-US">1.table name: St</span>ring<br/>2.table name:byte[]
+
+|-
+| <span lang="EN-US">Add/Delete/Modify&nbsp;</span><span lang="EN-US">columns</span>
+| case1-4<br/>
+| 
+1.add columns in a&nbsp;<span lang="EN-US">disabled&nbsp;</span>cross-site table
+
+2.delete columns in a&nbsp;<span lang="EN-US">disabled&nbsp;</span>cross-site table
+
+3.modify columns in a&nbsp;<span lang="EN-US">disabled&nbsp;</span>cross-site table
+
+| 
+1.add columns when the table is not disabled
+
+2.add a&nbsp;<span lang="EN-US">column which&nbsp;</span><span lang="EN-US">has been existing</span>
+
+3.delete columns when the table is not disabled
+
+4.delete a&nbsp;<span lang="EN-US">column which is not&nbsp; existing</span>
+
+5.modify columns when the table is not disabled
+
+6.modify a&nbsp;<span lang="EN-US">column which is not&nbsp; existing</span>
+
+| 
+<span lang="EN-US">For each test scenario, we will cover all kinds of&nbsp; parameters:</span>
+
+<span lang="EN-US">1.table name: St</span>ring<br/>2.table name:byte[]
+
+|-
+| <span lang="EN-US">Disable/Enable&nbsp;</span><span lang="EN-US">Table</span><br/>
+| case1-5<br/>
+| 
+1.<span lang="EN-US">Disable&nbsp;</span><span lang="EN-US">an enabled table</span>
+
+2.<span lang="EN-US">Enable </span><span lang="EN-US">a&nbsp; disabled table</span>
+
+| 
+1.<span lang="EN-US">Disable&nbsp;</span><span lang="EN-US">an disabled table</span>
+
+2.<span lang="EN-US">Enable&nbsp;</span><span lang="EN-US">an enabled table</span>
+
+3.<span lang="EN-US">Disable/enable a not existing table</span>
+
+| 
+<span lang="EN-US">For each test scenario, we will cover all kinds of&nbsp; parameters:</span>
+
+<span lang="EN-US">1.table name: St</span>ring<br/>2.table name:byte[]
+
+|-
+| <span lang="EN-US">isTableEnabled/isTableDisabled</span><br/>
+| case1-5<br/>
+| 
+1.check if the table is on-line
+
+2.check if the table is off-line
+
+| 1.check the status of a table which is not existing
+| 
+<span lang="EN-US">For each test scenario, we will cover all kinds of&nbsp; parameters:</span>
+
+<span lang="EN-US">1.table name: St</span>ring<br/>2.table name:byte[]
+
+and cover the two values of boolean perClusterCheck.
+
+|-
+| tableExists
+| case1-1,case1-2<br/>
+| 1.check if the table is existing<br/>
+| <br/>
+| 
+<span lang="EN-US">For each test scenario, we will cover all kinds of&nbsp; parameters:</span>
+
+<span lang="EN-US">1.table name: St</span>ring<br/>2.table name:byte[]
+
+|-
+| isTableAvailable
+| case1-6<br/>
+| 1.check if all regions of the table are available<br/>
+| 1.check a not existing table
+| 
+<span lang="EN-US">For each test scenario, we will cover all kinds of&nbsp; parameters:</span>
+
+<span lang="EN-US">1.table name: St</span>ring<br/>2.table name:byte[]
+
+and cover the two values of boolean perClusterCheck.
+
+|-
+| getTableNames
+| case1-7,case1-8,case1-9<br/>
+| 
+1.get all of the names of cross site tables
+
+2.get all of the names of cross site tables matching the given pattern
+
+3.get all of the names of cross site tables matching the given regex
+
+| 
+1.get table names when no existing tables
+
+2.get table names when no existing tables matching the given pattern
+
+| <br/>
+|-
+| getTableDescriptors
+| case1-10,case1-11<br/>
+| 
+1.get the Descriptor of a table
+
+2.get the Descriptors of a list of tables
+
+| 
+1.get the Descriptor of a not existing table
+
+2.get the Descriptors of a list of tables including some not existing tables
+
+3.get the Descriptors of a list of not existing tables
+
+| 
+<span lang="EN-US">For each test scenario, we will cover all kinds of&nbsp; parameters:</span> <span lang="EN-US">1.table name: St</span>ring<br/>2.table name:byte[]
+
+|-
+| listTables<br/>
+| case1-12,case1-13,case1-14<br/>
+| 
+1.list all&nbsp; cross site tables
+
+2.list&nbsp; all cross site tables matching the given pattern
+
+3.list all cross site tables matching the given regex
+
+| 
+1.list all&nbsp; cross site tables when no existing tables
+
+2.list all&nbsp; cross site tables when no existing tables matching the given pattern
+
+3.list all&nbsp; cross site tables when no existing tables matching the given regex
+
+| <br/>
+|-
+| flush
+| case1-15<br/>
+| 1.flush a table
+| 1.fulsh a table not existing
+| <br/>
+|-
+| close
+| case1-16<br/>
+| 1.close the connection
+| <br/>
+| <br/>
+|-
+| <span lang="EN-US">Add a cluster</span>
+| case1-17,case1-18<br/>
+| 
+1.add a cluster when no cross site table is created yet
+
+2.add a cluster after a&nbsp; cross site table is created
+
+3.add a cluster with the different zookeeper sequence with hbase-site.xml
+
+| 1.<span lang="EN-US">Add a cluster when there is no glocal zookeeper configured (or an</span>
+<span lang="EN-US"><span lang="EN-US"><span lang="EN-US"><span lang="EN-US"><span lang="EN-US">incorrect zookeeper configuration)</span></span></span>&nbsp;<span lang="EN-US">2. Add a cluster which has been added before, when CSBT is created</span></span></span>
+
+| <br/>
+|-
+| <span lang="EN-US">Delete a cluster</span>
+| case1-19,case1-20<br/>
+| 
+1.<span lang="EN-US">When a CSBT has been created, delete a new added cluster</span>
+
+2.<span lang="EN-US">When a CSBT has been created, delete an old existing cluster</span>
+
+3.<span lang="EN-US">Delete a cluster when there is glocal zookeeper configured while no CSBT&nbsp;</span><span lang="EN-US">is created yet.</span>
+
+| 1.<span lang="EN-US">Delete a cluster when there is no glocal zookeeper configured (or an</span>
+<span lang="EN-US"><span lang="EN-US"><span lang="EN-US"><span lang="EN-US">incorrect zookeeper configuration)</span></span></span><span lang="EN-US">2.<span lang="EN-US">Delete a cluster which has been deleted before, when CSBT is created .</span></span></span>
+
+| <br/>
+|-
+| <span lang="EN-US">add Peers</span>
+| case1-21<br/>
+| 1.<span lang="EN-US">Add 2 peers (B, C) for an existing cluster A</span>
+| 
+1.<span lang="EN-US">Add 1 peers (A) for an existing cluster A ifself</span>
+
+2.<span lang="EN-US">Add 2 peers (B, C) for an existing cluster A, and then add peer(B) for&nbsp;&nbsp;</span><span lang="EN-US">an existing cluster A</span>
+
+3.<span lang="EN-US">Add 2 peers(B,C) for an non-existing cluster E</span>
+
+4.<span lang="EN-US">Add 1 peer (E, which is not existing) for an existing cluster A</span>
+
+| <br/>
+|-
+| <span lang="EN-US">delete Peers</span>
+| case1-22,case1-23<br/>
+| 
+1.<span lang="EN-US">Delete all peers for an existing cluster A</span>
+
+2.<span lang="EN-US">Delete part of the peers for an existing cluster A (e.g. just delete B)</span>
+
+| 
+1.<span lang="EN-US">Delete peers for an non-existing cluster D</span>
+
+2.<span lang="EN-US">delete a not existing peer for existing cluster A</span>
+
+3.delete 2 peers(B is existing, E is not existing)<span lang="EN-US">for existing cluster A</span>
+
+| <br/>
+|-
+| <span lang="EN-US">add Hierarchy</span>
+| case1-24,case1-25<br/>
+| 
+1.<span lang="EN-US">Add hierarchy to assign cluster A to the parent of cluster B & C</span>
+
+2.<span lang="EN-US">Add hierarchy to assign cluster A to the parent of cluster B & C,and then&nbsp;</span><span lang="EN-US">add hierarchy to assign cluster B to the parent of cluster D & E(2 levels)</span>
+
+| 
+1.<span lang="EN-US">Add hierarchy to assign cluster A to parent of cluster B & C twice</span>
+
+2.<span lang="EN-US">Add hierarchy to assign cluster A to parent of cluster B & C,&nbsp;&nbsp;</span>Add hierarchy to assign cluster A to parent of cluster B
+
+3.<span lang="EN-US">Add hierarchy to assign cluster A to parent of cluster B, Add hierarchy&nbsp;</span>to assign cluster A to parent of cluster B & C
+
+4. Add hierarchy to assign cluster A to parent of cluster B & C, Add hierarchy to assign cluster D to parent of clusterB & C
+
+5.<span lang="EN-US">Add hierarchy to assign cluster A is parent of cluster B, Add hierarchy&nbsp;</span>to assign cluster B is parent of cluster A (circle)
+
+| <br/>
+|-
+| <span lang="EN-US">delete&nbsp;</span><span lang="EN-US">Hierarchy</span>
+| case1-26,case1-27<br/>
+| 
+1.Delete all the hierarchy of this cluster
+
+2.Delete some parts of the hierarchy
+
+| 
+1.<span lang="EN-US">Delete&nbsp;</span><span lang="EN-US">hierarchy for an non-existing cluster.</span>
+
+2.<span lang="EN-US">delete a not existing child of existing clusterA</span>
+
+3.delete 2 children(B is existing, E is not existing)&nbsp;<span lang="EN-US">for existing cluster A</span>
+
+| <br/>
+|-
+| list clusters
+| case1-17,case1-18<br/>
+| 1.Gets all the clusters
+| 1.Gets all the clusters when no existing clusters
+| <br/>
+|-
+| list peers<br/>
+| case1-21<br/>
+| 1.Gets the peers of a cluster<br/>
+| 
+1.Gets the peers of a not existing cluster
+
+2.Gets the peers of a existing cluster which has no peers
+
+| <br/>
+|}
+
+== <span class="mw-headline" id="Test_Category_2:_Basic_functionality_Test_for_CrossSiteHTable">Test Category 2: Functionality Test for CrossSiteHTable</span> ==
+
+Here is the case summaries. You can refer to the case details in the last chapter.And due to space limitations,we only provide the positive cases details.The reference case numbers of the positive cases for each api are noted in the column "Reference Detail Case NO.".
+
+{| style="font-size: 12.727272033691406px; color: rgb(0, 0, 0); font-family: sans-serif; line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="919"
+|-
+| bgcolor="#3399ff" | &nbsp;&nbsp;'''&nbsp; Test API'''<br/>
+| bgcolor="#3399ff" | '''Reference Detail Case NO.'''
+| bgcolor="#3399ff" | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'''Positive Cases'''<br/>
+| bgcolor="#3399ff" | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'''Negative Cases'''<br/>
+| bgcolor="#3399ff" | '''Comment'''<br/>
+|-
+| get certain cells
+| case2-1<br/>
+| 1.get certain cells from a given row<br/>2.get certain cells from the given rows, in batch
+| 1.get cells when the specified row(s) is not existing.
+| 
+|-
+| get RegionLocation
+| case2-2<br/>
+| 1.Find the region on which the given row is being served.<br/>2.Find the region on which the given row is being served using cached information<br/>3.Find region location hosting passed row<br/>4.Get all the regions and their address for a table<br/>
+| 1.get the region on a not existing given row<br/>2.get regions for a not existing table.
+| 
+|-
+| get a scanner
+| 
+case2-3,case2-4,
+
+case2-5,case2-6
+
+| 
+1.Get a scanner on the current table for the given family<br/>2.Gets a scanner on the current table for the given family and qualifier.
+
+3.get a scanner on the current table as specified by the Scan
+
+4.Get the CrossSiteClientScanner
+
+| 
+1.get a scanner on a not existing table.
+
+2.get a scanner on the existing table for a not existing given family.
+
+3.get a scanner on the existing table for a not existing qualifier.<br/>4.get the CrossSiteClientScanner on a not existing cluster.
+
+| 
+|-
+| getRegions In a Range<br/>
+| case2-7<br/>
+| 1.Get the corresponding regions for an arbitrary range of keys<br/>2.Get the corresponding regions for an arbitrary range of keys using cached information<br/>
+| 1.get the regions for a not existing start key<br/>2.get the regions for a not existing end key
+| 
+|-
+| put data<br/>
+| case2-8<br/>
+| 1.Put some data in the table<br/>2.Put some data in the table, in batch.<br/>3.put data with atomically checking if row/family/qualifier value matches the expected value.<br/>
+| 1.put empty information in the table.<br/>2.put data with more than maxKeyValueSize values.<br/>3.put data with not matching values.
+| 
+|-
+| increment<br/>
+| case2-9
+| 1.Increment one or more columns within a single row<br/>2.increment a column value<br/>
+| 1.increment an already existing column value
+| 
+|-
+| delete<br/>
+| case2-10<br/>
+| 
+1.delete the specified cells/row.<br/>2.delete the specified cells/rows in bulk
+
+3.delete rows while atomically checks if a row/family/qualifier value matches the expected value
+
+| 1.delete a not existing row<br/>
+| 
+|-
+| coprocessorService<br/>
+| case2-11,case2-12<br/>
+| 1.Execute the coprocessor&nbsp; against the all cluster.<br/>2.Execute the coprocessor&nbsp; against part of the cluster.<br/>
+| 1.Execute the coprocessor with clustername against a not existing cluster.<br/>2.Execute the coprocessor against a cluster with the not existing<br/>
+| 
+|-
+| batchCoprocessorService<br/>
+| case2-13,case2-14
+| 1.Execute the coprocessor&nbsp; against the all cluster in batch.<br/>2.Execute the coprocessor&nbsp; against part of the cluster in batch.<br/>
+| 1.Execute the coprocessor with clustername against a not existing cluster.<br/>2.Execute the coprocessor against a cluster with the not existing<br/>
+| <br/>
+|}
+
+== <span class="mw-headline" id="Test_Category_3:.C2.A0Zookeeper_HA_Test">Test Category 3:&nbsp;Zookeeper HA Test</span> ==
+<ul style="/* insecure input */">
+<li>The zookeeper HA test is typically based on 3 clusters,and both cover hierarchy and none-hierarchy.</li>
+<li>The global zookeepers can still work well only when the number of the zookeepers left is greater than or equal to n/2+1.(n is the total number of the global zookeepers except&nbsp; observers )</li>
+<li>Here is the case summaries. (here we take 3 global zookeepers for instance.) You can refer to the case details in the last chapter.And due to space limitations,we only provide the positive cases details.The reference case numbers of the positive cases for each api are noted in the column "Reference Detail Case NO.".</li>
+</ul>
+
+{| style="font-size: 12.727272033691406px; color: rgb(0, 0, 0); font-family: sans-serif; line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="787"
+|-
+! scope="col" bgcolor="#3399ff" | Test Case
+! scope="col" bgcolor="#3399ff" | Reference Detail Case NO.
+! scope="col" bgcolor="#3399ff" | Description
+! scope="col" bgcolor="#3399ff" | Comment
+|-
+| rowspan="2" | Zookeeper HA Test without hierarchy
+| rowspan="2" | case3-1,case3-2<br/>
+| 1.shut down one global zookeeper<br/>
+| rowspan="2" | In each senario,check if the operation such as scan, can still work well on cross site tables.<br/>
+|-
+| 2.shut down two global zookeepers<br/>
+| <br/>
+|-
+| rowspan="2" | Zookeeper HA Test with hierarchy<br/>
+| rowspan="2" | case3-3,case3-4<br/>
+| 1.shut down one global zookeeper<br/>
+| rowspan="2" | In each senario,check if the operation such as scan, can still work well on cross site tables.<br/>
+|-
+| 2.shut down two global zookeepers<br/>
+| 
+|}
+
+== <span class="mw-headline" id="Test_Category_4:_Failover_Test">Test Category 4: Failover Test</span> ==
+
+'''NOTE''':
+
+1. The failover is a read-only failover. For a read operation, for example scan, get, if one cluster is not available, the request will be redirected to the peer cluster. For write operations, if the cluster is not available, exceptions will be directly thrown.
+
+2. The failover rely on the HBase data replication. Since there’re limitations in the HBase data replication, we need the users to add the peers for the clusters and enable the data replication for tables in the very beginning before the data start to be inserted.
+
+3. Due to above item 2,&nbsp;currently there is a limitation for CSBT failover here: If CSBT has been created yet and data has been loaded, a new added cluster should could not be configured a peer of an existing cluster. Otherwise, there will be inconsistency between them.
+
+4.Here is the test case summaries. You can refer to the case details in the last chapter.And due to space limitations,we only provide the positive cases details.The reference case numbers of the positive cases for each api are noted in the column "Reference Detail Case NO."
+
+5.For failover test,without-hierarchy and with-hierarchy scenarios will be covered
+<ul style="/* insecure input */">
+<li>&nbsp; without-hierarchy: no hierarchy among clusters clusterA,clusterB & clusterC.</li>
+</ul>
+
+*&nbsp; with-hierarchy: cluster A is the parent of clusterB & clusterC
+
+6.&nbsp; the cases below are typically based on the cluster topology, and the cases will both cover inside peer(the peer cluster is in the csbt clusters.) and outside peer(the peer cluster is not added into the csbt clusters).
+
+*&nbsp; clusterB is a peer for clusterA
+*&nbsp; clusterC is a peer for clusterB
+*&nbsp; clusterA is a peer for clusterC.
+
+=== <span class="mw-headline" id="Failover_Test_without_hierarchy"><span id="Failover_Test_without_hierarchy" class="mw-headline">Failover Test without hierarchy</span></span> ===
+
+{| style="font-size: 12.727272033691406px; color: rgb(0, 0, 0); font-family: sans-serif; line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="820"
+|-
+! scope="col" bgcolor="#3399ff" | Case Name<br/>
+! scope="col" bgcolor="#3399ff" | Reference Detail Case NO.
+! scope="col" bgcolor="#3399ff" | Test Cases<br/>
+! scope="col" bgcolor="#3399ff" | Comment<br/>
+|-
+| rowspan="3" | Get Failover<br/>
+| rowspan="3" | case4-1<br/>
+| 1.shut down one cluster(clusterA),and get a record from clusterA<br/>
+| rowspan="3" | In each scenario,check the log to view the request&nbsp; redirection.<br/>
+|-
+| 2.shut down one cluster(clusterB),and get a record from clusterB<br/>
+| rowspan="2" | <br/>
+|-
+| 3.shut down two clusters(clusterA&clusterB),and get a record from both clusters.<br/>
+|-
+| rowspan="3" | Scan Failover
+| rowspan="3" | case4-2
+| 1.shut down one cluster(clusterA),and scan the cross site table from clusterA<br/>
+| rowspan="3" | In each scenario,check the log to view the request&nbsp; redirection.<br/>
+|-
+| 2.shut down one cluster(clusterA),and scan the cross site table from clusterB<br/>
+|-
+| 3.shut down two clusters(clusterA&clusterB),and scan the cross site table from both clusters.<br/>
+|}
+
+'''Negative Test Case:'''
+
+{| style="font-size: 12.727272033691406px; color: rgb(0, 0, 0); font-family: sans-serif; line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="813"
+|-
+! scope="col" bgcolor="#3399ff" | Case Name
+! scope="col" bgcolor="#3399ff" | Test Cases
+! scope="col" bgcolor="#3399ff" | Comment
+|-
+| Write Failover<br/>
+| 1.shut down one cluster(clusterA),and write to the cross site table from each cluster<br/>
+| Exceptions will be directly thrown when writting to the shutting down cluster(clusterA).<br/>
+|}
+
+=== <span class="mw-headline" id="Failover_Test_with_hierarchy">Failover Test with hierarchy</span> ===
+
+{| style="font-size: 12.727272033691406px; color: rgb(0, 0, 0); font-family: sans-serif; line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="820"
+|-
+! scope="col" bgcolor="#3399ff" | Case Name<br/>
+! scope="col" bgcolor="#3399ff" | Reference Detail Case NO.
+! scope="col" bgcolor="#3399ff" | Test Cases<br/>
+! scope="col" bgcolor="#3399ff" | Comment<br/>
+|-
+| rowspan="4" | Get Failover<br/>
+| rowspan="4" | case4-3<br/>
+| 1.shut down parent cluster (clusterA),and get a record from clusterA<br/>
+| rowspan="4" | In each scenario,check the log to view the request&nbsp; redirection.<br/>
+|-
+| 2.shut down one child cluster(clusterB),and get a record from clusterB
+| <br/>
+|-
+| 3.shut down the parent and one child cluster(clusterA&B),and get a record from clusterA,B&C<br/>
+| <br/>
+|-
+| 4.shut down two children cluster(clusterB&C),and get a record from clusterA,B&C<br/>
+| <br/>
+|-
+| rowspan="6" | Scan Failover
+| rowspan="6" | case4-4<br/>
+| 1.shut down parent cluster (clusterA),and scan the cross site table from clusterA<br/>
+| rowspan="6" | In each scenario,check the log to view the request&nbsp; redirection.<br/>
+|-
+| 2.shut down one child cluster(clusterB),and scan the cross site table from clusterB<br/>
+| <br/>
+|-
+| 3.shut down the parent and one child cluster(clusterA&B),and scan the cross site table from clusterA,B&C<br/>
+| <br/>
+|-
+| 4.shut down two children cluster(clusterB&C),and scan the cross site table from clusterA,B&C<br/>
+| <br/>
+|}
+
+'''Negative Test Case:'''
+
+{| style="font-size: 12.727272033691406px; color: rgb(0, 0, 0); font-family: sans-serif; line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="813"
+|-
+! scope="col" bgcolor="#3399ff" | Case Name
+! scope="col" bgcolor="#3399ff" | Test Cases
+! scope="col" bgcolor="#3399ff" | Comment
+|-
+| rowspan="2" | Write Failover<br/>
+| 1.shut down the parent cluster(clusterA),and write to the cross site table to clusterA<br/>
+| rowspan="2" | Exceptions will be directly thrown when writting the shutting down cluster.<br/>
+|-
+| 2.shut down one child cluster(clusterB),and write to the cross site table to clusterB<br/>
+|}
+
+=== Failover Test Driver ===
+
+we have developed the failover test driver cause we should to shorten the trytime. here we use a symple case to show the usage of the failover test tool.
+
+<span style="font-size: 12px">1.check out the testcase from svn</span>
+
+<span style="font-size: 12px">2.add cluster ClusterA, ClusterB. and another cluster ClusterC is not added to the clusters.</span>
+
+<span style="font-size: 12px">3.set ClusterC to the peer of ClusterA</span>
+
+<span style="font-size: 12px">&nbsp;</span><span style="font-size: 12px">crosssite_addpeer 'ClusterA',NAME=>'Apeer1',ADDRESS=>'xxxx:2181:/hbase'</span>
+
+<span style="font-size: 12px">3. create a csbt whose&nbsp;</span><span style="font-size: 12px">REPLICATION_SCOPE is1 .</span>
+
+<span style="font-size: 12px">&nbsp; &nbsp;&nbsp;</span><span style="font-size: 12px">create_crosssitetable '</span>FailoverTest<span style="font-size: 12px">', {NAME => 'f1', REPLICATION_SCOPE => '1'</span>
+
+<span style="font-size: 12px">4.put some rows into the table</span>
+
+<span style="font-size: 12px">&nbsp; &nbsp;</span><span style="font-size: 12px">crosssite_put '</span>FailoverTest<span style="font-size: 12px">','ClusterA,100','f1','100'</span>
+
+<span style="font-size: 12px">&nbsp;&nbsp;</span><span style="font-size: 12px">&nbsp;&nbsp;</span><span style="font-size: 12px">crosssite_put '</span><span style="font-size: 12px">FailoverTest</span><span style="font-size: 12px">','ClusterA,101','f1','100'</span>
+
+<span style="font-size: 12px">&nbsp;&nbsp;</span><span style="font-size: 12px">crosssite_put '</span><span style="font-size: 12px">FailoverTest</span><span style="font-size: 12px">','ClusterA,102','f1','100'</span>
+
+<span style="font-size: 12px">5.shutdown the ClusterA</span>, now we'll use the testtool to test if the request can redirect to the peer clusterC.
+
+6.replace the jar files in the res folder with the current jars in your cluster.
+
+7.export the CSBTFailoverTestTool project to jar(eg. CSBTFailoverTestTool.jar)
+
+8.hadoop jar CSBTFailoverTestTool.jar com.intel.test.hbase.csbt.CSBTFailoverTestTool FailoverTest(tableName) ClusterA(the cluster to scan against ) <span style="font-size: 12px">ClusterA,100(the row to get)</span>
+
+9 check the test case outputs to see if it can failover to ClusterC
+
+== <span class="mw-headline" id="Test_Category_5:_HBase_Shell_Test">Test Category 5: HBase Shell Test</span> ==
+
+Here is the case summaries. You can refer to the case details in the last chapter.And due to space limitations,we only provide the positive cases details.The reference case numbers of the positive cases for each api are noted in the column "Reference Detail Case NO."
+
+{| style="font-size: 12.727272033691406px; color: rgb(0, 0, 0); font-family: sans-serif; line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="839"
+|-
+! scope="col" bgcolor="#3399ff" | Test Catalog
+! scope="col" bgcolor="#3399ff" | Reference Detail Case NO.
+! scope="col" bgcolor="#3399ff" | Positive Cases
+! scope="col" bgcolor="#3399ff" | Negative Cases
+! scope="col" bgcolor="#3399ff" | Comment
+|-
+| add_cluster
+| case5-1,case5-2
+| 1.add a cluster when no cross site table is created yet
+2.add a cluster after a cross site table is created
+
+| 1.Add a cluster when there is no glocal zookeeper configured (or an incorrect zookeeper configuration)
+2. Add a cluster which has been added before, when CSBT is created
+
+| 
+|-
+| delete_cluster
+| case5-3,case5-4
+| 1.When a CSBT has been created, delete a new added cluster
+2.When a CSBT has been created, delete an old existing cluster 3.Delete a cluster when there is glocal zookeeper configured while no CSBT is created yet.
+
+| 1.Delete a cluster when there is no glocal zookeeper configured (or an incorrect zookeeper configuration)
+2. Delete a cluster which has been deleted before, when CSBT is created .
+
+| 
+|-
+| add_peers
+| case5-5
+| 1.Add 2 peers (B, C) for an existing cluster A
+| 1.Add 1 peers (A) for an existing cluster A itself
+2.Add 2 peers (B, C) for an existing cluster A, and then add peer(B) for an existing cluster A 3.Add 2 peers(B,C) for an non-existing cluster E 4.Add 1 peer (E, which is not existing) for an existing cluster A
+
+| 
+|-
+| delete_peers
+| case5-6,case5-7
+| 1.Delete all peers for an existing cluster A
+2.Delete part of the peers for an existing cluster A (e.g. just delete B)
+
+| 1.Delete peers for an non-existing cluster D
+2.delete a not existing peer for existing cluster A 3.delete 2 peers(B is existing, E is not existing) for existing cluster A
+
+| 
+|-
+| create_crosssite table
+| case5-8
+| 1. Create Cross-Site Big Table directly
+| 1. Create a Cross-Site Big Table again when there is an existing table
+2.Create a Cross-Site Big Table when there is no glocal zookeeper configured (or incorrect zookeeper configuration) 3.Create Cross-Site Big Table with special characters (e.g. "," "-")
+
+| 
+|-
+| enable_crosssite table
+| case5-9
+| 1.Enable a disabled table
+| 1.Enable an enabled table
+2.enable a not existing table
+
+| 
+|-
+| disable_crosssite table
+| case5-9
+| 1.Disable an enabled table
+| 1.Disable an disabled table
+2.Disable a not existing table
+
+| 
+|-
+| delete_crosssite table
+| case5-10<br/>
+| 1.Delete a Cross-Site Big Table when existing table is disabled
+| 1.Delete a Cross-Site Big Table when existing table is not disabled
+2.Delete a Cross-Site Big Table when there is no existing table
+
+| 
+|-
+| list_crosssite tables
+| case5-8,case5-10,case5-11<br/>
+| 1.list all cross site tables
+2.list all cross site tables matching the given pattern 3.list all cross site tables matching the given regex
+
+| 1.list all cross site tables when no existing tables
+2.list all cross site tables when no existing tables matching the given pattern 3.list all cross site tables when no existing tables matching the given regex
+
+| 
+|-
+| list_clusters
+| case5-1,case5-2,
+case5-3,case5-4
+
+| 1.list all the clusters
+| 1.list all the clusters when no existing clusters
+| 
+|-
+| list_peers
+| case5-5,case5-6,case5-7
+| 1.list the peers of a cluster
+| 1.Gets the peers of a not existing cluster
+2.Gets the peers of a existing cluster which has no peers
+
+| 
+|-
+| add_hierarchy
+| case5-12.case5-13<br/>
+| 1. Add hierarchy to assign cluster A to the parent of cluster B & C
+2. Add hierarchy to assign cluster A to the parent of cluster B & C,and then add hierarchy to assign cluster B to the parent of cluster D & E(2 levels)
+
+| 1.Add hierarchy to assign cluster A to parent of cluster B & C twice
+2.Add hierarchy to assign cluster A to parent of cluster B & C, Add hierarchy to assign cluster A to parent of cluster B<br/>3.Add hierarchy to assign cluster A to parent of cluster B, Add hierarchy to assign cluster A to parent of cluster B & C<br/>4. Add hierarchy to assign cluster A to parent of cluster B & C, Add hierarchy to assign cluster D to parent of clusterB & C<br/>5. Add hierarchy to assign cluster A is parent of cluster B, Add hierarchy to assign cluster B is parent of cluster A (circle)
+
+| 
+|-
+| delete_hierarchy
+| case5-14,case5-15<br/>
+| 1. Delete all the hierarchy of this cluster
+2. Delete some parts of the hierarchy
+
+| 1.Delete hierarchy for an non-existing cluster
+2.delete a not existing child of existing clusterA 3.delete 2 children(B is existing, E is not existing) for existing cluster A
+
+| 
+|-
+| crosssite_put
+| case5-16,case5-17<br/>
+| 
+1.put a row into the table
+
+2.put some rows into the table&nbsp;
+
+| 1.put a row to a not existing table
+| <br/>
+|-
+| crosssite_scan
+| case5-18,case5-19,case5-20<br/>
+| 
+1.scan the whole table
+
+2.scan the table against some specific clusters
+
+3.scan the tables with filters
+
+| 
+1.scan a not existig table
+
+2.scan against a not existig cluster
+
+| <br/>
+|-
+| crosssite_delete
+| case5-21<br/>
+| 1.delete a row from the table
+| delete from a not existing table
+| <br/>
+|-
+| list_childclusters
+| case5-22<br/>
+| 1.list all the child clusters of a parent cluster
+| 1.list child clusters of a not existing cluster
+| <br/>
+|-
+| list_descendantclusters
+| case5-23<br/>
+| 1.list only the direct child clusters
+| 1.list child clusters of a not existing cluster
+| <br/>
+|}
+
+== <span class="mw-headline" id="Test_Category_5:_HBase_Shell_Test">Test Category 6: &nbsp;MapReduce over HBase&nbsp;Test</span> ==
+
+{| style="font-size: 12.727272033691406px; color: rgb(0, 0, 0); font-family: sans-serif; line-height: 19.049999237060547px; width: 500px" border="1" cellpadding="1" cellspacing="1"
+|-
+| bgcolor="#3399ff" | '''Test catalog'''<br/>
+| bgcolor="#3399ff" | '''Reference detail cases no.'''<br/>
+| bgcolor="#3399ff" | '''cases'''<br/>
+| bgcolor="#3399ff" | '''comment'''<br/>
+|-
+| InputFormatClass
+| case6-1<br/>
+| 1. run rowcount on a csbt
+| <br/>
+|-
+| OutputFormatClass
+| case6-2<br/>
+| 1.export the rows from a csbt into another csbt
+| <br/>
+|}
+
+= <span class="mw-headline" id="Test_Category.2FScenario.2FTypical_Positive_Case_Details">Test Category/Scenario/Typical Positive Case Details</span> =
+
+Due to space limitations here,we only provide the typical positive cases details for each test category.
+
+== <span class="mw-headline" id="Test_Category1:Basic_Functionaltity_Test_for_CrossSiteHBaseAdmin"><span id="Test_Category1:Basic_Functionaltity_Test_for_CrossSiteHBaseAdmin" class="mw-headline">Test Category1:<span class="mw-headline">Functionaltity Test for CrossSiteHBaseAdmin</span></span></span> ==
+
+=== <span class="mw-headline" id="case1-1_Add_cross_site_tables">case1-1 create cross site tables</span> ===
+
+{| style="font-size: 12.727272033691406px; color: rgb(0, 0, 0); font-family: sans-serif; line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="645"
+|-
+! scope="col" bgcolor="#3399ff" | Test Steps<br/>
+! scope="col" bgcolor="#3399ff" | Expected Test Result<br/>
+|-
+| 1.add clusters:clusterA,clusterB,clusterC<br/>
+| <br/>
+|-
+| 2.create a cross site table tn<br/>
+| <br/>
+|-
+| 3.check if tn is created within these clusters.<br/>
+| tn is created,and tn_clusterA,tn_clusterB,tn_clusterC exists in each corresponding cluster.<br/>
+|}
+
+=== <span class="mw-headline" id=".C2.A0Case1-2_Delete_the_cross_site_Table"><span id=".C2.A0Case1-2_Delete_the_cross_site_Table" class="mw-headline">&nbsp;Case1-2&nbsp;<span lang="EN-US">Delete</span>&nbsp;<span lang="EN-US">the cross site&nbsp;</span>Table</span></span> ===
+
+{| style="font-size: 12.727272033691406px; color: rgb(0, 0, 0); font-family: sans-serif; line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="645"
+|-
+! scope="col" bgcolor="#3399ff" | Test Steps<br/>
+! scope="col" bgcolor="#3399ff" | Expected Test Result<br/>
+|-
+| 1.the test case is based on the case1-1<br/>
+| <br/>
+|-
+| 2.disable the table tn<br/>
+| <br/>
+|-
+| 3.delete the cross site table tn<br/>
+| <br/>
+|-
+| 4.check if tn is deleted within these clusters.<br/>
+| tn is deleted
+|}
+
+=== <span class="mw-headline" id="case1-3_Modify_the_cross_site_table"><span id="case1-3_Modify_the_cross_site_table" class="mw-headline">case1-3 Modify the cross site table</span></span> ===
+
+{| style="font-size: 12.727272033691406px; color: rgb(0, 0, 0); font-family: sans-serif; line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="645"
+|-
+! scope="col" bgcolor="#3399ff" | Test Steps<br/>
+! scope="col" bgcolor="#3399ff" | Expected Test Result<br/>
+|-
+| 1.the test case is based on the case1-1<br/>
+| <br/>
+|-
+| 2.disable the table tn<br/>
+| <br/>
+|-
+| 3.modify the cross site table tn(add new column family to the table)<br/>
+| <br/>
+|-
+| 4.check if the table is modified successfully<br/>
+| the table is modified successfully
+|}
+
+=== <span class="mw-headline" id="case1-4_Add.2FDelete.2FModify_columns">case1-4 Add/Delete/Modify columns</span> ===
+
+{| style="font-size: 12.727272033691406px; color: rgb(0, 0, 0); font-family: sans-serif; line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="645"
+|-
+! scope="col" bgcolor="#3399ff" | Test Steps<br/>
+! scope="col" bgcolor="#3399ff" | Expected Test Result<br/>
+|-
+| 1.the test case is based on the case1-1<br/>
+| <br/>
+|-
+| 2.disable the table tn<br/>
+| <br/>
+|-
+| 3.add columns to tn<br/>
+| <br/>
+|-
+| 4.check if the new columns are added to the table<br/>
+| the new columns are added.
+|-
+| 5.delete the columns<br/>
+| <br/>
+|-
+| 6.check if the specified columns are deleted<br/>
+| the specified columns are deleted
+|-
+| 7.modify some columns of tn(setMaxVersions)<br/>
+| <br/>
+|-
+| 8.check if the specified columns are modified.<br/>
+| the specified columns are modified
+|}
+
+=== <span class="mw-headline" id="case1-5_Disable.2FEnable_the_the_cross_site_Table"><span id="case1-5_Disable.2FEnable_the_the_cross_site_Table" class="mw-headline">case1-5 Disable/Enable the&nbsp;<span lang="EN-US">the cross site&nbsp;</span>Table</span></span> ===
+
+{| style="font-size: 12.727272033691406px; color: rgb(0, 0, 0); font-family: sans-serif; line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="645"
+|-
+! scope="col" bgcolor="#3399ff" | Test Steps<br/>
+! scope="col" bgcolor="#3399ff" | Expected Test Result<br/>
+|-
+| 1.the test case is based on the case1-1<br/>
+| <br/>
+|-
+| 2.disable tn<br/>
+| <br/>
+|-
+| 3.check if tn is disabled<br/>
+| tn is disabled
+|-
+| 4.enable tn<br/>
+| <br/>
+|-
+| 5.check if tn is enabled<br/>
+| tn is enabled
+|}
+
+=== <span class="mw-headline" id="case1-6_isTableAvailable"><span id="case1-6_isTableAvailable" class="mw-headline">case1-6 isTableAvailable</span></span> ===
+
+{| style="font-size: 12.727272033691406px; color: rgb(0, 0, 0); font-family: sans-serif; line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="645"
+|-
+! scope="col" bgcolor="#3399ff" | Test Steps<br/>
+! scope="col" bgcolor="#3399ff" | Expected Test Result<br/>
+|-
+| 1.the test case is based on the case1-1<br/>
+| <br/>
+|-
+| 2.check if all regions of the table are available<br/>
+| if all regions of the table are available,it will return true.<br/>
+|}
+
+=== <span class="mw-headline" id="case1-7_getTableNames.28all.29"><span id="case1-7_getTableNames.28all.29" class="mw-headline">case1-7 getTableNames(all)</span></span> ===
+
+{| style="font-size: 12.727272033691406px; color: rgb(0, 0, 0); font-family: sans-serif; line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="645"
+|-
+! scope="col" bgcolor="#3399ff" | Test Steps<br/>
+! scope="col" bgcolor="#3399ff" | Expected Test Result<br/>
+|-
+| 1.repeat 3 times of the test case1-1(change the table names)<br/>
+| <br/>
+|-
+| 2.get all of the names of cross site tables<br/>
+| <br/>
+|-
+| 3.check if the result is correct<br/>
+| all of the names of cross site tables are listed
+|}
+
+=== <span class="mw-headline" id="Case1-8_getTableNames_.28matching_the_your_given_pattern_.29"><span id="Case1-8_getTableNames_.28matching_the_your_given_pattern_.29" class="mw-headline">Case1-8 getTableNames (matching the your given pattern )</span></span> ===
+
+{| style="font-size: 12.727272033691406px; color: rgb(0, 0, 0); font-family: sans-serif; line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="645"
+|-
+! scope="col" bgcolor="#3399ff" | Test Steps<br/>
+! scope="col" bgcolor="#3399ff" | Expected Test Result<br/>
+|-
+| 1.repeat 3 times of the test case1-1(change the table names,and confirm at least one table is matching your given pattern at the step2)<br/>
+| <br/>
+|-
+| 2.get all of the names of cross site tables matching the your given pattern<br/>
+| <br/>
+|-
+| 3.check if the result is correct<br/>
+| the mactching names are listed.
+|}
+
+=== <span class="mw-headline" id="case1-9_getTableNames.28matching_the_given_regex.29"><span id="case1-9_getTableNames.28matching_the_given_regex.29" class="mw-headline">case1-9 getTableNames(matching the given regex)</span></span> ===
+
+{| style="font-size: 12.727272033691406px; color: rgb(0, 0, 0); font-family: sans-serif; line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="645"
+|-
+! scope="col" bgcolor="#3399ff" | Test Steps<br/>
+! scope="col" bgcolor="#3399ff" | Expected Test Result<br/>
+|-
+| 1.repeat 3 times of the test case1-1(change the table names,and confirm at least one table is matching your given regex at the step2)<br/>
+| <br/>
+|-
+| 2.get all of the names of cross site tables matching the given regex
+| <br/>
+|-
+| 3.check if the result is correct<br/>
+| the mactching names are listed.<br/>
+|}
+
+=== <span class="mw-headline" id="case1-10_getTableDescriptors.28one_table.29"><span id="case1-10_getTableDescriptors.28one_table.29" class="mw-headline">case1-10 getTableDescriptors(one table)</span></span> ===
+
+{| style="font-size: 12.727272033691406px; color: rgb(0, 0, 0); font-family: sans-serif; line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="645"
+|-
+! scope="col" bgcolor="#3399ff" | Test Steps<br/>
+! scope="col" bgcolor="#3399ff" | Expected Test Result<br/>
+|-
+| 1.the test case is based on the case1-1<br/>
+| <br/>
+|-
+| 2.get the Descriptor of the table tn<br/>
+| <br/>
+|-
+| 3.check if the result is correct<br/>
+| the Descriptor of the table tn is listed.<br/>
+|}
+
+=== <span class="mw-headline" id="case1-11_getTableDescriptors.28a_list_of_tables.29"><span id="case1-11_getTableDescriptors.28a_list_of_tables.29" class="mw-headline">case1-11 getTableDescriptors(a list of tables)</span></span> ===
+
+{| style="font-size: 12.727272033691406px; color: rgb(0, 0, 0); font-family: sans-serif; line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="645"
+|-
+! scope="col" bgcolor="#3399ff" | Test Steps<br/>
+! scope="col" bgcolor="#3399ff" | Expected Test Result<br/>
+|-
+| 1.repeat 3 times of the test case1-1(change the table names)<br/>
+| <br/>
+|-
+| 2.get the Descriptors of the list of tables created at step1<br/>
+| <br/>
+|-
+| 3.check if the result is correct<br/>
+| the Descriptors of the list of tables are listed
+|}
+
+=== <span class="mw-headline" id="case1-12_listTables.28all.29"><span id="case1-12_listTables.28all.29" class="mw-headline">case1-12 listTables(all)</span></span> ===
+
+{| style="font-size: 12.727272033691406px; color: rgb(0, 0, 0); font-family: sans-serif; line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="645"
+|-
+! scope="col" bgcolor="#3399ff" | Test Steps<br/>
+! scope="col" bgcolor="#3399ff" | Expected Test Result<br/>
+|-
+| 1.repeat 3 times of the test case1-1(change the table names)<br/>
+| <br/>
+|-
+| 2.list all the&nbsp; cross site tables created at step1<br/>
+| <br/>
+|-
+| 3.check if the result contains all the tables<br/>
+| all tables are listed.<br/>
+|}
+
+=== <span class="mw-headline" id="case1-13_listTables.28matching_the_given_pattern.29"><span id="case1-13_listTables.28matching_the_given_pattern.29" class="mw-headline">case1-13 listTables(matching the given pattern)</span></span> ===
+
+{| style="font-size: 12.727272033691406px; color: rgb(0, 0, 0); font-family: sans-serif; line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="645"
+|-
+! scope="col" bgcolor="#3399ff" | Test Steps<br/>
+! scope="col" bgcolor="#3399ff" | Expected Test Result<br/>
+|-
+| 1.repeat 3 times of the test case1-1(change the table names,and confirm at least one table is matching your given pattern at the step2)<br/>
+| <br/>
+|-
+| 2.list the cross site tables matching the your given pattern
+| <br/>
+|-
+| 3.check if the result is correct<br/>
+| the matching result is listed.
+|}
+
+=== <span class="mw-headline" id="case1-14_listTables.28matching_the_given_regex_.29"><span id="case1-14_listTables.28matching_the_given_regex_.29" class="mw-headline">case1-14 listTables(matching the given regex )</span></span> ===
+
+{| style="font-size: 12.727272033691406px; color: rgb(0, 0, 0); font-family: sans-serif; line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="645"
+|-
+! scope="col" bgcolor="#3399ff" | Test Steps<br/>
+! scope="col" bgcolor="#3399ff" | Expected Test Result<br/>
+|-
+| 1.repeat 3 times of the test case1-1(change the table names,and confirm at least one table is matching your given regex at the step2)<br/>
+| <br/>
+|-
+| 2.list the&nbsp; cross site tables matching the given regex
+| <br/>
+|-
+| 3.check if the result is correct<br/>
+| the matching result is listed.
+|}
+
+=== <span class="mw-headline" id="case1-15_flush"><span id="case1-15_flush" class="mw-headline">case1-15 flush</span></span> ===
+
+{| style="font-size: 12.727272033691406px; color: rgb(0, 0, 0); font-family: sans-serif; line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="645"
+|-
+! scope="col" bgcolor="#3399ff" | Test Steps<br/>
+! scope="col" bgcolor="#3399ff" | Expected Test Result<br/>
+|-
+| 1.the test case is based on the case1-1<br/>
+| <br/>
+|-
+| 2.fulsh the table tn<br/>
+| <br/>
+|-
+| 3.check if the flush operation is successful.<br/>
+| the flush operation is successful
+|}
+
+=== <span class="mw-headline" id="case1-16_close"><span id="case1-16_close" class="mw-headline">case1-16 close</span></span> ===
+
+{| style="font-size: 12.727272033691406px; color: rgb(0, 0, 0); font-family: sans-serif; line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="645"
+|-
+! scope="col" bgcolor="#3399ff" | Test Steps<br/>
+! scope="col" bgcolor="#3399ff" | Expected Test Result<br/>
+|-
+| 1.the test case is based on the case1-1<br/>
+| <br/>
+|-
+| 2.close the connection<br/>
+| <br/>
+|-
+| 3.check if the connection is closed.<br/>
+| the connection is closed.
+|}
+
+=== <span class="mw-headline" id="Case1-17_Add_a_cluster_after_a_cross_site_table_is_created"><span id="Case1-17_Add_a_cluster_after_a_cross_site_table_is_created" class="mw-headline">Case1-17 Add a cluster after a cross site table is created</span></span> ===
+
+{| style="font-size: 12.727272033691406px; color: rgb(0, 0, 0); font-family: sans-serif; line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="645"
+|-
+! scope="col" bgcolor="#3399ff" | Test Steps<br/>
+! scope="col" bgcolor="#3399ff" | Expected Test Result<br/>
+|-
+| 1.the test case is based on the case1-1<br/>
+| <br/>
+|-
+| 2.add another cluster:clusterD<br/>
+| <br/>
+|-
+| 3.check if the table partition of tn will be created in clusterD
+| the table partition of tn is created in clusterD
+|}
+
+=== <span class="mw-headline" id="case1-18_Add_a_cluster_whose_REPLICATION_SCOPE_is_0">case1-18 Add a cluster with different zookeeper sequence from hbase-site.xml</span> ===
+
+{| style="font-size: 12.727272033691406px; color: rgb(0, 0, 0); font-family: sans-serif; line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="645"
+|-
+! scope="col" bgcolor="#3399ff" | Test Steps<br/>
+! scope="col" bgcolor="#3399ff" | Expected Test Result<br/>
+|-
+| 1.the test case is based on the case1-1<br/>
+| <br/>
+|-
+| 2.create another cluster:clusterD, and note clusterD address with the different zookeeper sequence&nbsp; from hbase-site.xml<br/>
+| <br/>
+|-
+| 3.add clusterD<br/>
+| <br/>
+|-
+| 4.use listclusters to see if clusterD is added successfully.<br/>
+| clusterD is added successfully.<br/>
+|-
+| 5.create a csbt<br/>
+| <br/>
+|-
+| 6.check if the table can be created.<br/>
+| table can be created.<br/>
+|}
+
+=== <span class="mw-headline" id="case1-19_Delete_a_new_added_cluster">case1-19 Delete a new added cluster</span> ===
+
+{| style="font-size: 12.727272033691406px; color: rgb(0, 0, 0); font-family: sans-serif; line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="645"
+|-
+! scope="col" bgcolor="#3399ff" | Test Steps<br/>
+! scope="col" bgcolor="#3399ff" | Expected Test Result<br/>
+|-
+| 1.the test case is based on the case1-17<br/>
+| <br/>
+|-
+| 2.delete the new added cluster:clusterD &nbsp;&nbsp;
+| <br/>
+|-
+| 3.check if clusterD is deleted
+| clusterD is deleted,but the table in clusterD is not deleted.
+|}
+
+=== <span class="mw-headline" id="case1-20_delete_an_old_existing_cluster"><span id="case1-20_delete_an_old_existing_cluster" class="mw-headline">case1-20&nbsp;<span lang="EN-US">delete an old existing cluster</span></span></span> ===
+
+{| style="font-size: 12.727272033691406px; color: rgb(0, 0, 0); font-family: sans-serif; line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="645"
+|-
+! scope="col" bgcolor="#3399ff" | Test Steps<br/>
+! scope="col" bgcolor="#3399ff" | Expected Test Result<br/>
+|-
+| 1.the test case is based on the case1-1<br/>
+| <br/>
+|-
+| 2.delete one cluster(clusterA) &nbsp;&nbsp;
+| <br/>
+|-
+| 3.check if clusterA is deleted
+| clusterA is deleted,but the table in clusterA is not deleted.<br/>
+|}
+
+=== <span class="mw-headline" id="Case1-21_Add_the_peers_for_the_target_cluster"><span id="Case1-21_Add_the_peers_for_the_target_cluster" class="mw-headline">Case1-21&nbsp;<span lang="EN-US">Add peers for the target cluster</span></span></span> ===
+
+{| style="font-size: 12.727272033691406px; color: rgb(0, 0, 0); font-family: sans-serif; line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="645"
+|-
+! scope="col" bgcolor="#3399ff" | Test Steps<br/>
+! scope="col" bgcolor="#3399ff" | Expected Test Result<br/>
+|-
+| 1.create the target cluster:clusterA,and another two clusters: clusterB,clusterC<br/>
+| <br/>
+|-
+| 2.add clusterB&clusterC to the peers of clusterA<br/>
+| <br/>
+|-
+| 3.create csbt tn whose <span lang="EN-US">REPLICATION_SCOPE is 1</span><br/>
+| <br/>
+|-
+| 4.check if the tn_clusterA exists in clusterB and clusterC.<br/>
+| tn_clusterA exists in clusterB and clusterC.<br/>
+|-
+| 5.put some rows to tn whose row begins with "clusterA,"<br/>
+| <br/>
+|-
+| 6.check if the new added rows can be scanned from table&nbsp; tn_clusterA in clusterB&clusterC<br/>
+| the new added rows can be scanned from table&nbsp; tn_clusterA in clusterB&clusterC<br/>
+|}
+
+=== <span class="mw-headline" id="Case1-22.C2.A0_Delete_all_the_peers_from_the_target_cluster.5Bedit.5D"><span id="Case1-22.C2.A0_Delete_all_the_peers_from_the_target_cluster" class="mw-headline"><span lang="EN-US">Case1-22&nbsp;&nbsp;Delete all the peers from the target cluster</span></span></span> ===
+
+{| style="font-size: 12.727272033691406px; color: rgb(0, 0, 0); font-family: sans-serif; line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="645"
+|-
+! scope="col" bgcolor="#3399ff" | Test Steps<br/>
+! scope="col" bgcolor="#3399ff" | Expected Test Result<br/>
+|-
+| 1.the case is based on case1-21<br/>
+| <br/>
+|-
+| 2.delete the peers from clusterA<br/>
+| <br/>
+|-
+| 3.check if clusterB&clusterC is deleted from the peers of clusterA, and if the slave tables in clusterB&clusterC are deleted.
+| clusterB&clusterC is deleted from the peers of clusterA, and&nbsp; the slave tables in clusterB&clusterC are deleted<br/>
+|}
+
+=== <span class="mw-headline" id="Case1-23.C2.A0_Delete_part_of.C2.A0_the_peers_from_the_target_cluster.5Bedit.5D"><span id="Case1-23.C2.A0_Delete_part_of.C2.A0_the_peers_from_the_target_cluster" class="mw-headline"><span lang="EN-US">Case1-23&nbsp;&nbsp;Delete part of&nbsp; the peers from the target cluster</span></span></span> ===
+
+{| style="font-size: 12.727272033691406px; color: rgb(0, 0, 0); font-family: sans-serif; line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="645"
+|-
+! scope="col" bgcolor="#3399ff" | Test Steps<br/>
+! scope="col" bgcolor="#3399ff" | Expected Test Result<br/>
+|-
+| 1.the case is based on case1-21<br/>
+| <br/>
+|-
+| 2.delete the one peer (clusterB)&nbsp; from clusterA<br/>
+| <br/>
+|-
+| 3.check if clusterB is deleted from the peers of clusterA, and if the slave tables in clusterB are deleted.
+| clusterB is deleted from the peers of clusterA, and the slave tables in clusterB are deleted<br/>
+|}
+
+=== <span class="mw-headline" id="Case1-24_Add_a_hierarchy_among_the_clusters.281_level.29.5Bedit.5D"><span id="Case1-24_Add_a_hierarchy_among_the_clusters.281_level.29" class="mw-headline"><span lang="EN-US">Case1-24 Add a hierarchy among the clusters</span>(1 level)</span></span> ===
+
+{| style="font-size: 12.727272033691406px; color: rgb(0, 0, 0); font-family: sans-serif; line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="645"
+|-
+! scope="col" bgcolor="#3399ff" | Test Steps<br/>
+! scope="col" bgcolor="#3399ff" | Expected Test Result<br/>
+|-
+| 1.create clusters(clusterA,clusterB,clusterC)<br/>
+| <br/>
+|-
+| 2.<span lang="EN-US">Add hierarchy to assign cluster A to the parent of cluster B & C</span><br/>
+| <br/>
+|-
+| 3.check if the hierarchy is added successfully.<br/>
+| the hierarchy is added successfully,clusterA is the parent of clusterB&C.
+|-
+| 4.create csbt tn<br/>
+| <br/>
+|-
+| 5.put three rows which begin with "clusterA,","clusterB"&"clusterC"<br/>
+| <br/>
+|-
+| 6.scan tn against clusterA<br/>
+| <br/>
+|-
+| 7.check if all the three rows can be listed.<br/>
+| all the three rows can be listed<br/>
+|}
+
+=== <span class="mw-headline" id="Case1-25_Add_two_hierarchies_among_the_clusters.282_levels.29.5Bedit.5D"><span id="Case1-25_Add_two_hierarchies_among_the_clusters.282_levels.29" class="mw-headline"><span lang="EN-US">Case1-25 Add Hierachies among the clusters</span>(2 levels)</span></span> ===
+
+{| style="font-size: 12.727272033691406px; color: rgb(0, 0, 0); font-family: sans-serif; line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="645"
+|-
+! scope="col" bgcolor="#3399ff" | Test Steps<br/>
+! scope="col" bgcolor="#3399ff" | Expected Test Result<br/>
+|-
+| 1.the test case is based on case1-24<br/>
+| <br/>
+|-
+| 2.<span lang="EN-US">create another two clusters:clusterD,clusterE</span>
+| <br/>
+|-
+| 3.<span lang="EN-US">add hierarchy to assign cluster B to the parent of cluster D & E</span>
+| <br/>
+|-
+| 4.check if the hierarchy is added successfully.<br/>
+| the hierarchy is added successfully,clusterB is the parent of clusterD&E.
+|-
+| 5.create csbt tn<br/>
+| <br/>
+|-
+| 6.put five rows which begin with "clusterA,","clusterB","clusterC","clusterD"&"clusterE"<br/>
+| <br/>
+|-
+| 7.scan tn against clusterA<br/>
+| <br/>
+|-
+| 8.check if all the rows can be listed.<br/>
+| all the rows can be listed.<br/>
+|-
+| 9.scan tn against clusterB<br/>
+| "clusterB","clusterD"&"clusterE" the three rows can be listed.<br/>
+|}
+
+=== <span class="mw-headline" id="Case1-26_Delete.C2.A0_part_of_the_hierarchy_among_the_clusters.5Bedit.5D"><span id="Case1-26_Delete.C2.A0_part_of_the_hierarchy_among_the_clusters" class="mw-headline"><span lang="EN-US">Case1-26&nbsp;Delete&nbsp; part of the hierarchy among the clusters</span></span></span> ===
+
+{| style="font-size: 12.727272033691406px; color: rgb(0, 0, 0); font-family: sans-serif; line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="645"
+|-
+! scope="col" bgcolor="#3399ff" | Test Steps<br/>
+! scope="col" bgcolor="#3399ff" | Expected Test Result<br/>
+|-
+| 1.the case is based on case1-24<br/>
+| <br/>
+|-
+| 2.delete the child clusterB<br/>
+| <br/>
+|-
+| 3.check if the hierarchy is deleted successfully.<br/>
+| clusterA is not the parent of clusterB
+|-
+| 4.scan tn against clusterA<br/>
+| <br/>
+|-
+| 5.check if "clusterB" row can't be listed .<br/>
+| "clusterB" row can't be listed .<br/>
+|}
+
+=== <span class="mw-headline" id="Case1-27_Delete.C2.A0_all_the_hierarchies_among_the_clusters.5Bedit.5D"><span id="Case1-27_Delete.C2.A0_all_the_hierarchies_among_the_clusters" class="mw-headline"><span lang="EN-US">Case1-27 Delete all the hierachies among the clusters</span></span></span> ===
+
+{| style="font-size: 12.727272033691406px; color: rgb(0, 0, 0); font-family: sans-serif; line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="645"
+|-
+! scope="col" bgcolor="#3399ff" | Test Steps<br/>
+! scope="col" bgcolor="#3399ff" | Expected Test Result<br/>
+|-
+| 1.the case is based on case1-24<br/>
+| <br/>
+|-
+| 2.delete all the hierarchies among the clusters<br/>
+| <br/>
+|-
+| 3.check if all the hierarchies are&nbsp; deleted successfully.<br/>
+| all the hierarchies are&nbsp; deleted successfully,clusterA is not the parent of clusterB&clusterC<br/>
+|-
+| 4.scan tn against clusterA<br/>
+| <br/>
+|-
+| 5.check if "clusterB"and "clusterC" rows can't be listed .<br/>
+| "clusterB"and "clusterC" rows can't be listed<br/>
+|}
+
+== <span class="mw-headline" id="Test_Category2:Basic_Functionaltity_Test_for_CrossSiteHTable.5Bedit.5D"><span id="Test_Category2:Basic_Functionaltity_Test_for_CrossSiteHTable" class="mw-headline">Test Category2:&nbsp;<span class="mw-headline">Functionaltity Test for&nbsp;</span>CrossSiteHTable</span></span> ==
+
+The following cases are all based on case1-1,including 3clusters:clusterA,clusterB&clusterC,and the cross site table tn.
+
+=== <span class="mw-headline" id="case2-1_get_certain_cells.5Bedit.5D"><span id="case2-1_get_certain_cells" class="mw-headline">case2-1 get certain cells</span></span> ===
+
+{| style="font-size: 12.727272033691406px; color: rgb(0, 0, 0); font-family: sans-serif; line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="732"
+|-
+! scope="col" bgcolor="#3399ff" | Test Steps<br/>
+! scope="col" bgcolor="#3399ff" | Expected Test Result<br/>
+|-
+| 1.get certain cells from a given row from tn.
+| <br/>
+|-
+| 2.check if the certain cells matching the given row are returned.<br/>
+| the certain cells matching the given row are returned
+|-
+| 3.get certain cells from the given batch of rows from tn.
+| <br/>
+|-
+| 4.check if the certain cells matching the given rows are returned.<br/>
+| the certain cells matching the given rows are returned
+|}
+
+=== <span class="mw-headline" id="case2-2_get_RegionLocation.5Bedit.5D"><span id="case2-2_get_RegionLocation" class="mw-headline">case2-2 get RegionLocation</span></span> ===
+
+{| style="font-size: 12.727272033691406px; color: rgb(0, 0, 0); font-family: sans-serif; line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="732"
+|-
+! scope="col" bgcolor="#3399ff" | Test Steps<br/>
+! scope="col" bgcolor="#3399ff" | Expected Test Result<br/>
+|-
+| 1.get the region on which the given row is being served
+| <br/>
+|-
+| 2.check if the certain region serving the given row is returned.<br/>
+| the certain region serving the given row is returned
+|-
+| 3.get the region location hosting passed row
+| <br/>
+|-
+| 4.check if the certain region hosting the given row is returned.
+| the certain region serving the given row is returned
+|-
+| 5.Get all the regions and their address for tn
+| <br/>
+|-
+| 6.check if all the regions and their address for tn are returned.<br/>
+| all the regions and their address for tn are returned.
+|}
+
+=== <span class="mw-headline" id="Case2-3_Scan_the_cross_site_table_in_all_the_clusters.5Bedit.5D"><span id="Case2-3_Scan_the_cross_site_table_in_all_the_clusters" class="mw-headline">Case2-3 Scan the cross site table against all the clusters</span></span> ===
+
+{| style="font-size: 12.727272033691406px; color: rgb(0, 0, 0); font-family: sans-serif; line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="661"
+|-
+! scope="col" bgcolor="#3399ff" | Test Steps<br/>
+! scope="col" bgcolor="#3399ff" | Expected Test Result<br/>
+|-
+| 1.create clusters:clusterA,clusterB,clusterC<br/>
+| <br/>
+|-
+| 2.create a cross site table tn
+| <br/>
+|-
+| 3.scan tn against all the clusters<br/>
+| all records are listed<br/>
+|}
+
+=== <span class="mw-headline" id="Case2-4_Scan_the_cross_site_table_only_in_part_of_the_clusters.5Bedit.5D"><span id="Case2-4_Scan_the_cross_site_table_only_in_part_of_the_clusters" class="mw-headline">Case2-4 Scan the cross site table only against part of the clusters</span></span> ===
+
+{| style="font-size: 12.727272033691406px; color: rgb(0, 0, 0); font-family: sans-serif; line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="658"
+|-
+! scope="col" bgcolor="#3399ff" | Test Steps<br/>
+! scope="col" bgcolor="#3399ff" | Expected Test Result<br/>
+|-
+| 1.create clusters:clusterA,clusterB,clusterC<br/>
+| <br/>
+|-
+| 2.create a cross site table tn<br/>
+| <br/>
+|-
+| 3.scan tn with start/end key only against clusterA and clusterB<br/>
+| the matching records are listed<br/>
+|}
+
+=== <span class="mw-headline" id="Case2-5_Scan_the_cross_site_table_in_the_parent_cluster_with_hierarchy.5Bedit.5D"><span id="Case2-5_Scan_the_cross_site_table_in_the_parent_cluster_with_hierarchy" class="mw-headline">Case2-5 Scan the cross site table against the parent cluster with hierarchy</span></span> ===
+
+{| style="font-size: 12.727272033691406px; color: rgb(0, 0, 0); font-family: sans-serif; line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="661"
+|-
+! scope="col" bgcolor="#3399ff" | Test Steps<br/>
+! scope="col" bgcolor="#3399ff" | Expected Test Result<br/>
+|-
+| 1.create clusters:clusterA,clusterB,clusterC<br/>
+| <br/>
+|-
+| 2.add a hierarchy to the clusters
+| <br/>
+|-
+| 3.create a cross site table tn<br/>
+| <br/>
+|-
+| 4.scan tn against the parent cluster:clusterA<br/>
+| all records including that in clusterB&C are listed.<br/>
+|}
+
+=== <span class="mw-headline" id="Case2-6_Scan_the_cross_site_table_in_the_children_cluster_with_hierarchy.5Bedit.5D"><span id="Case2-6_Scan_the_cross_site_table_in_the_children_cluster_with_hierarchy" class="mw-headline">Case2-6 Scan the cross site table against the children cluster with hierarchy</span></span> ===
+
+{| style="font-size: 12.727272033691406px; color: rgb(0, 0, 0); font-family: sans-serif; line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="664"
+|-
+! scope="col" bgcolor="#3399ff" | Test Steps<br/>
+! scope="col" bgcolor="#3399ff" | Expected Test Result<br/>
+|-
+| 1.create clusters:clusterA,clusterB,clusterC<br/>
+| <br/>
+|-
+| 2.add a hierarchy to the clusters
+| <br/>
+|-
+| 3.create a cross site table tn
+| <br/>
+|-
+| 4.scan tn against the children cluster:clusterB<br/>
+| the rows in clusterB can be listed.<br/>
+|}
+
+=== <span class="mw-headline" id="case2-7_getRegions_In_a_Range.5Bedit.5D"><span id="case2-7_getRegions_In_a_Range" class="mw-headline">case2-7 getRegions In a Range</span></span> ===
+
+{| style="font-size: 12.727272033691406px; color: rgb(0, 0, 0); font-family: sans-serif; line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="664"
+|-
+! scope="col" bgcolor="#3399ff" | Test Steps<br/>
+! scope="col" bgcolor="#3399ff" | Expected Test Result<br/>
+|-
+| 1.create clusters:clusterA,clusterB,clusterC<br/>
+| <br/>
+|-
+| 2.create a cross site table tn<br/>
+| <br/>
+|-
+| 3.get the corresponding regions for a given range of keys<br/>
+| <br/>
+|-
+| 4.check if the corresponding region are listed<br/>
+| the corresponding region are listed
+|}
+
+=== <span class="mw-headline" id="case2-8_Put_some_data_in_the_table.5Bedit.5D"><span id="case2-8_Put_some_data_in_the_table" class="mw-headline">case2-8 Put some data in the table</span></span> ===
+
+{| style="font-size: 12.727272033691406px; color: rgb(0, 0, 0); font-family: sans-serif; line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="732"
+|-
+! scope="col" bgcolor="#3399ff" | Test Steps<br/>
+! scope="col" bgcolor="#3399ff" | Expected Test Result<br/>
+|-
+| 1.create clusters:clusterA,clusterB,clusterC<br/>
+| <br/>
+|-
+| 2.create a cross site table tn<br/>
+| <br/>
+|-
+| 3.<span lang="EN-US">Put a record with the row key clusterA,00011 to the cross site table</span><br/>
+| <br/>
+|-
+| 
+4.check if&nbsp;<span lang="EN-US">the record is put into the table partition (the table name of this partition should be ''tn_clusterA'') in clusterA of the cross site table.</span>
+
+| <span lang="EN-US">the record is put into the table partition</span><br/>
+|}
+
+=== <span class="mw-headline" id="case2-9_Increment.5Bedit.5D"><span id="case2-9_Increment" class="mw-headline">case2-9 Increment</span></span> ===
+
+{| style="font-size: 12.727272033691406px; color: rgb(0, 0, 0); font-family: sans-serif; line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="667"
+|-
+! scope="col" bgcolor="#3399ff" | Test Steps<br/>
+! scope="col" bgcolor="#3399ff" | Expected Test Result<br/>
+|-
+| 1.create clusters:clusterA,clusterB,clusterC<br/>
+| <br/>
+|-
+| 2.create a cross site table tn<br/>
+| <br/>
+|-
+| 3.Increment mutiple columns within a specific single row<br/>
+| <br/>
+|-
+| 4.check if the specific columns are incremented.<br/>
+| the specific columns are incremented.<br/>
+|-
+| 5.increment one column value into tn<br/>
+| 
+|-
+| 6.check if the column value is incremented.<br/>
+| the column value is incremented.<br/>
+|}
+
+=== <span class="mw-headline" id="case2-10_delete_.5Bedit.5D"><span id="case2-10_delete" class="mw-headline">case2-10 delete</span></span>some data from the table ===
+
+{| style="font-size: 12.727272033691406px; color: rgb(0, 0, 0); font-family: sans-serif; line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="667"
+|-
+! scope="col" bgcolor="#3399ff" | Test Steps<br/>
+! scope="col" bgcolor="#3399ff" | Expected Test Result<br/>
+|-
+| 1.create clusters:clusterA,clusterB,clusterC<br/>
+| <br/>
+|-
+| 2.create a cross site table tn<br/>
+| <br/>
+|-
+| 3.delete one specified row.<br/>
+| <br/>
+|-
+| 4.check if the specific row is deleted<br/>
+| the specific row is deleted
+|-
+| 5.delete the specified cells/rows in bulk<br/>
+| <br/>
+|-
+| 6.check if the specified cells/rows are deleted.<br/>
+| the specified cells/rows are deleted.
+|}
+
+=== <span class="mw-headline" id="Case2-11_Execute_the_coprocessor_in_all_the_clusters.5Bedit.5D"><span id="Case2-11_Execute_the_coprocessor_in_all_the_clusters" class="mw-headline">Case2-11 Execute the coprocessor in all the clusters</span></span> ===
+
+{| style="font-size: 12.727272033691406px; color: rgb(0, 0, 0); font-family: sans-serif; line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="667"
+|-
+! scope="col" bgcolor="#3399ff" | Test Steps<br/>
+! scope="col" bgcolor="#3399ff" | Expected Test Result<br/>
+|-
+| 1.create clusters:clusterA,clusterB,clusterC<br/>
+| <br/>
+|-
+| 2.create a cross site table tn<br/>
+| <br/>
+|-
+| 3.Execute the coprocessor&nbsp; against tn in all the clusters<span lang="EN-US">.</span>(eg. rowcounter )<br/>
+| all the rows can be counted.<br/>
+|}
+
+=== <span class="mw-headline" id="Case2-12_Execute_the_coprocessor_only_in_part_of_the_clusters.5Bedit.5D"><span id="Case2-12_Execute_the_coprocessor_only_in_part_of_the_clusters" class="mw-headline">Case2-12 Execute the coprocessor only in part of the clusters</span></span> ===
+
+{| style="font-size: 12.727272033691406px; color: rgb(0, 0, 0); font-family: sans-serif; line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="667"
+|-
+! scope="col" bgcolor="#3399ff" | Test Steps<br/>
+! scope="col" bgcolor="#3399ff" | Expected Test Result<br/>
+|-
+| 1.create clusters:clusterA,clusterB,clusterC<br/>
+| <br/>
+|-
+| 2.create a cross site table tn<br/>
+| <br/>
+|-
+| 3.Execute the coprocessor against tn<span lang="EN-US">only in part of the clusters</span>(eg. rowcounter )<br/>
+| only the rows in the against clusters can be counted.<br/>
+|}
+
+=== <span class="mw-headline" id="Case2-11_Execute_the_coprocessor_in_all_the_clusters.5Bedit.5D"><span id="Case2-11_Execute_the_coprocessor_in_all_the_clusters" class="mw-headline">Case2-13 Execute the coprocessor in all the clusters</span></span> in batch ===
+
+{| border="1" cellpadding="1" cellspacing="1" width="667"
+|-
+! scope="col" bgcolor="#3399ff" | Test Steps<br/>
+! scope="col" bgcolor="#3399ff" | Expected Test Result<br/>
+|-
+| 1.create clusters:clusterA,clusterB,clusterC<br/>
+| <br/>
+|-
+| 2.create a cross site table tn<br/>
+| <br/>
+|-
+| 3.Execute the coprocessor&nbsp; against tn in all the clusters<span lang="EN-US">in batch.</span>(eg. rowcounter )<br/>
+| all the rows can be counted.<br/>
+|}
+
+=== <span class="mw-headline" id="Case2-12_Execute_the_coprocessor_only_in_part_of_the_clusters.5Bedit.5D"><span id="Case2-12_Execute_the_coprocessor_only_in_part_of_the_clusters" class="mw-headline">Case2-14 Execute the coprocessor only in part of the clusters</span></span> in batch ===
+
+{| border="1" cellpadding="1" cellspacing="1" width="667"
+|-
+! scope="col" bgcolor="#3399ff" | Test Steps<br/>
+! scope="col" bgcolor="#3399ff" | Expected Test Result<br/>
+|-
+| 1.create clusters:clusterA,clusterB,clusterC<br/>
+| <br/>
+|-
+| 2.create a cross site table tn<br/>
+| <br/>
+|-
+| 3.Execute the coprocessor against tn<span lang="EN-US">only in part of the clusters in batch</span>(eg. rowcounter )<br/>
+| only the rows in the against clusters can be counted.<br/>
+|}
+
+== <span class="mw-headline" id="Test_Category_3:.C2.A0Zookeeper_HA_Test_.5Bedit.5D"><span id="Test_Category_3:.C2.A0Zookeeper_HA_Test_2" class="mw-headline">Test Category 3:&nbsp;Zookeeper HA Test&nbsp;</span></span> ==
+
+=== <span class="mw-headline" id="case3-1_Zookeeper_HA_Test_without_hierarchy.28shut_down_one_global_zookeeper_.29.5Bedit.5D"><span id="case3-1_Zookeeper_HA_Test_without_hierarchy.28shut_down_one_global_zookeeper_.29" class="mw-headline">case3-1 Zookeeper HA Test without hierarchy(shut down one global zookeeper )</span></span> ===
+
+{| style="font-size: 12.727272033691406px; color: rgb(0, 0, 0); font-family: sans-serif; line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="667"
+|-
+! scope="col" bgcolor="#3399ff" | Test Steps<br/>
+! scope="col" bgcolor="#3399ff" | Expected Test Result<br/>
+|-
+| 1.create clusters:clusterA,clusterB,clusterC<br/>
+| <br/>
+|-
+| 2.create a cross site table tn<br/>
+| <br/>
+|-
+| 3.shut down one global zookeeper<br/>
+| <br/>
+|-
+| 4.scan the table<br/>
+| the scan operation can work well<br/>
+|-
+| 5.put a row into the table<br/>
+| the put operation can work well<br/>
+|-
+| 6.delete the row<br/>
+| the delete operation can work well<br/>
+|-
+| 7.delete clusterC<br/>
+| clusterC can be deleted successfully.<br/>
+|-
+| 8.add clusterC back<br/>
+| clusterC can be added back successfully.<br/>
+|-
+| 9.disable and delete the table tn.<br/>
+| tn is deleted successfully.<br/>
+|}
+
+=== <span class="mw-headline" id="case3-1_Zookeeper_HA_Test_without_hierarchy.28shut_down_one_global_zookeeper_.29.5Bedit.5D"><span id="case3-1_Zookeeper_HA_Test_without_hierarchy.28shut_down_one_global_zookeeper_.29" class="mw-headline">case3-2 Zookeeper HA Test without hierarchy(shut down two global zookeepers )</span></span> ===
+
+{| border="1" cellpadding="1" cellspacing="1" width="667"
+|-
+! scope="col" bgcolor="#3399ff" | Test Steps<br/>
+! scope="col" bgcolor="#3399ff" | Expected Test Result<br/>
+|-
+| 1.create clusters:clusterA,clusterB,clusterC<br/>
+| <br/>
+|-
+| 2.create a cross site table tn<br/>
+| <br/>
+|-
+| 3.shut down two global zookeepers<br/>
+| <br/>
+|-
+| 4.scan the table<br/>
+| the scan operation can work well<br/>
+|-
+| 5.put a row into the table<br/>
+| the put operation can work well<br/>
+|-
+| 6.delete the row<br/>
+| the delete operation can work well<br/>
+|-
+| 7.delete clusterC<br/>
+| clusterC can be deleted successfully.<br/>
+|-
+| 8.add clusterC back<br/>
+| clusterC can be added back successfully.<br/>
+|-
+| 9.disable and delete the table tn.<br/>
+| tn is deleted successfully.<br/>
+|}
+
+=== <span class="mw-headline" id="case3-2_Zookeeper_HA_Test_with_hierarchy.28shut_down_the_global_zookeeper_of_the_parent_cluster.29.5Bedit.5D"><span id="case3-2_Zookeeper_HA_Test_with_hierarchy.28shut_down_the_global_zookeeper_of_the_parent_cluster.29" class="mw-headline">case3-3 Zookeeper HA Test with hierarchy(shut down one global zookeeper)</span></span> ===
+
+{| style="font-size: 12.727272033691406px; color: rgb(0, 0, 0); font-family: sans-serif; line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="667"
+|-
+! scope="col" bgcolor="#3399ff" | Test Steps<br/>
+! scope="col" bgcolor="#3399ff" | Expected Test Result<br/>
+|-
+| 1.create clusters:clusterA,clusterB,clusterC<br/>
+| <br/>
+|-
+| 2.add hierarchy in the clusters<br/>
+| A become the parent of B and C.<br/>
+|-
+| 3.create a cross site table tn<br/>
+| <br/>
+|-
+| 3.shut down one global zookeeper<br/>
+| <br/>
+|-
+| 4.scan the table against cluserA<br/>
+| the scan can work well, all the rows in A,B&C are listed.<br/>
+|-
+| 5.scan the table against clusterB<br/>
+| the scan can work well, only the rows in B are listed.<br/>
+|-
+| 6.put a row into the table<br/>
+| the put operation can work well<br/>
+|-
+| 7.delete the row<br/>
+| the delete operation can work well<br/>
+|-
+| 8.delete clusterC<br/>
+| clusterC can be deleted successfully.<br/>
+|-
+| 9.add clusterC back<br/>
+| clusterC can be added back successfully.<br/>
+|-
+| 10.disable and delete the table tn.<br/>
+| tn is deleted successfully.<br/>
+|}
+
+=== <span class="mw-headline" id="case3-2_Zookeeper_HA_Test_with_hierarchy.28shut_down_the_global_zookeeper_of_the_parent_cluster.29.5Bedit.5D"><span id="case3-2_Zookeeper_HA_Test_with_hierarchy.28shut_down_the_global_zookeeper_of_the_parent_cluster.29" class="mw-headline">case3-4 Zookeeper HA Test with hierarchy(shut down two global zookeepers</span></span> ===
+
+{| style="font-size: 12.727272033691406px; color: rgb(0, 0, 0); font-family: sans-serif; line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="667"
+|-
+! scope="col" bgcolor="#3399ff" | Test Steps<br/>
+! scope="col" bgcolor="#3399ff" | Expected Test Result<br/>
+|-
+| 1.create clusters:clusterA,clusterB,clusterC<br/>
+| <br/>
+|-
+| 2.add hierarchy in the clusters<br/>
+| A become the parent of B and C.<br/>
+|-
+| 3.create a cross site table tn<br/>
+| <br/>
+|-
+| 3.shut down two global zookeepers<br/>
+| <br/>
+|-
+| 4.scan the table against cluserA<br/>
+| the scan can work well, all the rows in A,B&C are listed.<br/>
+|-
+| 5.scan the table against clusterB<br/>
+| the scan can work well, only the rows in B are listed.<br/>
+|-
+| 6.put a row into the table<br/>
+| the put operation can work well<br/>
+|-
+| 7.delete the row<br/>
+| the delete operation can work well<br/>
+|-
+| 8.delete clusterC<br/>
+| clusterC can be deleted successfully.<br/>
+|-
+| 9.add clusterC back<br/>
+| clusterC can be added back successfully.<br/>
+|-
+| 10.disable and delete the table tn.<br/>
+| tn is deleted successfully.
+|}
+
+== <span class="mw-headline" id="Test_Category_4:_Failover_Test.5Bedit.5D"><span id="Test_Category_4:_Failover_Test_2" class="mw-headline"><span class="mw-headline">Test Category 4: Failover Test</span></span></span> ==
+
+=== <span class="mw-headline" id="case4-1_Get_Failover_Test_in_Cluster_without_hierarchy.5Bedit.5D"><span id="case4-1_Get_Failover_Test_in_Cluster_without_hierarchy" class="mw-headline">case4-1 Get Failover Test in Cluster without hierarchy</span></span> ===
+
+{| style="font-size: 12.727272033691406px; color: rgb(0, 0, 0); font-family: sans-serif; line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="857"
+|-
+! scope="col" bgcolor="#3399ff" | '''Test Steps'''<br/>
+! scope="col" bgcolor="#3399ff" | '''Expected Result'''s<br/>
+|-
+| <span lang="EN-US">1.Create clusters, clusterA, clusterB and clusterC.</span><br/>
+| <br/>
+|-
+| <span lang="EN-US">2.Add the clusterB as a peer for the clusterA</span><br/>
+| <br/>
+|-
+| <span lang="EN-US">3.Add the clusterC as a peer for the clusterB</span>
+| <br/>
+|-
+| 4.<span lang="EN-US">Add the clusterA as a peer for the clusterC.</span><br/>
+| <br/>
+|-
+| 5.<span lang="EN-US">Create the cross site table tn that the data replications of all the column families are enabled (set the scope of the column family as 1)</span>
+
+
+| <br/>
+|-
+| <span lang="EN-US">6.Put several data into the tn, make sure all the table partition of the&nbsp;&nbsp;</span><span lang="EN-US">cross site table has data</span>
+| <br/>
+|-
+| <span lang="EN-US">7.Shut down the clusterA.</span><br/>
+| <br/>
+|-
+| 8.<span lang="EN-US">Get a record in the clusterA</span><br/>
+| &nbsp;<span lang="EN-US">Check the log, we could see&nbsp;&nbsp;</span><br/><span lang="EN-US">this request is redirect from the clusterA to the clusterB</span><br/>
+|-
+| 9.<span lang="EN-US">Get a record in the clusterB,clusterC</span>
+
+
+| 
+data can be listed.
+
+|}
+
+=== <span class="mw-headline" id="case4-2_scan_Failover_Test_in_Cluster_without_hierarchy.5Bedit.5D"><span id="case4-2_scan_Failover_Test_in_Cluster_without_hierarchy" class="mw-headline">case4-2 scan Failover Test in Cluster without hierarchy</span></span> ===
+
+{| style="font-size: 12.727272033691406px; color: rgb(0, 0, 0); font-family: sans-serif; line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="857"
+|-
+! scope="col" bgcolor="#3399ff" | '''Test Steps'''<br/>
+! scope="col" bgcolor="#3399ff" | '''Expected Result'''s<br/>
+|-
+| <span lang="EN-US">1.Create clusters, clusterA, clusterB and clusterC.</span>
+| <br/>
+|-
+| <span lang="EN-US">2.Add the clusterB as a peer for the clusterA</span><br/>
+| <br/>
+|-
+| <span lang="EN-US">3.Add the clusterC as a peer for the clusterB</span><br/>
+| <br/>
+|-
+| 4.<span lang="EN-US">Add the clusterA as a peer for the clusterC.</span><br/>
+| <br/>
+|-
+| 5.<span lang="EN-US">Create the cross site table&nbsp;''tn''</span><span lang="EN-US">''<span lang="EN-US">that the data replications of all the column families are enabled (set the</span>&nbsp; s''</span><span lang="EN-US">''<span lang="EN-US">cope of the column family as 1) &nbsp;&nbsp;</span>&nbsp;''</span>
+| <br/>
+|-
+| <span lang="EN-US">6.Put several data into the tn, make sure all the table partition of the</span>
+<span lang="EN-US">cross site table has data</span>
+
+| <br/>
+|-
+| <span lang="EN-US">7.Shut down the clusterA.</span>
+| <br/>
+|-
+| 8.<span lang="EN-US">Scan tn against cluserA</span>
+| &nbsp;<span lang="EN-US">Check the log,</span><span lang="EN-US">&nbsp;we could see the scan request to clusterA&nbsp;</span><span lang="EN-US">is redirected to the clusterB</span>
+
+
+|-
+| 9.<span lang="EN-US">Scan tn against clusterB&clusterC</span>
+| data can be listed.<br/>
+|}
+
+=== <span class="mw-headline" id="case4-3_Get_Failover_Test_in_Cluster_with_hierarchy.5Bedit.5D"><span id="case4-3_Get_Failover_Test_in_Cluster_with_hierarchy" class="mw-headline">case4-3 Get Failover Test in Cluster with hierarchy</span></span> ===
+
+{| style="font-size: 12.727272033691406px; color: rgb(0, 0, 0); font-family: sans-serif; line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="857"
+|-
+! scope="col" bgcolor="#3399ff" | '''Test Steps'''<br/>
+! scope="col" bgcolor="#3399ff" | '''Expected Result'''s<br/>
+|-
+| <span lang="EN-US">1.Create clusters, clusterA, clusterB and clusterC.</span>
+| <br/>
+|-
+| 2.add a hierachy assign clusterA to thr parent of clusterB&C<br/>
+| <br/>
+|-
+| 3.<span lang="EN-US">Add the clusterB as a peer for the clusterA</span><br/>
+| <br/>
+|-
+| 4.<span lang="EN-US">Add the clusterC as a peer for the clusterB</span><br/>
+| <br/>
+|-
+| 5.<span lang="EN-US">Add the clusterA as a peer for the clusterC.</span><br/>
+| <br/>
+|-
+| 6.<span lang="EN-US">Create the cross site table tn</span>
+<span lang="EN-US">that the data replications of all the column families are enabled (set the scope of the column family as 1)</span>
+
+| <br/>
+|-
+| <span lang="EN-US">7.Put several data into the tn, make sure all the table partition of the&nbsp;&nbsp;</span><span lang="EN-US">cross site table has data</span><br/>
+| <br/>
+|-
+| <span lang="EN-US">8.Shut down the clusterA.</span><br/>
+| <br/>
+|-
+| 9.<span lang="EN-US">Get a record in the clusterA</span><br/>
+| &nbsp;<span lang="EN-US">Check the log, we could see&nbsp;&nbsp;</span><br/><span lang="EN-US">this request is redirect from the clusterA to the clusterB,and result includes the records in clusterA</span><br/>
+|-
+| 10.<span lang="EN-US">Get a record in the clusterB,clusterC</span>
+
+
+| 
+Record is sent from clusterB&clusterC&nbsp;<span lang="EN-US">and includes the records in clusterA</span>
+
+|}
+
+=== <span class="mw-headline" id="case4-4_Scan_Failover_Test_in_Cluster_with_hierarchy.5Bedit.5D"><span id="case4-4_Scan_Failover_Test_in_Cluster_with_hierarchy" class="mw-headline">case4-4 Scan Failover Test in Cluster with hierarchy</span></span> ===
+
+{| style="font-size: 12.727272033691406px; color: rgb(0, 0, 0); font-family: sans-serif; line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="857"
+|-
+! scope="col" bgcolor="#3399ff" | '''Test Steps'''<br/>
+! scope="col" bgcolor="#3399ff" | '''Expected Result'''s<br/>
+|-
+| <span lang="EN-US">1.Create clusters, clusterA, clusterB and clusterC.</span>
+| <br/>
+|-
+| 2.add a hierachy assign clusterA to thr parent of clusterB&C<br/>
+| <br/>
+|-
+| 3.<span lang="EN-US">Add the clusterB as a peer for the clusterA</span><br/>
+| <br/>
+|-
+| 4.<span lang="EN-US">Add the clusterC as a peer for the clusterB</span><br/>
+| <br/>
+|-
+| 5.<span lang="EN-US">Add the clusterA as a peer for the clusterC.</span><br/>
+| <br/>
+|-
+| 6.<span lang="EN-US">Create the cross site table tn</span>
+<span lang="EN-US">that the data replications of all the column families are enabled (set the scope of the column family as 1)</span>
+
+| <br/>
+|-
+| <span lang="EN-US">7.Put several data into the tn, make sure all the table partition of the&nbsp;&nbsp;</span><span lang="EN-US">cross site table has data</span><br/>
+| <br/>
+|-
+| <span lang="EN-US">8.Shut down the clusterA.</span><br/>
+| <br/>
+|-
+| 9.<span lang="EN-US">scan tn in the clusterA</span><br/>
+| &nbsp;<span lang="EN-US">Check the log, we could see&nbsp;&nbsp;</span><br/><span lang="EN-US">this request is redirect from the clusterA to the clusterB,and result includes the tables&nbsp; in clusterA</span><br/>
+|-
+| 10.scan tn&nbsp;<span lang="EN-US">in the clusterB,clusterC</span>
+
+
+| 
+Record is sent from clusterB&clusterC&nbsp;<span lang="EN-US">and includes the tables&nbsp; in clusterA</span>
+
+|}
+
+== <span class="mw-headline" id="Test_Category_5:_HBase_Shell_Test.5Bedit.5D"><span id="Test_Category_5:_HBase_Shell_Test_2" class="mw-headline"><span class="mw-headline">Test Category 5: HBase Shell Test</span></span></span> ==
+
+=== <span class="mw-headline" id="case5-1_add_a_cluster_when_no_cross_site_table_is_created_yet.5Bedit.5D"><span id="case5-1_add_a_cluster_when_no_cross_site_table_is_created_yet" class="mw-headline">case5-1 add a cluster when no cross site table is created yet</span></span> ===
+
+{| style="font-size: 12.727272033691406px; color: rgb(0, 0, 0); font-family: sans-serif; line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="645"
+|-
+! bgcolor="#3399ff" | Test Steps
+! bgcolor="#3399ff" | Expected Test Result
+|-
+| 1.add clusters:clusterA,clusterB,clusterC
+| 
+|-
+| 2.add another cluster:clusterD
+| 
+|-
+| 3.check if the clusterD is added successfully.
+| clusterD is added successfully
+|}
+
+=== <span class="mw-headline" id="case5-2_add_a_cluster_after_a_cross_site_table_is_created.5Bedit.5D"><span id="case5-2_add_a_cluster_after_a_cross_site_table_is_created" class="mw-headline">case5-2 add a cluster after a cross site table is created</span></span> ===
+
+{| style="font-size: 12.727272033691406px; color: rgb(0, 0, 0); font-family: sans-serif; line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="645"
+|-
+! bgcolor="#3399ff" | Test Steps
+! bgcolor="#3399ff" | Expected Test Result
+|-
+| 1.add clusters:clusterA,clusterB,clusterC
+| 
+|-
+| 2.create a cross site table tn.
+| 
+|-
+| 3.add another cluster:clusterD
+| 
+|-
+| 4.check if the clusterD is added successfully and table tn is created in clusterD.
+| clusterD is added successfully;table tn is created in clusterD.
+|}
+
+=== <span class="mw-headline" id="case5-3_Delete_a_new_added_cluster.5Bedit.5D"><span id="case5-3_Delete_a_new_added_cluster" class="mw-headline">case5-3 Delete a new added cluster</span></span> ===
+
+{| style="font-size: 12.727272033691406px; color: rgb(0, 0, 0); font-family: sans-serif; line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="645"
+|-
+! bgcolor="#3399ff" | Test Steps
+! bgcolor="#3399ff" | Expected Test Result
+|-
+| 1.the case is based on case5-2
+| 
+|-
+| 2.delete the new added cluster:clusterD
+| 
+|-
+| 3.check if clusterD is deleted
+| clusterD is deleted,but the table in clusterD is not deleted.
+|}
+
+=== <span class="mw-headline" id="case5-4_delete_an_old_existing_cluster.5Bedit.5D"><span id="case5-4_delete_an_old_existing_cluster" class="mw-headline">case5-4 delete an old existing cluster</span></span> ===
+
+{| style="font-size: 12.727272033691406px; color: rgb(0, 0, 0); font-family: sans-serif; line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="645"
+|-
+! bgcolor="#3399ff" | Test Steps
+! bgcolor="#3399ff" | Expected Test Result
+|-
+| 1.the case is based on case5-2
+| 
+|-
+| 2.delete the cluster:clusterA
+| 
+|-
+| 3.check if clusterA is deleted
+| clusterA is deleted,but the table in clusterA is not deleted.
+|}
+
+=== <span class="mw-headline" id="case5-5_Add_2_peers_.28B.2C_C.29_for_an_existing_cluster_A.5Bedit.5D"><span id="case5-5_Add_2_peers_.28B.2C_C.29_for_an_existing_cluster_A" class="mw-headline">case5-5 Add 2 peers (B, C) for an existing cluster A</span></span> ===
+
+{| style="font-size: 12.727272033691406px; color: rgb(0, 0, 0); font-family: sans-serif; line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="645"
+|-
+! bgcolor="#3399ff" | Test Steps
+! bgcolor="#3399ff" | Expected Test Result
+|-
+| 1.create the target cluster:clusterA,and another two clusters: clusterB,clusterC
+| 
+|-
+| 2.add clusterB&clusterC to the peers of clusterA
+| 
+|-
+| 3.check if the data replication is enabled in the clusterA and if the slave tables are created in the clusterB&clusterC.
+| The data replication is enabled in the clusterA andif the slave tables are created in the clusterB&clusterC.
+|}
+
+=== <span class="mw-headline" id="case5-6_Delete_all_peers_for_an_existing_cluster_A.5Bedit.5D"><span id="case5-6_Delete_all_peers_for_an_existing_cluster_A" class="mw-headline">case5-6 Delete all peers for an existing cluster A</span></span> ===
+
+{| style="font-size: 12.727272033691406px; color: rgb(0, 0, 0); font-family: sans-serif; line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="645"
+|-
+! bgcolor="#3399ff" | Test Steps
+! bgcolor="#3399ff" | Expected Test Result
+|-
+| 1.the case is based on case5-5
+| 
+|-
+| 2.delete all the peers from clusterA
+| 
+|-
+| 3.check if clusterB&clusterC is deleted from the peers of clusterA, and if the slave tables in clusterB&clusterC are deleted
+| clusterB&clusterC is deleted from the peers of clusterA, and if the slave tables in clusterB&clusterC are deleted
+|}
+
+=== <span class="mw-headline" id="case5-7_Delete_part_of_the_peers_for_an_existing_cluster_A.5Bedit.5D"><span id="case5-7_Delete_part_of_the_peers_for_an_existing_cluster_A" class="mw-headline">case5-7 Delete part of the peers for an existing cluster A</span></span> ===
+
+{| style="font-size: 12.727272033691406px; color: rgb(0, 0, 0); font-family: sans-serif; line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="645"
+|-
+! bgcolor="#3399ff" | Test Steps
+! bgcolor="#3399ff" | Expected Test Result
+|-
+| 1.the case is based on case5-5
+| 
+|-
+| 2.delete the one peer (clusterB) from clusterA
+| 
+|-
+| 3.check if clusterB is deleted from the peers of clusterA, and if the slave tables in clusterB are deleted.
+| clusterB is deleted from the peers of clusterA, and if the slave tables in clusterB are deleted.
+|}
+
+=== <span class="mw-headline" id="case5-8_Create_Cross-Site_Big_Table_directly">case5-8 Create Cross-Site Big Table</span> ===
+
+{| style="font-size: 12.727272033691406px; color: rgb(0, 0, 0); font-family: sans-serif; line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="645"
+|-
+! bgcolor="#3399ff" | Test Steps
+! bgcolor="#3399ff" | Expected Test Result
+|-
+| 1.add clusters:clusterA,clusterB,clusterC
+| 
+|-
+| 2.create a cross site table tn<br/>
+| 
+|-
+| 3.check if tn is created within these clusters.<br/>
+| tn is created within these clusters.
+|}
+
+=== <span class="mw-headline" id="case5-9_enable.2Fdisable_a_Cross-Site_Table">case5-9 enable/disable a Cross-Site Table</span> ===
+
+{| style="font-size: 12.727272033691406px; color: rgb(0, 0, 0); font-family: sans-serif; line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="645"
+|-
+! bgcolor="#3399ff" | Test Steps
+! bgcolor="#3399ff" | Expected Test Result
+|-
+| 1.the case is based on case5-8
+| 
+|-
+| 2.disable tn
+| 
+|-
+| 3.check if tn is disabled.<br/>
+| tn is disabled.
+|-
+| 4.enable tn
+| 
+|-
+| 5.check if tn is enabled.
+| tn is enabled.
+|}
+
+=== <span class="mw-headline" id="case5-10_delete_a_Cross-Site_Table">case5-10 delete a Cross-Site Table</span> ===
+
+{| style="font-size: 12.727272033691406px; color: rgb(0, 0, 0); font-family: sans-serif; line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="645"
+|-
+! bgcolor="#3399ff" | Test Steps
+! bgcolor="#3399ff" | Expected Test Result
+|-
+| 1.the case is based on case5-8<br/>
+| 
+|-
+| 2.disable tn
+| 
+|-
+| 3.delete the cross site table tn
+| 
+|-
+| 4.check if tn is deleted within these clusters.
+| tn is deleted
+|}
+
+=== <span class="mw-headline" id="case5-11_list_all_cross_site_tables">case5-11 list all cross site tables</span> ===
+
+{| style="font-size: 12.727272033691406px; color: rgb(0, 0, 0); font-family: sans-serif; line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="645"
+|-
+! bgcolor="#3399ff" | Test Steps
+! bgcolor="#3399ff" | Expected Test Result
+|-
+| 1.repeat 3 times of the test case5-8(change the table names)
+| 
+|-
+| 2.list all the cross site tables created at step1<br/>
+| 
+|-
+| 3.check if the result contains all the tables
+| all tables are listed.
+|}
+
+=== <span class="mw-headline" id="case5-14_Add_hierarchy_to_assign_cluster_A_to_the_parent_of_cluster_B_.26_C">case5-12 Add hierarchy to assign cluster A to the parent of cluster B & C</span> ===
+
+{| style="font-size: 12.727272033691406px; color: rgb(0, 0, 0); font-family: sans-serif; line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="645"
+|-
+! bgcolor="#3399ff" | Test Steps
+! bgcolor="#3399ff" | Expected Test Result
+|-
+| 1.add clusters(clusterA,clusterB,clusterC)<br/>
+| 
+|-
+| 2.Add hierarchy to assign cluster A to the parent of cluster B & C<br/>
+| 
+|-
+| 3.check if the hierarchy is added successfully.<br/>
+| clusterA is the parent of clusterB&C.
+|}
+
+=== <span class="mw-headline" id="case5-15_Add_two_hierarchies_among_the_clusters.282_levels.29">case5-13 Add two hierarchies among the clusters(2 levels)</span> ===
+
+{| style="font-size: 12.727272033691406px; color: rgb(0, 0, 0); font-family: sans-serif; line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="645"
+|-
+! bgcolor="#3399ff" | Test Steps
+! bgcolor="#3399ff" | Expected Test Result
+|-
+| 1.the test case is based on case5-14<br/>
+| 
+|-
+| 2.add another two clusters:clusterD,clusterE<br/>
+| 
+|-
+| 3.add hierarchy to assign cluster B to the parent of cluster D & E<br/>
+| 
+|-
+| 4.check if the hierarchy is added successfully.
+| clusterA is the parent of clusterB&C; clusterB is the parent of clusterD&E.
+|}
+
+=== <span class="mw-headline" id="case5-16_Delete_all_the_hierarchies_among_the_clusters.5Bedit.5D"><span id="case5-16_Delete_all_the_hierarchies_among_the_clusters" class="mw-headline">case5-14 Delete all the hierarchies among the clusters</span></span> ===
+
+{| style="font-size: 12.727272033691406px; color: rgb(0, 0, 0); font-family: sans-serif; line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="645"
+|-
+! bgcolor="#3399ff" | Test Steps
+! bgcolor="#3399ff" | Expected Test Result
+|-
+| 1.the test case is based on case5-14
+| 
+|-
+| 2.delete all the hierarchies among the clusters<br/>
+| 
+|-
+| 3.check if all the hierarchies are deleted successfully.
+| clusterA is not the parent of clusterB&clusterC
+|}
+
+=== <span class="mw-headline" id="case5-17_Delete_part_of_the_hierarchy_among_the_clusters.5Bedit.5D"><span id="case5-17_Delete_part_of_the_hierarchy_among_the_clusters" class="mw-headline">case5-15 Delete part of the hierarchy among the clusters</span></span> ===
+
+{| style="font-size: 12.727272033691406px; color: rgb(0, 0, 0); font-family: sans-serif; line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="645"
+|-
+! bgcolor="#3399ff" | Test Steps
+! bgcolor="#3399ff" | Expected Test Result
+|-
+| 1.the test case is based on case5-14
+| 
+|-
+| 2.delete child B
+| 
+|-
+| 3.check if child B is deleted successfully.
+| clusterA is not the parent of clusterB&nbsp;
+|}
+
+=== <span class="mw-headline" id="case5-17_Delete_part_of_the_hierarchy_among_the_clusters.5Bedit.5D">case5-16 put a row into csbt</span> ===
+
+{| style="font-size: 12.727272033691406px; color: rgb(0, 0, 0); font-family: sans-serif; line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="645"
+|-
+! bgcolor="#3399ff" | Test Steps
+! bgcolor="#3399ff" | Expected Test Result
+|-
+| 1.the test case is based on case5-8
+| 
+|-
+| 2.put one row into the table<br/>
+| 
+|-
+| 3.check if the new added row is inserted successfully<br/>
+| the new added row is inserted successfully
+|}
+
+=== case5-17 put some rows into csbt ===
+
+{| style="font-size: 12.727272033691406px; color: rgb(0, 0, 0); font-family: sans-serif; line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="645"
+|-
+! bgcolor="#3399ff" | Test Steps
+! bgcolor="#3399ff" | Expected Test Result
+|-
+| 1.the test case is based on case5-8<br/>
+| 
+|-
+| 2.put some rows into the table
+| 
+|-
+| 3.check if the new added rows are inserted successfully
+| the new added rows are inserted successfully
+|}
+
+=== case5-18 scan the whole table ===
+
+{| style="font-size: 12.727272033691406px; color: rgb(0, 0, 0); font-family: sans-serif; line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="645"
+|-
+! bgcolor="#3399ff" | Test Steps
+! bgcolor="#3399ff" | Expected Test Result
+|-
+| 1.the test case is based on case5-17<br/>
+| 
+|-
+| 2.scan the whole table<br/>
+| 
+|-
+| 3.check if all rows are shown<br/>
+| all rows are shown
+|}
+
+=== case5-19 scan csbt against the specific cluster ===
+
+{| style="font-size: 12.727272033691406px; color: rgb(0, 0, 0); font-family: sans-serif; line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="645"
+|-
+! bgcolor="#3399ff" | Test Steps
+! bgcolor="#3399ff" | Expected Test Result
+|-
+| 1.the test case is based on case5-17<br/>
+| 
+|-
+| 2.scan csbt against the specific cluster<br/>
+| 
+|-
+| 3.check if only the rows in the cluster is shown<br/>
+| only the rows in the cluster is shown
+|}
+
+=== case5-20 scan csbt with filters ===
+
+{| style="font-size: 12.727272033691406px; color: rgb(0, 0, 0); font-family: sans-serif; line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="645"
+|-
+! bgcolor="#3399ff" | Test Steps
+! bgcolor="#3399ff" | Expected Test Result
+|-
+| 1.the test case is based on case5-17<br/>
+| 
+|-
+| 2.scan csbt with&nbsp;PrefixFilter<br/>
+| 
+|-
+| 3.check if only the matching rows are shown<br/>
+| only the matching rows are shown
+|-
+| 4.scan csbt with&nbsp;InclusiveStopFilter<br/>
+| <br/>
+|-
+| 5.check if only the rows before the stop row are shown<br/>
+| &nbsp;only the rows before the stop row are shown
+|}
+
+=== case5-21 delete a row from csbt ===
+
+{| style="font-size: 12.727272033691406px; color: rgb(0, 0, 0); font-family: sans-serif; line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="645"
+|-
+! bgcolor="#3399ff" | Test Steps
+! bgcolor="#3399ff" | Expected Test Result
+|-
+| 1.the test case is based on case5-17<br/>
+| 
+|-
+| 2.delete a row from the table
+| 
+|-
+| 3.check if the row is deleted.<br/>
+| &nbsp;the row is deleted
+|}
+
+=== case5-22 list all child clusters of a parent cluster ===
+
+{| style="font-size: 12.727272033691406px; color: rgb(0, 0, 0); font-family: sans-serif; line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="645"
+|-
+! bgcolor="#3399ff" | Test Steps
+! bgcolor="#3399ff" | Expected Test Result
+|-
+| 1.the test case is based on case5-13<br/>
+| 
+|-
+| 2.&nbsp;list all child clusters of a parent cluster
+| 
+|-
+| 3.check if all child clusters of a parent cluster are listed
+| all child clusters of a parent cluster are listed
+|}
+
+=== case5-23 list only the direct child cluster of a parent cluster ===
+
+{| style="font-size: 12.727272033691406px; color: rgb(0, 0, 0); font-family: sans-serif; line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="645"
+|-
+! bgcolor="#3399ff" | Test Steps
+! bgcolor="#3399ff" | Expected Test Result
+|-
+| 1.the test case is based on case5-13<br/>
+| 
+|-
+| 2.&nbsp;list only the direct child&nbsp; clusters of a parent cluster<br/>
+| 
+|-
+| 3.check if only the direct child&nbsp;of a parent cluster are listed<br/>
+| only the direct child&nbsp;of a parent cluster are listed
+|}
+
+== <span class="mw-headline" id="Test_Category_5:_HBase_Shell_Test.5Bedit.5D">Test Category 6: Mapreduce over HBase Test</span> ==
+
+=== case6-1 rowcounter on a csbt ===
+
+{| style="width: 500px" border="1" cellpadding="1" cellspacing="1"
+|-
+| bgcolor="#3399ff" | '''Test steps'''<br/>
+| bgcolor="#3399ff" | '''expected results'''
+|-
+| 1.checkout the sourcce code from svn&nbsp;[https://sh-ssvn.sh.intel.com/ssg_repos/svn_hadoop/hadoop/hadoop/QA/Basic_Functionality_test/trunk/CrossSiteHBase/MapreduceTest&nbsp https://sh-ssvn.sh.intel.com/ssg_repos/svn_hadoop/hadoop/hadoop/QA/Basic_Functionality_test/trunk/CrossSiteHBase/MapreduceTest];<br/>
+| <br/>
+|-
+| 2.replace the hbase-site.xml in res with the xml file in your cluster<br/>
+| <br/>
+|-
+| 3.cd the root path of the project; and mvn clean package<br/>
+| <br/>
+|-
+| 4.create a csbt TEST_CSBT_Rowcounter&nbsp; in your clusters,and put some rows<br/>
+| <br/>
+|-
+| 5.cd bin, sh runRowCounter.sh<br/>
+| <br/>
+|-
+| 7.check if the rowcounter is right<br/>
+| the rowcounter is right&nbsp;<br/>
+|}
+
+=== case6-2 export the rows from a csbt into another csbt ===
+
+{| style="width: 500px" border="1" cellpadding="1" cellspacing="1"
+|-
+| bgcolor="#3399ff" | '''Test steps'''<br/>
+| bgcolor="#3399ff" | '''expected results'''<br/>
+|-
+| 1.checkout the sourcce code from svn&nbsp;[https://sh-ssvn.sh.intel.com/ssg_repos/svn_hadoop/hadoop/hadoop/QA/Basic_Functionality_test/trunk/CrossSiteHBase/MapreduceTest&nbsp https://sh-ssvn.sh.intel.com/ssg_repos/svn_hadoop/hadoop/hadoop/QA/Basic_Functionality_test/trunk/CrossSiteHBase/MapreduceTest]<br/>
+| <br/>
+|-
+| 2.replace the hbase-site.xml in res with the xml file in your cluster
+| <br/>
+|-
+| 3.cd the root path of the project; and mvn clean package<br/>
+| <br/>
+|-
+| 5.create a table TEST_CSBT_RecordCopy1 in your clusters,and put some rows<br/>
+| <br/>
+|-
+| 6.create anther empty table TEST_CSBT_RecordCopy2 with the same structure as the RecordCopy1.<br/>
+| <br/>
+|-
+| 7.cd bin, sh runRecordCopy.sh<br/>
+| <br/>
+|-
+| 8.check if TEST_CSBT_RecordCopy2 has all the rows in TEST_CSBT_RecordCopy1<br/>
+| TEST_CSBT_RecordCopy2 has all the rows in csbt1<br/>
+|}
+
+
+
+= Appendix: Test Environment Setup Tips =
+
+== <span class="mw-headline">Test Env Setup</span> ==
+
+=== <span class="mw-headline" id="Setup.C2.A0multiple_hadoop_clusters">Setup&nbsp;multiple hadoop clusters</span> ===
+
+<span class="mw-headline">1.setup three clusters based on bigtop-0.8.0.</span>
+
+<span class="mw-headline">2.get source code from github&nbsp;</span>[https://github.com/intel-hadoop/CSBT https://github.com/intel-hadoop/CSBT]
+
+3.mvn install
+
+4.add the jar to lib folder in hbase.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+=== <span class="mw-headline" id="Global_Zookeeper_Configuration">Global Zookeeper Configuration</span> ===
+
+This global zookeeper is a different zookeeper ensemble with the ones used in clusters. The nodes of the global zookeeper are spanned across clusters. Only a few of them are configured as leader/followers, most of them are configured as observer. The write performance won’t be impacted. Any of nodes is not available, the global zookeeper could work well.<br/><br/>Suppose the hostname for global zookeeper nodes are: zookeeper1, zookeeper2, zookeeper3
+
+On each node, use 'yum install zookeeper-server' to install zookeeper-server rpm
+
+==== <span class="mw-headline" id="normal_case.28no_observers.29">normal case(no observers)</span> ====
+
+1.in each node's /usr/lib/zookeeper/conf/zoo.cfg:<br/><br/>&nbsp;server.1=zookeeper1:2888:3888<br/>&nbsp;server.2=zookeeper2:2888:3888<br/>&nbsp;server.3=zookeeper3:2888:3888<br/><br/>&nbsp;2.add myid file in each node and echo server_id into the file.
+
+vi /var/lib/zookeeper/myid&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'''(server.1 means the global zookeeper node's myid is 1. You can echo 1 into the /var/lib/zookeeper/myid file.)'''
+
+after updating the configure files, please start zookeeper-server service.
+
+==== <span class="mw-headline" id="case_with_observers">case with observers</span> ====
+
+two changes&nbsp;:<br/><br/>1. In every global zookeeper server config file((/usr/lib/zookeeper/conf/zoo.cfg), you must add&nbsp;:observer to the end of the server definition line&nbsp;for each Observer. For example, if server.3 is an observer and the other two are not, then:<br/><br/>server.1=zookeeper1:2888:3888
+
+server.2=zookeeper2:2888:3888
+
+server.3=zookeeper3:2888:3888:observer
+
+2. In the config file (/usr/lib/zookeeper/conf/zoo.cfg) of each Observer, you must place this line:<br/><br/>peerType=observer
+
+after updating the configure files, please start zookeeper-server service.
+
+=== <span class="mw-headline" id="Hbase_Configuration">Hbase Configuration</span> ===
+
+At HBase&nbsp;'''server&nbsp;'''side, modify some HBase configuration file hbase-site.xml in all clusters.
+
+*edit the&nbsp;'''hbase.crosssite.global.zookeeper&nbsp;'''property'''.'''
+
+name:hbase.crosssite.global.zookeeper<br/>value:zookeeper1,zookeeper2,zookeeper3:2181:/hbase
+
+*add a property (Optional, if enabling replication, it is required)
+
+name:'''hbase.replication'''
+
+value:true
+
+*edit the&nbsp;'''hbase.replication.sink.service'''&nbsp;property&nbsp;&nbsp;(Optional, if enabling replication, it is required)
+
+use org.apache.hadoop.hbase.replication.regionserver.CrossSiteReplication.
+
+*edit the&nbsp;'''hbase.crosssite.table.failover'''&nbsp;property
+
+name:hbase.crosssite.table.failover
+
+value:true
+
+'''after the steps above, please restart the hbase service.'''
+
+=== Csbt-Shell Patch Application ===
+
+csbt-shell.patch is needed to be applied if users want to run hbase shell.
+
+patch -p0 < csbt-shell.patch
+
+=== <span class="mw-headline" id="Test_Cases_to_Validate_the_Env">Test Cases to Validate the Env&nbsp;</span> ===
+
+we use hbase shell to validate the env:
+
+enter hbase shell in one of the clusters.
+
+&nbsp; 1. hbase(main)> list_cluster
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0 cluster.
+
+&nbsp; 2. hbase(main)>add_cluster NAME=>'ClusterA',ADDRESS=>'clusterA_address:2181:/hbase'
+
+&nbsp; 3. hbase(main)> list_cluster
+
+&nbsp;&nbsp;&nbsp;&nbsp; ClusterA
+
+&nbsp; 4. hbase(main)>add_cluster NAME=>'ClusterB',ADDRESS=>'clusterB_address:2181:/hbase'
+
+&nbsp; 5. hbase(main)> list_cluster
+
+&nbsp;&nbsp;&nbsp;&nbsp; ClusterA
+
+&nbsp;&nbsp;&nbsp;&nbsp; ClusterB
+
+&nbsp; 6. hbase(main)>list_crosssitetable
+
+&nbsp;&nbsp;&nbsp;&nbsp; 0 table.
+
+&nbsp; 7. hbase(main)>create_crosssitetable 'testtable','f1'
+
+&nbsp; 8. hbase(main)>list_crosssitetable
+
+&nbsp;&nbsp;&nbsp;&nbsp; testtable
+
+&nbsp; 9. hbase(main)>crosssite_put 'testtable','ClusterA,001','f1','value'
+
+&nbsp; 10.hbase(main)>crosssite_put 'testtable','ClusterB,001','f1','value'
+
+&nbsp; 11.hbase(main)>crosssite_scan 'testtable'
