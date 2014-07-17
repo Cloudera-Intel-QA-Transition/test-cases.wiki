@@ -1,0 +1,392 @@
+= <span style="font-family:verdana,geneva,sans-serif"><span style="color: rgb(102, 153, 255)">'''Introduction'''</span></span> =
+
+== <span style="font-family:verdana,geneva,sans-serif"><span style="color: rgb(102, 153, 255)">'''Schedule & Milestones'''</span></span> ==
+
+{| style="width: 500px" cellpadding="1" cellspacing="1" border="1"
+|-
+! scope="col" style="background-color: rgb(102, 153, 255)" | <span style="font-family:verdana,geneva,sans-serif">QA Start Date</span><br/>
+! scope="col" style="background-color: rgb(102, 153, 255)" | <span style="font-family:verdana,geneva,sans-serif">Test Plan Ready</span><br/>
+! scope="col" style="background-color: rgb(102, 153, 255)" | <span style="font-family:verdana,geneva,sans-serif">Test Plan / Test Cases Review</span><br/>
+! scope="col" style="background-color: rgb(102, 153, 255)" | <span style="font-family:verdana,geneva,sans-serif">Test Cases Development Ready</span><br/>
+! scope="col" style="background-color: rgb(102, 153, 255)" | <span style="font-family:verdana,geneva,sans-serif">IDP1</span>
+! scope="col" style="background-color: rgb(102, 153, 255)" | <span style="font-family:verdana,geneva,sans-serif">IDP2</span>
+! scope="col" style="background-color: rgb(102, 153, 255)" | <span style="font-family:verdana,geneva,sans-serif">IDP3</span>
+! scope="col" style="background-color: rgb(102, 153, 255)" | <span style="font-family:verdana,geneva,sans-serif">QA End Date</span><br/>
+|-
+| style="text-align: center" | <span style="font-family:verdana,geneva,sans-serif">ww25.5</span>
+| style="text-align: center" | <span style="font-family:verdana,geneva,sans-serif">ww26.2</span><br/>
+| style="text-align: center" | <span style="font-family:verdana,geneva,sans-serif">ww26.3</span><br/>
+| style="text-align: center" | <span style="font-family:verdana,geneva,sans-serif">ww27.1</span><br/>
+| style="text-align: center" | <br/>
+| style="text-align: center" | <br/>
+| style="text-align: center" | <br/>
+| <br/>
+|}
+
+
+
+== <span style="font-family:verdana,geneva,sans-serif"><span style="color: rgb(102, 153, 255)">'''Related Documents'''</span></span> ==
+
+{| style="width: 800px" cellpadding="1" cellspacing="1" border="1"
+|-
+! scope="col" style="background-color: rgb(102, 153, 255)" | <span style="font-family:verdana,geneva,sans-serif">Document</span><br/>
+! scope="col" style="background-color: rgb(102, 153, 255)" | <span style="font-family:verdana,geneva,sans-serif">Description</span>
+|-
+| 
+<span style="font-family:verdana,geneva,sans-serif"><span style="color: rgb(0, 0, 0)">[https://github.com/intel-hadoop/diceros/blob/master/README.md Diceros Simple Guide]&nbsp;</span></span>
+
+| <span style="font-family:verdana,geneva,sans-serif"><span style="color: rgb(0, 0, 0)">A simple guide on how to build & deploy Diceros.</span></span><br/>
+|-
+| 
+<span style="font-family:verdana,geneva,sans-serif">[https://github.com/intel-hadoop/diceros/wiki/Quick-Start Diceros Quick Start]</span>
+
+| <span style="font-family:verdana,geneva,sans-serif">A simple sample of Cipher</span><br/>
+|-
+| 
+<span style="font-family:verdana,geneva,sans-serif">[http://docs.oracle.com/javase/6/docs/technotes/guides/security/crypto/CryptoSpec.html JCA Reference Guide]</span>
+
+<span style="font-family:verdana,geneva,sans-serif">(JDK 6)</span>
+
+| <span style="font-family:verdana,geneva,sans-serif">The JCA is a major piece of the platform, and contains a "provider" architecture and a set of APIs for digital signatures, message digests (hashs), certificates and certificate validation, encryption , key generation and management, and secure random number generation, to name a few. These APIs allow developers to easily integrate security into their application code. Diceros is one of the providers which is delivered by Intel.</span><br/>
+|-
+| <span style="font-family:verdana,geneva,sans-serif">[http://csrc.nist.gov/publications/fips/fips197/fips-197.pdf FIPS-197]</span><br/>
+| 
+<span style="font-family:verdana,geneva,sans-serif">&nbsp;Advanced Encryption Standard (AES), specifies the AES algorithm.</span>
+
+|}
+
+
+
+== <span style="font-family:verdana,geneva,sans-serif"><span style="color: rgb(102, 153, 255)">'''Implementation Under Test (IUT)'''</span></span> ==
+
+{| style="width: 800px" cellpadding="1" cellspacing="1" border="1"
+|-
+! scope="col" style="background-color: rgb(102, 153, 255)" | <span style="font-family:verdana,geneva,sans-serif">Binary</span>
+! scope="col" style="background-color: rgb(102, 153, 255)" | <span style="font-family:verdana,geneva,sans-serif">Downloads</span><br/>
+|-
+| style="text-align: center" | <span style="font-family:verdana,geneva,sans-serif">'''diceros-1.2.0 IDP1'''</span><br/>
+| <span style="font-family:verdana,geneva,sans-serif">\\asip-repos.sh.intel.com\public\Intel_Hadoop_weekly_build\Diceros\IDP1_ww25_2014\diceros-1.2.0.tar.gz</span><br/>
+|-
+| style="text-align: center" | <span style="font-family:verdana,geneva,sans-serif">'''diceros-1.2.0 IDP2'''</span><br/>
+| <br/>
+|}
+
+
+
+= <span style="font-family:verdana,geneva,sans-serif"><span style="color: rgb(102, 153, 255)">'''Functional Testing'''</span></span> =
+
+== <span style="font-family:verdana,geneva,sans-serif">'''<span style="color: rgb(102, 153, 255)">Test Items</span>'''</span> ==
+
+{| style="width: 800px" cellpadding="1" cellspacing="1" border="1"
+|-
+! style="background-color: rgb(102, 153, 255)" scope="col" | <span style="font-family:verdana,geneva,sans-serif">Item</span><br/>
+! style="background-color: rgb(102, 153, 255)" scope="col" | <span style="font-family:verdana,geneva,sans-serif">Category</span><br/>
+! style="background-color: rgb(102, 153, 255)" scope="col" | <span style="font-family:verdana,geneva,sans-serif">Test Description</span><br/>
+! style="background-color: rgb(102, 153, 255)" scope="col" | <span style="font-family:verdana,geneva,sans-serif">Since</span><br/>
+! style="background-color: rgb(102, 153, 255)" scope="col" | <span style="font-family:verdana,geneva,sans-serif">To be tested?</span><br/>
+|-
+| rowspan="2" | <span style="font-family:verdana,geneva,sans-serif">Transformation</span><br/>
+| rowspan="2" | <span style="font-family:verdana,geneva,sans-serif">AES</span><br/>
+| 
+<span style="font-family:verdana,geneva,sans-serif">A transformation always includes the name of a cryptographic algorithm and may be followed by a mode and padding scheme.</span>
+
+<span style="font-family:verdana,geneva,sans-serif">Diceros supports the following transformations.</span>
+
+*<span style="font-family:verdana,geneva,sans-serif">AES/CTR/NOPADDING</span>
+*<span style="font-family:verdana,geneva,sans-serif">AES/CBC/NOPADDING</span>
+*<span style="font-family:verdana,geneva,sans-serif">AES/CBC/PKCS5PADDING</span>
+*<span style="color:#ff8c00"><span style="font-family: verdana,geneva,sans-serif">AES</span></span>
+
+| <span style="font-family:verdana,geneva,sans-serif">IDP<span style="color:#ff8c00">2</span></span><br/>
+| style="text-align: center" | <span style="font-family:verdana,geneva,sans-serif">Y</span><br/>
+|-
+| 
+<strike><span style="font-family:verdana,geneva,sans-serif">Diceros does not support transformation without mode & scheme. So we'll skip the following transformation</span></strike>
+
+*<span style="font-family:verdana,geneva,sans-serif">AES</span>
+
+<span style="color:#ff8c00">The limitation has been fixed. So, we need to cover this scenario. The default mode is CTR, default padding is NoPadding.</span>
+
+| IDP<span style="color:#ff8c00">2</span><br/>
+| style="text-align: center" | <span style="font-family:verdana,geneva,sans-serif">N</span> <span style="color:#ff8c00">- > Y</span><br/>
+|-
+| rowspan="2" | <span style="font-family:verdana,geneva,sans-serif">Graceful Degradation</span><br/>
+| 
+<span style="font-family:verdana,geneva,sans-serif">AES</span>
+
+
+
+| 
+<span style="font-family:verdana,geneva,sans-serif">Diceros process should degrade gracefully if runtime environment does not support the following scenarios.</span>
+
+*<span style="font-family:verdana,geneva,sans-serif">Platform should support AES-NI.</span>
+*<span style="font-family:verdana,geneva,sans-serif">OpenSSL should be newer than 1.0.1c</span>
+
+<span style="font-family:verdana,geneva,sans-serif">Graceful degradation for Diceros means system will use JAVA based implementation to replace Intel native-code implementation if platform does not support the above scenarios. The replacement process should be transparent to end-users.</span>
+
+| rowspan="2" | <span style="font-family:verdana,geneva,sans-serif">IDP1</span><br/>
+| style="text-align: center" | <span style="font-family:verdana,geneva,sans-serif">Y</span><br/>
+|-
+| <span style="font-family:verdana,geneva,sans-serif">RNG</span><br/>
+| 
+<span style="font-family:verdana,geneva,sans-serif">Diceros process should degrade gracefully if runtime environment does not support the following scenarios.</span>
+
+*<span style="font-family:verdana,geneva,sans-serif">Platform should support DRNG (Hardware based true random generator)</span>
+
+<span style="font-family:verdana,geneva,sans-serif">Graceful degradation for Diceros means system will use JAVA based implementation to replace Intel native-code implementation if platform does not support the above scenarios. The replacement process should be transparent to end-users.</span>
+
+| style="text-align: center" | <span style="font-family:verdana,geneva,sans-serif">Y</span><br/>
+|-
+| rowspan="2" | <span style="font-family:verdana,geneva,sans-serif">Cryptographic Keys</span><br/>
+| rowspan="2" | <span style="font-family:verdana,geneva,sans-serif">AES</span><br/>
+| 
+<span style="font-family:verdana,geneva,sans-serif">Diceros should support the following key sizes for AES:</span>
+
+*<span style="font-family:verdana,geneva,sans-serif">128-bit</span>
+*<span style="font-family:verdana,geneva,sans-serif">256-bit</span>
+
+| rowspan="2" | <span style="font-family:verdana,geneva,sans-serif">IDP1</span><br/>
+| style="text-align: center" | <span style="font-family:verdana,geneva,sans-serif">Y</span><br/>
+|-
+| 
+<span style="font-family:verdana,geneva,sans-serif">Diceros does not support the following key size for AES:</span>
+
+*<span style="font-family:verdana,geneva,sans-serif">192-bit</span>
+
+| style="text-align: center" | <span style="font-family:verdana,geneva,sans-serif">N</span><br/>
+|-
+| <span style="font-family:verdana,geneva,sans-serif">Ciphering Direction</span><br/>
+| <span style="font-family:verdana,geneva,sans-serif">AES</span><br/>
+| 
+*<span style="font-family:verdana,geneva,sans-serif">Encryption</span>
+*<span style="font-family:verdana,geneva,sans-serif">Decryption</span>
+
+| <span style="font-family:verdana,geneva,sans-serif">IDP1</span><br/>
+| style="text-align: center" | <span style="font-family:verdana,geneva,sans-serif">Y</span><br/>
+|-
+| <span style="font-family:verdana,geneva,sans-serif">JDK Supporting</span><br/>
+| 
+<span style="font-family:verdana,geneva,sans-serif">AES</span>
+
+<span style="font-family:verdana,geneva,sans-serif">RNG</span>
+
+| 
+<span style="font-family:verdana,geneva,sans-serif">Test should cover all the JDKs supported by Diceros.</span>
+
+*<span style="font-family:verdana,geneva,sans-serif">OpenJDK 6</span>
+*<span style="font-family:verdana,geneva,sans-serif">OpenJDK 7</span>
+*<span style="font-family:verdana,geneva,sans-serif">OpenJDK 8</span>
+*<span style="font-family:verdana,geneva,sans-serif">OracleJDK 6</span>
+*<span style="font-family:verdana,geneva,sans-serif">OracleJDK 7</span>
+*<span style="font-family:verdana,geneva,sans-serif">OracleJDK 8</span>
+
+| <span style="font-family:verdana,geneva,sans-serif">IDP1</span><br/>
+| style="text-align: center" | <span style="font-family:verdana,geneva,sans-serif">Y</span><br/>
+|-
+| Operating System Supporting<br/>
+| 
+<span style="font-family:verdana,geneva,sans-serif">AES</span>
+
+<span style="font-family:verdana,geneva,sans-serif">RNG</span>
+
+| 
+Test should cover the following OS: (Refer to [http://www.cloudera.com/content/cloudera-content/cloudera-docs/CDH5/latest/PDF/CDH5-Requirements-and-Supported-Versions.pdf CDH 5 OS requiremnt])
+
+*RHEL 5.7, 6.2, 6.4
+*CentOS 5.7, 6.2, 6.4
+*Oracle Linux 5.6
+*SLSE 11
+*Ubuntu 12.04
+*Debian 7.0, 7.1
+
+| IDP1<br/>
+| style="text-align: center" | Y<br/>
+|}
+
+<span style="font-family:verdana,geneva,sans-serif">&nbsp;</span>
+
+== <span style="font-family:verdana,geneva,sans-serif">'''<span style="color: rgb(102, 153, 255)">Test Approaches</span>'''</span> ==
+
+<span style="font-family:verdana,geneva,sans-serif"><span style="color: rgb(0, 0, 0)">There are</span> 3 categories of test that makeup the functional test for Diceros, known answer test (KAT), Multi-block message test (MMT) and monte carlo test (MCT).&nbsp;</span>
+
+
+
+=== <span style="font-family:verdana,geneva,sans-serif">'''<span style="color: rgb(102, 153, 255)">AES-NI Test</span>'''</span> ===
+
+==== <span style="font-family:verdana,geneva,sans-serif">'''<span style="color: rgb(102, 153, 255)">Known Answer Test (KAT)</span>'''</span> ====
+
+<span style="font-family:verdana,geneva,sans-serif">KAT tests contain a series of data sets consisting of a key, an initialization vector(IV, for all mode except ECB), and a plaintext for encryption.</span>
+
+<span style="font-family:verdana,geneva,sans-serif">Test vectors come from National Insititute of Standards and Technology(NIST).</span>
+
+<span style="font-size: 12px">CTR mode test vectors were choosed in&nbsp;</span>[http://csrc.nist.gov/publications/nistpubs/800-38a/sp800-38a.pdf NIST SP800-38a]<span style="font-size: 12px">.</span>
+
+{| style="width: 800px" cellpadding="1" cellspacing="1" border="1"
+|-
+! style="background-color: rgb(102, 153, 255)" scope="col" | <span style="font-family:verdana,geneva,sans-serif">Test Category</span><br/>
+! style="background-color: rgb(102, 153, 255)" scope="col" | <span style="font-family:verdana,geneva,sans-serif">Descryption</span><br/>
+! style="background-color: rgb(102, 153, 255)" scope="col" | <span style="font-family:verdana,geneva,sans-serif">Test Cases</span><br/>
+! style="background-color: rgb(102, 153, 255)" scope="col" | <span style="font-family:verdana,geneva,sans-serif">Case Count</span><br/>
+|-
+| style="text-align: center" | <span style="font-family:verdana,geneva,sans-serif">'''KAT-Text'''</span><br/>
+| <span style="font-family:verdana,geneva,sans-serif">Variable plain-text(cipher-text) known answer test</span><br/>
+| style="text-align: center" | 
+<span style="font-family:verdana,geneva,sans-serif">[https://bigdata-wiki.ic.intel.com:8444/wiki/index.php/QA_Diceros_Test_Cases#CBC_Mode_4 CBC Mode]</span>
+
+[https://bigdata-wiki.ic.intel.com:8444/wiki/index.php/QA_Diceros_Test_Cases#KAT_for_AES-CTR CTR Mode]
+
+| style="text-align: center" | 
+<span style="font-family:verdana,geneva,sans-serif">512</span>
+
+
+
+|-
+| style="text-align: center" | <span style="font-family:verdana,geneva,sans-serif">'''KAT-Key'''</span><br/>
+| <span style="font-family:verdana,geneva,sans-serif">Variable key known answer test</span><br/>
+| style="text-align: center" | 
+<span style="font-family:verdana,geneva,sans-serif">[https://bigdata-wiki.ic.intel.com:8444/wiki/index.php/QA_Diceros_Test_Cases#CBC_Mode_3 CBC Mode]</span>
+
+[https://bigdata-wiki.ic.intel.com:8444/wiki/index.php/QA_Diceros_Test_Cases#KAT_for_AES-CTR CTR Mode]
+
+| style="text-align: center" | 
+<span style="font-family:verdana,geneva,sans-serif">768</span>
+
+
+
+|-
+| style="text-align: center" | <span style="font-family:verdana,geneva,sans-serif">'''KAT-GFSbox'''</span><br/>
+| <span style="font-family:verdana,geneva,sans-serif">GF_Sbox known answer test</span><br/>
+| style="text-align: center" | 
+<span style="font-family:verdana,geneva,sans-serif">[https://bigdata-wiki.ic.intel.com:8444/wiki/index.php/QA_Diceros_Test_Cases#CBC_Mode CBC Mode]</span>
+
+[https://bigdata-wiki.ic.intel.com:8444/wiki/index.php/QA_Diceros_Test_Cases#KAT_for_AES-CTR CTR Mode]
+
+| style="text-align: center" | 
+<span style="font-family:verdana,geneva,sans-serif">24</span>
+
+
+
+|-
+| style="text-align: center" | <span style="font-family:verdana,geneva,sans-serif">'''KAT-KeySbox'''</span><br/>
+| <span style="font-family:verdana,geneva,sans-serif">Key_Sbox known answer test</span><br/>
+| style="text-align: center" | 
+<span style="font-family:verdana,geneva,sans-serif">[https://bigdata-wiki.ic.intel.com:8444/wiki/index.php/QA_Diceros_Test_Cases#CBC_Mode_2 CBC Mode]</span>
+
+[https://bigdata-wiki.ic.intel.com:8444/wiki/index.php/QA_Diceros_Test_Cases#KAT_for_AES-CTR CTR Mode]
+
+| style="text-align: center" | 
+<span style="font-family:verdana,geneva,sans-serif">78</span>
+
+
+
+|}
+
+
+
+==== <span style="font-family:verdana,geneva,sans-serif">'''<span style="color: rgb(102, 153, 255)">Multi-block Message Test (MMT)</span>'''</span> ====
+
+<span style="font-family:verdana,geneva,sans-serif">MMT is designed to test the ability of the implementation to process multi-block messages, which may require chaining of information from on block to the next. The test supplies the IUT with messages that are integral numbers of blocks in length. For CBC, the block length is 128 bits. For each supported mode, 10 messages are supplied with length of i * block length, where 1<= i <=10.</span>
+
+<span style="font-family:verdana,geneva,sans-serif">Test Vectors come from [http://csrc.nist.gov/groups/STM/cavp/ CAVP].</span>
+
+{| style="width: 800px" cellpadding="1" cellspacing="1" border="1"
+|-
+! style="background-color: rgb(102, 153, 255)" scope="col" | <span style="font-family:verdana,geneva,sans-serif">Test Category</span><br/>
+! style="background-color: rgb(102, 153, 255)" scope="col" | <span style="font-family:verdana,geneva,sans-serif">Descryption</span><br/>
+! style="background-color: rgb(102, 153, 255)" scope="col" | <span style="font-family:verdana,geneva,sans-serif">Test Cases</span><br/>
+! style="background-color: rgb(102, 153, 255)" scope="col" | <span style="font-family:verdana,geneva,sans-serif">Case Count</span><br/>
+|-
+| style="text-align: center" | <span style="font-family:verdana,geneva,sans-serif">'''MMT-Text'''</span><br/>
+| Multi-block message test<br/>
+| style="text-align: center" | 
+[https://bigdata-wiki.ic.intel.com:8444/wiki/index.php/QA_Diceros_Test_Cases#CBC_Mode_5 CBC Mode]
+
+CTR Mode
+
+| style="text-align: center" | 
+40
+
+
+
+|}
+
+
+
+==== <span style="font-family:verdana,geneva,sans-serif">'''<span style="color: rgb(102, 153, 255)">Monte Carlo Test (MCT)</span>'''</span> ====
+
+<span style="font-family:verdana,geneva,sans-serif">Each MCT ciphers 100 pseudorandom texts. For modesd that use an IV, the IV is used at the beginning of each pseudorandom text. Within each text, values ae chained as specified in the descritpion of the modes of operation found in SP 800-38A, Recommendation for Block Cipher Modes of Operation: Methods and Techniques.</span>
+
+
+
+=== <span style="font-family:verdana,geneva,sans-serif">'''<span style="color: rgb(102, 153, 255)">RNG Test</span>'''</span> ===
+
+==== <span style="font-family:verdana,geneva,sans-serif">'''<span style="color: rgb(102, 153, 255)">Frequency Test</span>'''</span> ====
+
+<span style="font-family:verdana,geneva,sans-serif">The focus of the test is the proportion of ones of zeroes and ones for the entire sequence. The purpose of this test is to determine whether the number of ones and zeros in a sequnce are approxiamately the same as would be exprected for a truly random sequence. The test assesses the closeness of the faction of ones to 1/2, that is, the number of ones and zeros in a sequence should be about the same.</span>
+
+
+
+==== <span style="font-family:verdana,geneva,sans-serif">'''<span style="color: rgb(102, 153, 255)">Frequency Test within a Block</span>'''</span> ====
+
+<span style="font-family:verdana,geneva,sans-serif">The focus of the test is the proportion of ones within M-bit blocks. The purpose of this test is to determine whether the frequency of ones in an M-bit block is approximately block_size/2, as would be expected under an assumption of randomness. For block size = 1, this test degnerates to test 1, frequncy test for RNG.</span>
+
+
+
+==== <span style="font-family:verdana,geneva,sans-serif">'''<span style="color: rgb(102, 153, 255)">Run Test</span>'''</span> ====
+
+<span style="font-family:verdana,geneva,sans-serif">The focus of the test is the total number of runs in the sequence, where a run is an uninterrupted sequence of identical bits. A run of length k consists of exactly k identical bits and is bounded before and after with a bit of the opposite value. The purpose of the runs test is to determind whether the number of runs of ones and zeros of various lengths is as expected for a random sequence. In particular, this test determines whether the oscillation between such zeros and ones is too fast or too slow.</span>
+
+
+
+==== <span style="font-family:verdana,geneva,sans-serif">'''<span style="color: rgb(102, 153, 255)">Test for the Longest Run of Ones in a Block</span>'''</span> ====
+
+<span style="font-family:verdana,geneva,sans-serif"><span style="color:#000000">The focus of the test is the longest run of ones within M-bit blocks. The purpose of this test is to determine whether the length of the longest run of ones within the tested sequence is consistent with the length of the longest run of ones that would be expected in a random sequence. Note that an irregularity in the exported length of the longest run of ones implies that there is also an irregularity in the expected length of the longest run of zeros. Therefor, ony a test for ones is necessary.</span></span>
+
+
+
+==== <span style="font-family:verdana,geneva,sans-serif">'''<span style="color: rgb(102, 153, 255)">Binary Matrix Rank Test</span>'''</span> ====
+
+<span style="font-family:verdana,geneva,sans-serif">The focus of the test is the rank of disjoint sub-matrics of the entire sequence. The purpose of this test is to check for linear dependence among fixed length substrings of the original sequence.</span>
+
+
+
+==== <span style="font-family:verdana,geneva,sans-serif">'''<span style="color: rgb(102, 153, 255)">Discrete Fourier Transform (Spectral) Test</span>'''</span> ====
+
+<span style="font-family:verdana,geneva,sans-serif">The focus of this test is the peak heights in the Discrete Fourier Transform of the sequence. The purpose of this test is to detect periodic features (i.e., repetitive patterns that are near each other) in the tested sequence that would indicate a deviation from the assumption of randomness. The intention is to detect whether the number of peaks exceeding the 95% threshold is significantly different than 5%.</span>
+
+
+
+
+
+= <span style="font-family:verdana,geneva,sans-serif">'''<span style="color: rgb(102, 153, 255)">Performance Test</span>'''</span> =
+
+<span style="font-family:verdana,geneva,sans-serif">Performance test covers the following scenarios.</span>
+
+*<span style="font-family:verdana,geneva,sans-serif">Operating System (CentOS 6.4, SUSE 11 sp2)</span>
+*<span style="font-family:verdana,geneva,sans-serif">JDK (OpenJDK 6,7 OracleJDK 6,7,8)</span>
+*<span style="font-family:verdana,geneva,sans-serif">Provider comparison (DC, SunJCE)</span>
+*<span style="font-family:verdana,geneva,sans-serif">Enabling/ Disabling AES-NI</span>
+*<span style="font-family:verdana,geneva,sans-serif">Modes (CBC, CTR)</span>
+*<span style="font-family:verdana,geneva,sans-serif">The effect of number of CPUs</span>
+
+
+
+= <span style="font-family:verdana,geneva,sans-serif">'''<span style="color: rgb(102, 153, 255)">Soak Test</span>'''</span> =
+
+<span style="font-family:verdana,geneva,sans-serif">Execute 24-hours soak test to detect whether there is any memory leak issues.</span>
+
+
+
+= <span style="color:#6699ff"><span style="font-family: verdana,geneva,sans-serif">'''Test'''</span> '''Report'''</span> =
+
+<span style="font-family:verdana,geneva,sans-serif"><span style="color: rgb(0, 0, 0)">Please head to [[QA Diceros Test Report|report page]] for details.</span></span>
+
+
+
+= <span style="color:#6699ff">'''Test Tips'''</span> =
+
+*<span style="font-family:verdana,geneva,sans-serif">[https://bigdata-wiki.ic.intel.com:8444/wiki/index.php/QA_Diceros_Test_Tips#AES-NI_Relating_Tips AES-NI & RNG relating tips]</span>
+*<span style="font-family:verdana,geneva,sans-serif">[https://bigdata-wiki.ic.intel.com:8444/wiki/index.php/QA_Diceros_Test_Tips#Get_Started_with_Functional_Test Get started with functional test]</span>
+*[https://bigdata-wiki.ic.intel.com:8444/wiki/index.php/QA_Diceros_Test_Tips#Get_started_with_performance_test <span style="font-family:verdana,geneva,sans-serif">Get started with performance test</span>]
+*[https://bigdata-wiki.ic.intel.com:8444/wiki/index.php/QA_Diceros_Test_Tips#Problems_and_Solvings Problems and Solvings]
+*<span style="font-family:verdana,geneva,sans-serif">Get started with soak test</span>
