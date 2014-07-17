@@ -1,4 +1,4 @@
-= <span style="font-family:verdana,geneva,sans-serif"><span style="color: rgb(102, 153, 255)">'''Introduction'''</span></span> =
+= Introduction =
 
 == <span style="font-family:verdana,geneva,sans-serif"><span style="color: rgb(102, 153, 255)">'''Schedule & Milestones'''</span></span> ==
 
@@ -73,7 +73,7 @@
 
 
 
-= <span style="font-family:verdana,geneva,sans-serif"><span style="color: rgb(102, 153, 255)">'''Functional Testing'''</span></span> =
+= Functional Testing =
 
 == <span style="font-family:verdana,geneva,sans-serif">'''<span style="color: rgb(102, 153, 255)">Test Items</span>'''</span> ==
 
@@ -358,7 +358,7 @@ CTR Mode
 
 
 
-= <span style="font-family:verdana,geneva,sans-serif">'''<span style="color: rgb(102, 153, 255)">Performance Test</span>'''</span> =
+= Performance Test =
 
 <span style="font-family:verdana,geneva,sans-serif">Performance test covers the following scenarios.</span>
 
@@ -371,19 +371,12 @@ CTR Mode
 
 
 
-= <span style="font-family:verdana,geneva,sans-serif">'''<span style="color: rgb(102, 153, 255)">Soak Test</span>'''</span> =
+= Soak Test =
 
 <span style="font-family:verdana,geneva,sans-serif">Execute 24-hours soak test to detect whether there is any memory leak issues.</span>
 
 
-
-= <span style="color:#6699ff"><span style="font-family: verdana,geneva,sans-serif">'''Test'''</span> '''Report'''</span> =
-
-<span style="font-family:verdana,geneva,sans-serif"><span style="color: rgb(0, 0, 0)">Please head to [[QA Diceros Test Report|report page]] for details.</span></span>
-
-
-
-= <span style="color:#6699ff">'''Test Tips'''</span> =
+= Test Tips =
 
 *<span style="font-family:verdana,geneva,sans-serif">[https://bigdata-wiki.ic.intel.com:8444/wiki/index.php/QA_Diceros_Test_Tips#AES-NI_Relating_Tips AES-NI & RNG relating tips]</span>
 *<span style="font-family:verdana,geneva,sans-serif">[https://bigdata-wiki.ic.intel.com:8444/wiki/index.php/QA_Diceros_Test_Tips#Get_Started_with_Functional_Test Get started with functional test]</span>
