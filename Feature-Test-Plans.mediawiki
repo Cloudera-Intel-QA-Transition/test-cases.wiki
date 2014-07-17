@@ -1,0 +1,124 @@
+== Feature Test Support List ==
+
+{| style="width: 938px; height: 461px" cellpadding="1" cellspacing="1" border="1"
+|-
+! style="background-color: rgb(153,204,255)" scope="col" | Catogory
+! style="background-color: rgb(153,204,255)" scope="col" | Feature Name
+! style="background-color: rgb(153,204,255)" scope="col" | DEV&nbsp;Owner
+! style="background-color: rgb(153,204,255)" scope="col" | QA Owner
+! style="background-color: rgb(153,204,255)" scope="col" | QA Plan
+! style="background-color: rgb(153,204,255)" scope="col" | WW29.1 Status
+|-
+| 
+'''Security'''
+
+| HBase 0.98 Cell-based Authorization
+| Andrew
+| Zhu, Bin / Yuyun<br/>
+| [https://bigdata-wiki.ic.intel.com:8444/wiki/index.php/Cell_Level_Authorization_of_HBase_TestPlan Test Plan]
+| 
+Discussing the test scope with Andrew.
+
+Test plan is in progress.
+
+|-
+| 
+'''Security'''
+
+| HBase Cell-level encryption
+| Andrew<br/>
+| Xiaomin / Yao, Yi<br/>
+| [[QA HBase Cell Level Encryption Test Plan|Test Plan]]<br/>
+| Padding, feature is not ready in 0.98.4<br/>
+|-
+| '''Security'''
+| CFS
+| Liu, Yi
+| Zhu, Bin / Xiaomin<br/>
+| <br/>
+| Test plan is in progress.<br/>
+|-
+| '''HAM'''<br/>
+| HAM based on SLURM + Lustre<br/>
+| 
+Kavali, Devaraj<br/>&nbsp;
+
+| Zhou, Yi / Hao, Xin<br/>
+| [[QA HAM|Test Plan]]
+| 
+Have sent email to IEEL team, wait for their reply to finish test env setup
+
+Test plan in progress
+
+|-
+| '''SSE4.2'''<br/>
+| style="text-align: left; vertical-align: top" | 
+SSE4.2 Accelerated Compression Codec
+
+Support Intel License Issue, IGzip compression
+
+| <span style="font-family: verdana,geneva,sans-serif">Todd Lipcon (Cloudera)</span><br/>
+| Zhou, Yi / Ji, hong<br/>
+| [[QA SSE 4.2 Accelerated Compression Codec|Test Plan]]<br/>
+| 
+Dev code scope is under the discussion
+
+Test plan is in progress
+
+|-
+| '''Native Task'''
+| Native Task<br/>
+| Zhong, Xiang
+| Chen,Yuyun
+| [https://bigdata-wiki.ic.intel.com:8444/wiki/index.php/Native-task Test Plan]
+| Dev code has finished and Test plan is in progress
+|-
+| '''HBase'''
+| CSBT (Cross-site Big Table)<br/>
+| Du, Jingcheng/Li, Jiajia
+| Hao, Xin/Tang, Yan
+| [[QA CSBT|Test Plan]]<br/>
+| 
+Dev code review is in progress
+
+Test plan in progress
+
+|-
+| '''HBase'''
+| MOB (Medium&nbsp;Object)
+| Du, Jingcheng
+| Hao, Xin/Tang, Yan
+| [[QA MOB|Test Plan]]<br/>
+| 
+Dev in progress
+
+Test plan in progress
+
+|}
+
+== Intel/Cloudera Joint Features ==
+
+{| style="width: 945px; height: 123px" border="1" cellspacing="1" cellpadding="1"
+|-
+! style="background-color: rgb(153,204,255)" scope="col" | Catogory
+! style="background-color: rgb(153,204,255)" scope="col" | Feature Name
+! style="background-color: rgb(153,204,255)" scope="col" | DEV&nbsp;Owner
+! style="background-color: rgb(153,204,255)" scope="col" | QA Owner
+! style="background-color: rgb(153,204,255)" scope="col" | QA Plan
+! style="background-color: rgb(153,204,255)" scope="col" | WW29.1 Status
+|-
+| 
+'''Security'''
+
+| Diceros
+| Fu, Dian
+| Yao, Yi / Yuyun / Ni, Weiming<br/>
+| [https://bigdata-wiki.ic.intel.com:8444/wiki/QA%20Diceros Test Plan]<br/>
+| 
+Test plan, cases, drivers are ready.
+
+Test is in progress
+
+|}
+
+<br/>&nbsp;
