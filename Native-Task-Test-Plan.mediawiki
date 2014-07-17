@@ -1,0 +1,567 @@
+== Function Test ==
+
+=== Test Native mapper/reduer ===
+
+<span style="font-size: small">Support native mapper, native reducer, and other native components. the components include mapreduce, hive, hbase, pig, mahout.</span>
+
+{| style="width: 863px; height: 95px" border="1" cellspacing="1" cellpadding="1"
+|-
+| style="text-align: center" | '''<big>Component</big>'''
+| style="text-align: center" | '''<big>Test Scenario</big>'''
+| style="text-align: center" | '''<big>Description</big>'''
+| style="text-align: center" | '''<big>Comments</big>'''
+| style="text-align: center" | Result
+|-
+| style="text-align: center" | Map Reduce
+| style="text-align: center" | Hibench
+| style="text-align: center" | run all the mapreuce benchmark in Hibench
+| style="text-align: center" | 
+*Make sure the native task is enabled
+*all the test cases should be passed and native task not roll back
+
+| style="text-align: center" | <br/>
+|-
+| style="text-align: center" | Hive<br/>
+| style="text-align: center" | 
+Test Hive basic function
+
+| style="text-align: center" | 
+hive tpch test cases
+
+| style="text-align: center" | 
+*Make sure the native task is enabled
+*all the test cases should be passed and native task not roll back
+
+| style="text-align: center" | <br/>
+|-
+| style="text-align: center" | Hive&nbsp;
+| style="text-align: center" | Test Hive avro file encryption/decryption
+| style="text-align: center" | hive avro file encryption/decryption
+| style="text-align: center" | 
+*Make sure the native task is enabled
+*all the test cases should be passed and native task not roll back
+
+| style="text-align: center" | <br/>
+|-
+| style="text-align: center" | Pig
+| style="text-align: center" | Test Pig&nbsp;basic function
+| style="text-align: center" | pig tpch test cases
+| style="text-align: center" | 
+*Make sure the native task is enabled
+*all the test cases should be passed and native task not roll back
+
+| style="text-align: center" | <br/>
+|-
+| style="text-align: center" | HBase
+| style="text-align: center" | MapReduce over HBase
+| style="text-align: center" | <br/>
+| style="text-align: center" | 
+*Make sure the native task is enabled
+*all the test cases should be passed and native task not roll back
+
+| style="text-align: center" | <br/>
+|-
+| style="text-align: center" | Mahout
+| style="text-align: center" | MapReduce over HBase
+| style="text-align: center" | Hibench
+| style="text-align: center" | 
+*Make sure the native task is enabled
+*all the test cases should be passed and native task not roll back
+
+| style="text-align: center" | <br/>
+|}
+
+=== Test Native mapouput collector ===
+<div>Test native map ouput collector. Should transparently support java mapreduce framework. Need to test mostly key types and all value types.</div><div>
+{| style="FONT-SIZE: 13px" border="1" cellspacing="1" cellpadding="1" width="200"
+|-
+| hadoop.io
+| 
+| Result
+|-
+| 
+| NullWritable
+| 
+|-
+| 
+| FloatWritable
+| 
+|-
+| 
+| ByteWritable
+| 
+|-
+| 
+| BytesWritable
+| 
+|-
+| 
+| IntWritable
+| 
+|-
+| 
+| LongWritable
+| 
+|-
+| 
+| DoubleWritable
+| 
+|-
+| 
+| Text
+| 
+|-
+| 
+| BooleanWritable
+| 
+|-
+| 
+| VIntWritable
+| 
+|-
+| 
+| VLongWritable
+| 
+|-
+| HBase
+| 
+| 
+|-
+| 
+| ImmutibleBytesWrit
+| 
+|-
+| Hive
+| 
+| 
+|-
+| 
+| HiveKey
+| 
+|-
+| Pig
+| 
+| 
+|-
+| 
+| NullableIntWritable
+| 
+|-
+| 
+| NullableLongWritable
+| 
+|-
+| 
+| NullableFloatWritable
+| 
+|-
+| 
+| NullableDoubleWritable
+| 
+|-
+| 
+| NullableBooleanWritable
+| 
+|-
+| 
+| NullableDateTimeWritable
+| 
+|-
+| 
+| NullableBigIntegerWritable
+| 
+|-
+| 
+| NullableBigDecimalWritable
+| 
+|-
+| 
+| NullableText
+| 
+|-
+| 
+| NullableTuple
+| 
+|-
+| Mahout
+| 
+| 
+|-
+| 
+| EntityEntityWritable
+| 
+|-
+| 
+| Gram
+| 
+|-
+| 
+| GramKey
+| 
+|-
+| 
+| SplitPartitionedWritable
+| 
+|-
+| 
+| StringTuple
+| 
+|-
+| 
+| TreeID
+| 
+|-
+| 
+| VarIntWritable
+| 
+|-
+| 
+| VarLongWritable
+| 
+|}
+</div>
+=== Test java combiner ===
+
+any kind of java combiner are need to be tested
+
+=== Test Native comparator ===
+
+hadoop comparator are need to be tested
+
+=== Test native compression ===
+
+&nbsp;currently compression&nbsp;support&nbsp;GZIP,LZ4,Snappy&nbsp;
+
+{| border="1" cellspacing="1" cellpadding="1" style="width: 800px;"
+|-
+| style="text-align: center;" | '''<span style="font-size:small;">Compression Type</span>'''
+| style="text-align: center;" | '''<span style="font-size:small;">Test&nbsp;Scenario</span>'''
+| style="text-align: center;" | '''<span style="font-size:small;">Description</span>'''
+| style="text-align: center;" | '''<span style="font-size:small;">Comments</span>'''
+| style="text-align: center;" | '''<span style="font-size:small;">Result</span>'''
+|-
+| style="text-align: center;" | GZIP
+| style="text-align: center;" | Hibench test cases
+| style="text-align: center;" | enable GZIP in job configuration
+| style="text-align: center;" | <ul style="/* insecure input */">
+<li>Make sure the native task is enabled</li>
+<li>all the test cases should be passed and native task not roll back</li>
+</ul>
+
+| style="text-align: center;" | <br/>
+|-
+| style="text-align: center;" | LZ4
+| style="text-align: center;" | Hibench test cases
+| style="text-align: center;" | enable LZ4 in job configuration
+| style="text-align: center;" | <ul style="/* insecure input */">
+<li>Make sure the native task is enabled</li>
+<li>all the test cases should be passed and native task not roll back</li>
+</ul>
+
+| <br/>
+|-
+| style="text-align: center;" | Snappy
+| style="text-align: center;" | Hibench test cases
+| style="text-align: center;" | enable Snappy in job configuration
+| style="text-align: center;" | <ul style="/* insecure input */">
+<li>Make sure the native task is enabled</li>
+<li>all the test cases should be passed and native task not roll back</li>
+</ul>
+
+| <br/>
+|-
+| style="text-align: center;" | LZO
+| style="text-align: center;" | Hibench test cases
+| style="text-align: center;" | enable LZO in job configuration
+| style="text-align: center;" | <ul style="/* insecure input */">
+<li>Make sure the native task is enabled</li>
+<li>all the test cases should be passed and native task not roll back</li>
+</ul>
+
+(not support Compression in native task)
+
+| <br/>
+|}
+
+=== Test exising job conf configurations ===
+
+the hadoop configuration
+
+{| style="FONT-SIZE: 13px" border="1" cellspacing="1" cellpadding="1" width="1000"
+|-
+| name
+| value
+| description
+|-
+| io.sort.mb
+| 100
+| The total amount of buffer memory to use while sorting files, in megabytes.
+|-
+| mapred.compress.map.output
+| false
+| Should the outputs of the maps be compressed before being sent across the network. Uses SequenceFile compression.
+|-
+| mapred.mapoutput.key.class
+| 
+| 
+|-
+| mapred.mapoutput.value.class
+| 
+| 
+|-
+| mapred.map.output.compression.codec
+| org.apache.hadoop.io.compress.DefaultCodec
+| If the map outputs are compressed, how should they be compressed?
+|-
+| mapreduce.sort.avoidance
+| false
+| Should the result generated by mapper sorted?
+|-
+| mapred.output.key.class
+| org.apache.hadoop.io.LongWritable
+| The full classname of the output key
+|-
+| mapred.output.value.class
+| org.apache.hadoop.io.Text
+| The full classname of the output value.
+|-
+| mapreduce.combine.class
+| Reducer class
+| The combiner class
+|-
+| native.sort.blocksize.max
+| 4194304
+| The size of block used to sort,in byte;
+|-
+| native.sort.type
+| DUALPIVOTSORT,CPPSORT
+| The sort algorithm used in Native-Task&nbsp;
+|}
+
+The Native-Task internal configurations
+
+{| style="FONT-SIZE: 13px" border="1" cellspacing="1" cellpadding="1" width="400"
+|-
+| name
+| value
+| description
+|-
+| key.value.separator.in.input.line
+| 
+| 
+|-
+| mapred.textoutputformat.separator
+| 
+| 
+|-
+| mapred.work.output.dir
+| 
+| 
+|-
+| native.class.library
+| 
+| 
+|-
+| native.combiner.class
+| 
+| 
+|-
+| native.hadoop.version
+| 
+| 
+|-
+| native.input.split
+| 
+| 
+|-
+| native.log.device
+| 
+| 
+|-
+| native.map.output.key.comparator
+| 
+| 
+|-
+| native.map.processor
+| 
+| 
+|-
+| native.mapper.class
+| 
+| 
+|-
+| native.output.file.name
+| 
+| 
+|-
+| native.partitioner.class
+| 
+| 
+|-
+| native.recordreader.class
+| 
+| 
+|-
+| native.recordwriter.class
+| 
+| 
+|-
+| native.reduce.processor
+| 
+| 
+|-
+| native.reducer.class
+| 
+| 
+|-
+| native.stream.map.output.separator
+| 
+| 
+|-
+| native.stream.reduce.input.separator
+| 
+| 
+|-
+| total.order.partitioner.max.trie.depth
+| 
+| 
+|-
+| total.order.partitioner.path
+| 
+|}
+
+== Performace Test ==
+
+=== compression and noncompression&nbsp;<span style="font-size: 12px;">Performace&nbsp;</span> ===
+
+{| border="1" cellspacing="1" cellpadding="1" style="width: 1000px;"
+|-
+| style="text-align: center;" | '''<span style="font-size: small;">Test&nbsp;Scenario</span>'''
+| style="text-align: center;" | '''<span style="font-size: small;">Description</span>'''
+| style="text-align: center;" | '''<span style="font-size: small;">Comments</span>'''
+| style="text-align: center;" | '''<span style="font-size: small;">Result</span>'''
+| style="text-align: center;" | <br/>
+|-
+| style="text-align: center;" | Enabled GZIP compression and not enabled nativetask
+| style="text-align: center;" | enbled GZIP in job configuration using Hibench and not enabled native task
+| style="text-align: center;" | <br/>
+| style="text-align: center;" | <br/>
+| style="text-align: center;" | <br/>
+|-
+| style="text-align: center;" | Enabled GZIP compression and enabled nativetask
+| style="text-align: center;" | enbled GZIP in job configuration using Hibench and enabled native task
+| style="text-align: center;" | <br/>
+| style="text-align: center;" | <br/>
+| style="text-align: center;" | <br/>
+|-
+| style="text-align: center;" | Enabled &nbsp;LZ4&nbsp;compression and not enabled nativetask
+| style="text-align: center;" | enbled &nbsp;LZ4&nbsp;in job configuration using Hibench and not enabled native task
+| style="text-align: center;" | <br/>
+| style="text-align: center;" | <br/>
+| style="text-align: center;" | <br/>
+|-
+| style="text-align: center;" | Enabled &nbsp;LZ4&nbsp;compression and enabled nativetask
+| style="text-align: center;" | enbled &nbsp;LZ4&nbsp;in job configuration using Hibench and enabled native task
+| style="text-align: center;" | <br/>
+| style="text-align: center;" | <br/>
+| style="text-align: center;" | <br/>
+|-
+| style="text-align: center;" | Enabled &nbsp;Snappy&nbsp;compression and not enabled nativetask
+| style="text-align: center;" | enbled &nbsp;Snappy&nbsp;in job configuration using Hibench and not enabled native task
+| style="text-align: center;" | <br/>
+| style="text-align: center;" | <br/>
+| style="text-align: center;" | <br/>
+|-
+| style="text-align: center;" | Enabled &nbsp;Snappy&nbsp;compression and enabled nativetask
+| style="text-align: center;" | enbled &nbsp;Snappy&nbsp;in job configuration using Hibench and enabled native task
+| style="text-align: center;" | <br/>
+| style="text-align: center;" | <br/>
+| style="text-align: center;" | <br/>
+|}
+
+=== Component Performance Impact ===
+
+{| border="1" cellspacing="1" cellpadding="1" style="width: 1000px;"
+|-
+| style="text-align: center;" | '''<span style="font-size: small;">Test&nbsp;Scenario</span>'''
+| style="text-align: center;" | '''<span style="font-size: small;">Description</span>'''
+| style="text-align: center;" | '''<span style="font-size: small;">Comments</span>'''
+| style="text-align: center;" | '''<span style="font-size: small;">Result</span>'''
+| style="text-align: center;" | <br/>
+|-
+| style="text-align: center;" | Pig non-encryption and not enabled nativetask
+| style="text-align: center;" | pig non-encryption tpch
+| style="text-align: center;" | <br/>
+| style="text-align: center;" | <br/>
+| style="text-align: center;" | <br/>
+|-
+| style="text-align: center;" | Pig non-encryption and enabled nativetask
+| style="text-align: center;" | pig non-encryption tpch
+| style="text-align: center;" | <br/>
+| style="text-align: center;" | <br/>
+| style="text-align: center;" | <br/>
+|-
+| style="text-align: center;" | Hive non-encryption and not enabled nativetask
+| style="text-align: center;" | hive non-encryption tpch
+| style="text-align: center;" | <br/>
+| style="text-align: center;" | <br/>
+| style="text-align: center;" | <br/>
+|-
+| style="text-align: center;" | Hive non-encryption and enabled nativetask
+| style="text-align: center;" | hive non-encryption tpch
+| style="text-align: center;" | <br/>
+| style="text-align: center;" | <br/>
+| style="text-align: center;" | <br/>
+|-
+| style="text-align: center;" | mapreduce&nbsp;and not enabled nativetask
+| style="text-align: center;" | Hibenche
+| style="text-align: center;" | <br/>
+| style="text-align: center;" | <br/>
+| style="text-align: center;" | <br/>
+|-
+| style="text-align: center;" | mapreduce&nbsp;and enabled nativetask
+| style="text-align: center;" | Hibench
+| style="text-align: center;" | <br/>
+| style="text-align: center;" | <br/>
+| style="text-align: center;" | <br/>
+|-
+| style="text-align: center;" | HBase and not enabled nativetask
+| style="text-align: center;" | <br/>
+| style="text-align: center;" | <br/>
+| style="text-align: center;" | <br/>
+| style="text-align: center;" | <br/>
+|-
+| style="text-align: center;" | HBase&nbsp;&nbsp;and &nbsp;enabled nativetask
+| style="text-align: center;" | <br/>
+| style="text-align: center;" | <br/>
+| style="text-align: center;" | <br/>
+| style="text-align: center;" | <br/>
+|-
+| style="text-align: center;" | Mahout&nbsp;and not enabled nativetask
+| style="text-align: center;" | <br/>
+| style="text-align: center;" | <br/>
+| style="text-align: center;" | <br/>
+| style="text-align: center;" | <br/>
+|-
+| style="text-align: center;" | Mahout &nbsp;and &nbsp;enabled nativetask
+| style="text-align: center;" | <br/>
+| style="text-align: center;" | <br/>
+| style="text-align: center;" | <br/>
+| style="text-align: center;" | <br/>
+|}
+
+=== KV Size Performance Impact ===
+
+=== mapper/reduce slots Performance Impact ===
+
+=== SSD disks Performance Impact ===
+
+=== CPU cores Performance Impact ===
+
+=== Java combiner Performance Impact ===
+
+=== Configuration Performance Impact ===
+
+== Relibility Test ==
+
+using soak test framework to test the native task relibility test. we will enable the native task feature in our phsical machine and runing long time with high concurrent
