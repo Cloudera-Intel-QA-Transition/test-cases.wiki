@@ -70,7 +70,7 @@ Test plan is in progress
 | Native Task<br/>
 | Zhong, Xiang
 | Chen,Yuyun
-| [https://bigdata-wiki.ic.intel.com:8444/wiki/index.php/Native-task Test Plan]
+| [[Native_Task_Test_Plan | Test Plan]]
 | Dev code has finished and Test plan is in progress
 |-
 | '''HBase'''
