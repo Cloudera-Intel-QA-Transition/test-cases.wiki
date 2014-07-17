@@ -44,7 +44,7 @@ Test plan is in progress.
 Kavali, Devaraj<br/>&nbsp;
 
 | Zhou, Yi / Hao, Xin<br/>
-| [[QA HAM|Test Plan]]
+| [[HAM-Test-Plan|Test Plan]]
 | 
 Have sent email to IEEL team, wait for their reply to finish test env setup
 
