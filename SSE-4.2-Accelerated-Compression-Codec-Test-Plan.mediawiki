@@ -1,0 +1,762 @@
+= <span style="font-family:verdana,geneva,sans-serif">Introdcution</span> =
+
+<span style="font-family:verdana,geneva,sans-serif">IDH/CDH Joint Enhancement Feature - SSE 4.2 accelerated compression codec support Intel License issue, IGzip compression format.</span>
+
+<span style="font-family:verdana,geneva,sans-serif">Hadoop job is a type of&nbsp; data-intensive, compressing data with using SSE4.2 can speed up I/O operations, save storage space and speed up data transfers across the network. So reduced I/O and network load can bring significant performance improvements.&nbsp; But as compression tradeoff, CPU utilization and processing time may be increased due to data compression and decompression in Hadoop's MapReduce pipeline.</span>
+
+
+
+== <span style="font-family:verdana,geneva,sans-serif">Schedule & Status</span> ==
+
+{| style="width:471px" cellpadding="0" cellspacing="1" border="1" width="471"
+|-
+| style="background-color: rgb(102, 153, 255)" | 
+<span style="font-family:verdana,geneva,sans-serif">'''QA Start Date'''</span>
+
+| style="background-color: rgb(102, 153, 255)" | 
+<span style="font-family:verdana,geneva,sans-serif">'''QA Test Plan'''</span>
+
+| style="background-color: rgb(102, 153, 255)" | 
+<span style="font-family:verdana,geneva,sans-serif">'''QA Test Scenarios/Cases'''</span>
+
+| style="background-color: rgb(102, 153, 255)" | 
+<span style="font-family:verdana,geneva,sans-serif">'''QA End Date'''</span>
+
+|-
+| <br/>
+| <br/>
+| <br/>
+| <br/>
+|}
+
+
+
+== <span style="font-family:verdana,geneva,sans-serif">Ownership</span> ==
+
+{| style="width:377px" cellpadding="0" cellspacing="1" border="1" width="377"
+|-
+| style="background-color: rgb(102, 153, 255)" | 
+<span style="font-family:verdana,geneva,sans-serif">'''Dev Owner'''</span>
+
+| style="background-color: rgb(102, 153, 255)" | 
+<span style="font-family:verdana,geneva,sans-serif">'''QA Owner'''</span>
+
+|-
+| 
+<span style="font-family:verdana,geneva,sans-serif">Todd Lipcon &lt;todd@cloudera.com&gt;</span>
+
+| 
+<span style="font-family:verdana,geneva,sans-serif">Zhou, Yi A &lt;yi.a.zhou@intel.com&gt;</span>
+
+|}
+
+
+
+== <span style="font-family:verdana,geneva,sans-serif">Related Terminology</span> ==
+
+{| style="width:824px" cellpadding="0" cellspacing="1" border="1" width="824"
+|-
+| style="background-color: rgb(102, 153, 255)" | 
+<span style="font-family:verdana,geneva,sans-serif">'''Items'''</span>
+
+| style="background-color: rgb(102, 153, 255)" | 
+<span style="font-family:verdana,geneva,sans-serif">'''Description'''</span>
+
+|-
+| 
+<span style="font-family:verdana,geneva,sans-serif">SSE 4.2</span>
+
+| 
+<span style="font-family:verdana,geneva,sans-serif">SSE4 (Streaming SIMD Extensions 4) is a CPU instruction set used in the Intel Core microarchitecture and AMD K10 (K8L).Intel SSE4 consists of 54 instructions. A subset consisting of 47 instructions, referred to as SSE4.1. SSE4.2 consists of 7 remaining instructions that improve performance of text processing and some application-specific operations.</span>
+
+|-
+| 
+<span style="font-family:verdana,geneva,sans-serif">Compression Codec</span>
+
+| 
+<span style="font-family:verdana,geneva,sans-serif">Compression in Hadoop can significantly improve the end-to-end processing time whenever I/O or network issues are the bottleneck in a MapReduce job. A compression format is commonly referred to as a ''codec'', which is short for coder-decoder, a set of compiled, ready to use Java libraries that a developer can invoke programmatically to perform data compression and decompression in a MapReduce job. The built-in codec in Apache Hadoop is like Gzip, Bzip2, Snappy , LZO etc.</span>
+
+|}
+
+
+
+
+
+= <span style="font-family:verdana,geneva,sans-serif">Configuration</span> =
+
+== <span style="font-family:verdana,geneva,sans-serif">SSE4.2 in Hadoop</span> ==
+
+{| cellpadding="1" cellspacing="1" border="1" width="558"
+|-
+| style="height: 30px; background-color: rgb(102, 153, 255)" | '''<span style="font-family:verdana,geneva,sans-serif">Item</span>'''<br/>
+| style="height: 30px; background-color: rgb(102, 153, 255)" | '''<span style="font-family:verdana,geneva,sans-serif">Value</span>'''<br/>
+| style="height: 30px; background-color: rgb(102, 153, 255)" | '''<span style="font-family:verdana,geneva,sans-serif">Description</span>'''<br/>
+|-
+| style="height: 30px" | XX<br/>
+| style="height: 30px" | XX<br/>
+| style="height: 30px" | XX<br/>
+|-
+| style="height: 30px" | XX<br/>
+| style="height: 30px" | XX<br/>
+| style="height: 30px" | XX<br/>
+|}
+
+TBD....
+
+== <span style="font-family:verdana,geneva,sans-serif">Data Compression in Hadoop</span> ==
+
+=== <span style="font-family:verdana,geneva,sans-serif">Compression Format Options in Hadoop</span> ===
+
+{| cellpadding="1" cellspacing="1" border="1" width="649"
+|-
+| style="height: 30px; background-color: rgb(102, 153, 255)" | '''<span style="font-family:verdana,geneva,sans-serif">Compression Format</span>'''<br/>
+| style="height: 30px; background-color: rgb(102, 153, 255)" | '''<span style="font-family:verdana,geneva,sans-serif">Algorithm</span>'''<br/>
+| style="height: 30px; background-color: rgb(102, 153, 255)" | '''<span style="font-family:verdana,geneva,sans-serif">Extension</span>'''<br/>
+| style="height: 30px; background-color: rgb(102, 153, 255)" | '''<span style="font-family:verdana,geneva,sans-serif">Splittlable</span>'''<br/>
+| style="height: 30px; background-color: rgb(102, 153, 255)" | '''<span style="font-family:verdana,geneva,sans-serif">Java/Native Implemention</span>'''<br/>
+| style="height: 30px; background-color: rgb(102, 153, 255)" | <span style="font-family:verdana,geneva,sans-serif">'''Codec Class'''</span><br/>
+|-
+| style="height: 30px" | <span style="font-family:verdana,geneva,sans-serif">gzip</span><br/>
+| style="height: 30px" | <span style="font-family:verdana,geneva,sans-serif">DEFLATE</span><br/>
+| style="height: 30px" | <span style="font-family:verdana,geneva,sans-serif">.gz</span><br/>
+| style="height: 30px" | <span style="font-family:verdana,geneva,sans-serif">No</span><br/>
+| style="height: 30px" | <span style="font-family:verdana,geneva,sans-serif">Yes/Yes</span><br/>
+| style="height: 30px" | <span style="font-family:verdana,geneva,sans-serif">org.apache.hadoop.io.compress.GzipCodec</span><br/>
+|-
+| style="height: 30px" | <span style="font-family:verdana,geneva,sans-serif">IGzip</span><br/>
+| style="height: 30px" | <span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif">IGzip</span></span><br/>
+| style="height: 30px" | <span style="font-family:verdana,geneva,sans-serif">.lgz</span><br/>
+| style="height: 30px" | <span style="font-family:verdana,geneva,sans-serif">???</span><br/>
+| style="height: 30px" | <span style="font-family:verdana,geneva,sans-serif">????</span><br/>
+| style="height: 30px" | <span style="font-family:verdana,geneva,sans-serif">org.apache.hadoop.io.compress.IGzipCodec</span><br/>
+|-
+| style="height: 30px" | <span style="font-family:verdana,geneva,sans-serif">bzip2</span><br/>
+| style="height: 30px" | <span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif">bzip2</span></span><br/>
+| style="height: 30px" | <span style="font-family:verdana,geneva,sans-serif">.bz2</span><br/>
+| style="height: 30px" | <span style="font-family:verdana,geneva,sans-serif">Yes</span><br/>
+| style="height: 30px" | <span style="font-family:verdana,geneva,sans-serif">Yes/No</span><br/>
+| style="height: 30px" | <span style="font-family:verdana,geneva,sans-serif">org.apache.hadoop.io.compress.BZip2Codec</span><br/>
+|-
+| style="height: 30px" | <span style="font-family:verdana,geneva,sans-serif">LZO</span><br/>
+| style="height: 30px" | <span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif">LZO</span></span><br/>
+| style="height: 30px" | <span style="font-family:verdana,geneva,sans-serif">.lzo</span><br/>
+| style="height: 30px" | <span style="font-family:verdana,geneva,sans-serif">No</span><br/>
+| style="height: 30px" | <span style="font-family:verdana,geneva,sans-serif">No/Yes</span><br/>
+| style="height: 30px" | <span style="font-family:verdana,geneva,sans-serif">com.hadoop.compression.lzo.LzopCodec</span><br/>
+|-
+| style="height: 30px" | <span style="font-family:verdana,geneva,sans-serif">LZ4</span><br/>
+| style="height: 30px" | <span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif">LZ4</span></span><br/>
+| style="height: 30px" | <span style="font-family:verdana,geneva,sans-serif">.lz4</span><br/>
+| style="height: 30px" | <span style="font-family:verdana,geneva,sans-serif">No</span><br/>
+| style="height: 30px" | <span style="font-family:verdana,geneva,sans-serif">No/Yes</span><br/>
+| style="height: 30px" | <span style="font-family:verdana,geneva,sans-serif">org.apache.hadoop.io.compress.Lz4Codec</span><br/>
+|-
+| style="height: 30px" | <span style="font-family:verdana,geneva,sans-serif">Snappy</span><br/>
+| style="height: 30px" | <span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif">Snappy</span></span><br/>
+| style="height: 30px" | <span style="font-family:verdana,geneva,sans-serif">.snappy</span><br/>
+| style="height: 30px" | <span style="font-family:verdana,geneva,sans-serif">No</span><br/>
+| style="height: 30px" | <span style="font-family:verdana,geneva,sans-serif">No/Yes</span><br/>
+| style="height: 30px" | <span style="font-family:verdana,geneva,sans-serif">org.apache.hadoop.io.compress.SnappyCodec</span><br/>
+|}
+
+<span style="font-family:verdana,geneva,sans-serif">'''<u>Note:</u>''' Typically, a single large compressed file is stored in HDFS with many data blocks that are distributed across many data nodes. When the file has been compressed by using one of the splittable algorithms, the data blocks can be decompressed in parallel by multiple MapReduce tasks. However, if a file has been compressed by a non-splittable algorithm, Hadoop must pull all the blocks together and use a single MapReduce task to decompress them.</span>
+
+=== <span style="font-family:verdana,geneva,sans-serif">Compression Phase in Hadoop MR Job Cycle</span> ===
+
+{| cellpadding="0" cellspacing="1" border="1" width="852"
+|-
+| style="background-color: rgb(102, 153, 255)" | 
+<span style="font-family:verdana,geneva,sans-serif">'''Phase in MR'''</span>
+
+| style="background-color: rgb(102, 153, 255)" | 
+<span style="font-family:verdana,geneva,sans-serif">'''Config Item'''</span>
+
+| style="background-color: rgb(102, 153, 255)" | 
+<span style="font-family:verdana,geneva,sans-serif">'''Value'''</span>
+
+| style="background-color: rgb(102, 153, 255)" | 
+<span style="font-family:verdana,geneva,sans-serif">'''Description'''</span>
+
+|-
+| rowspan="2" | 
+<span style="font-family:verdana,geneva,sans-serif">Input Data to Map</span>
+
+| 
+<span style="font-family:verdana,geneva,sans-serif">File extension recognized automatically for decompression</span>
+
+| 
+<span style="font-family:verdana,geneva,sans-serif">.gz, .lgz,etc</span>
+
+| 
+<span style="font-family:verdana,geneva,sans-serif">File extension supported format.</span>
+
+<span style="font-family:verdana,geneva,sans-serif">Note: For SequenceFile, Header have information(compression, block compression and compression codec)</span>
+
+|-
+| 
+<span style="font-family:verdana,geneva,sans-serif">one of supported compression codec</span>
+
+| <br/>
+| 
+<span style="font-family:verdana,geneva,sans-serif">Compression format</span>
+
+|-
+| rowspan="2" | 
+<span style="font-family:verdana,geneva,sans-serif">Intermediate (Map) Output</span>
+
+| 
+<span style="font-family:verdana,geneva,sans-serif">mapreduce.map.output.compress</span>
+
+| 
+<span style="font-family:verdana,geneva,sans-serif">false(default)/true</span>
+
+| 
+<span style="font-family:verdana,geneva,sans-serif">Should the outputs of the maps be compressed before being sent across the network.</span>
+
+|-
+| 
+<span style="font-family:verdana,geneva,sans-serif">mapreduce.map.output.compress.codec</span>
+
+| 
+<span style="font-family:verdana,geneva,sans-serif">one of defined in codec</span>
+
+| 
+<span style="font-family:verdana,geneva,sans-serif">Compression format</span>
+
+|-
+| rowspan="3" | 
+<span style="font-family:verdana,geneva,sans-serif">Final&nbsp; (Reduce) Output</span>
+
+| 
+<span style="font-family:verdana,geneva,sans-serif">mapreduce.output.fileoutputformat.compress</span>
+
+| 
+<span style="font-family:verdana,geneva,sans-serif">false(default)/true</span>
+
+| 
+<span style="font-family:verdana,geneva,sans-serif">Should the job outputs be compressed?</span>
+
+|-
+| 
+<span style="font-family:verdana,geneva,sans-serif">mapreduce.output.fileoutputformat.compress.type</span>
+
+| 
+<span style="font-family:verdana,geneva,sans-serif">RECORD</span>
+
+| 
+<span style="font-family:verdana,geneva,sans-serif">If the job outputs are to compressed as SequenceFiles, how should they be compressed? Should be one of NONE, RECORD or BLOCK.</span>
+
+|-
+| 
+<span style="font-family:verdana,geneva,sans-serif">mapreduce.output.fileoutputformat.compress.codec</span>
+
+| 
+<span style="font-family:verdana,geneva,sans-serif">one of defined in codec</span>
+
+| 
+<span style="font-family:verdana,geneva,sans-serif">Compression format</span>
+
+|}
+
+
+
+= <span style="font-family:verdana,geneva,sans-serif">Test Category</span> =
+
+{| cellpadding="1" cellspacing="1" border="1" width="953"
+|-
+| style="background-color: rgb(102, 153, 255); height: 30px" | '''<span style="font-family:verdana,geneva,sans-serif">Test Category</span>'''<br/>
+| style="background-color: rgb(102, 153, 255); height: 30px" | '''<span style="font-family:verdana,geneva,sans-serif">Test Scenario</span>'''<br/>
+| style="background-color: rgb(102, 153, 255); height: 30px" | '''<span style="font-family:verdana,geneva,sans-serif">Description</span>'''<br/>
+|-
+| <span style="font-family:verdana,geneva,sans-serif">'''Functional Test'''</span><br/>
+| <span style="font-family:verdana,geneva,sans-serif">Compression Codec Test</span><br/>
+| 
+<span style="font-family:verdana,geneva,sans-serif">Test&nbsp; supported Compression Codec Function with SSE4.2 enabled/disabled:</span>
+
+<span style="font-family:verdana,geneva,sans-serif">To validate if compression work with SSE4.2 <span style="font-family:verdana,geneva,sans-serif">enabled/disabled</span></span>
+
+|-
+| <br/>
+| 
+<span style="font-family:verdana,geneva,sans-serif">Data Compression Test in MR different phase</span>
+
+| 
+<span style="font-family:verdana,geneva,sans-serif">Test supported data compression in MapReduce 3 phase:</span>
+
+*<span style="font-family:verdana,geneva,sans-serif">Input data compression</span>
+*<span style="font-family:verdana,geneva,sans-serif">Map output data compression</span>
+*<span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif">Final Reduce</span> output data compression</span>
+
+<span style="font-family:verdana,geneva,sans-serif">To validate data comprssion work during MR individual phase</span>
+
+|-
+| <span style="font-family:verdana,geneva,sans-serif">'''Performance Test'''</span><br/>
+| <span style="font-family:verdana,geneva,sans-serif">Data Compression performance</span><br/>
+| <span style="font-family:verdana,geneva,sans-serif">Test data compression at different data size when SSE4.2 <span style="font-family:verdana,geneva,sans-serif">enabled/disabled</span> and collect test performance data to compare their gap/improvement</span><br/>
+|}
+
+= <span style="font-family:verdana,geneva,sans-serif">Functional Test</span> =
+
+== <span style="font-family:verdana,geneva,sans-serif">Test Scenarios</span> ==
+
+{| cellpadding="0" cellspacing="1" border="1" width="873"
+|-
+| style="height: 20px; background-color: rgb(102, 153, 255)" | <p style="text-align: center"><span style="font-family:verdana,geneva,sans-serif">'''Scenarios'''</span></p>
+| style="height: 20px; background-color: rgb(102, 153, 255)" | <p style="text-align: center"><span style="font-family:verdana,geneva,sans-serif">'''Description'''</span></p>
+| style="height: 20px; background-color: rgb(102, 153, 255)" | <p style="text-align: center"><span style="font-family:verdana,geneva,sans-serif">'''Comments'''</span></p>
+|-
+| style="height: 18px; text-align: center" | 1#<br/>
+| style="height: 18px" | <span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif">Enable d</span></span>ata compression to Map input phase</span> <span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif">via MR detect</span></span> <span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif">automatically</span></span><br/>
+| style="height: 18px" | <span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif">SSE4.2 Enabled</span></span><br/>
+|-
+| style="height: 18px; text-align: center" | 2#<br/>
+| style="height: 18px" | <span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif">Enable d</span></span>ata compression in Map output (Shuffle) phase</span> <span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif">via MR&nbsp; job configuration</span></span><br/>
+| style="height: 18px" | <span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif">SSE4.2 <span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif">Enabled</span></span></span></span><br/>
+|-
+| style="height: 18px; text-align: center" | 3#<br/>
+| style="height: 18px" | <span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif">Enable d</span></span>ata compression in Final Reduce output phase</span> <span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif">via MR&nbsp; job configuration</span></span><br/>
+| style="height: 18px" | <span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif">SSE4.2 <span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif">Enabled</span></span></span></span><br/>
+|-
+| style="height: 18px; text-align: center" | 4#<br/>
+| style="height: 18px" | <span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif">Enable <span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif">d</span></span>ata compression</span> in <span style="font-family:verdana,geneva,sans-serif">combined </span>phase via MR&nbsp; job configuration</span></span><br/>
+| style="height: 18px" | <span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif">SSE4.2 <span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif">Enabled</span></span></span></span><br/>
+|-
+| style="height: 18px; text-align: center" | 5#<br/>
+| style="height: 18px" | <span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif">Enable d</span></span>ata compression to Map input phase</span> <span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif">via MR detect</span></span> <span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif">automatically</span></span><br/>
+| style="height: 18px" | <span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif">SSE4.2 <span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif">Disabled</span></span></span></span><br/>
+|-
+| style="height: 18px; text-align: center" | 6#<br/>
+| style="height: 18px" | <span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif">Enable d</span></span>ata compression in Map output (Shuffle) phase</span> <span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif">via MR&nbsp; job configuration</span></span><br/>
+| style="height: 18px" | <span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif">SSE4.2 <span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif">Disabled</span></span></span></span></span></span><br/>
+|-
+| style="height: 18px; text-align: center" | 7#<br/>
+| style="height: 18px" | <span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif">Enable d</span></span>ata compression in Final Reduce output phase</span> <span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif">via MR&nbsp; job configuration</span></span><br/>
+| style="height: 18px" | <span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif">SSE4.2 <span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif">Disabled</span></span></span></span></span></span><br/>
+|-
+| style="height: 18px; text-align: center" | 8#<br/>
+| style="height: 18px" | <span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif">Enable <span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif">d</span></span>ata compression</span> in <span style="font-family:verdana,geneva,sans-serif">combined </span>phase via MR&nbsp; job configuration</span></span><br/>
+| style="height: 18px" | <span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif">SSE4.2 <span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif">Disabled</span></span></span></span></span></span><br/>
+|}
+
+== <span style="font-family:verdana,geneva,sans-serif">Test Critera</span> ==
+
+{| cellpadding="1" cellspacing="1" border="1" width="743"
+|-
+| style="text-align: center; height: 21px; background-color: rgb(102, 153, 255)" | '''<span style="font-family:verdana,geneva,sans-serif">Items</span>'''<br/>
+| style="text-align: center; height: 21px; background-color: rgb(102, 153, 255)" | '''<span style="font-family:verdana,geneva,sans-serif">Description</span>'''<br/>
+|-
+| style="text-align: center; height: 21px" | <span style="font-family:verdana,geneva,sans-serif">Compression Rito</span><br/>
+| style="text-align: center; height: 21px" | <span style="font-family:verdana,geneva,sans-serif">(ncompressed data size - compressed data size) /uncompressed data size percentage</span><br/>
+|-
+| style="text-align: center; height: 21px" | <span style="font-family:verdana,geneva,sans-serif">Correctness</span><br/>
+| style="text-align: center; height: 21px" | <span style="font-family:verdana,geneva,sans-serif">Data compression Correctness</span><br/>
+|}
+
+== <span style="font-family:verdana,geneva,sans-serif">Test Cases Matrix</span> ==
+
+{| cellpadding="1" cellspacing="1" border="1" width="744"
+|-
+| colspan="1" rowspan="2" style="background-color: rgb(102, 153, 255)" | '''<span style="font-family:verdana,geneva,sans-serif">Compression Type</span>'''<br/><br/>
+| colspan="1" rowspan="2" style="background-color: rgb(102, 153, 255)" | '''<span style="font-family:verdana,geneva,sans-serif">Benchmark</span>'''<br/><br/>
+| colspan="4" rowspan="1" style="background-color: rgb(102, 153, 255); text-align: center" | '''<span style="font-family:verdana,geneva,sans-serif">MapReduce Phase</span>''' '''<span style="font-family:verdana,geneva,sans-serif">with SSE4.2 Enabled</span>'''<br/>
+|-
+| style="background-color: rgb(102, 153, 255); text-align: center" | '''<span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif">Map Input</span></span>'''<br/>
+| style="background-color: rgb(102, 153, 255); text-align: center" | '''<span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif">Map output</span></span>'''<br/>
+| style="background-color: rgb(102, 153, 255); text-align: center" | '''<span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif">Final Reduce ouput</span></span>'''<br/>
+|-
+| style="height: 23px" | <span style="font-family:verdana,geneva,sans-serif">Gzip</span><br/>
+| style="height: 23px" | wordcount<br/>
+| style="height: 23px" | <br/>
+| style="height: 23px" | <br/>
+| style="height: 23px" | <br/>
+|-
+| style="height: 23px" | IGzip<br/>
+| style="height: 23px" | wordcount<br/>
+| style="height: 23px" | <br/>
+| style="height: 23px" | <br/>
+| style="height: 23px" | <br/>
+|-
+| style="height: 23px" | Bzip2<br/>
+| style="height: 23px" | wordcount<br/>
+| style="height: 23px" | <br/>
+| style="height: 23px" | <br/>
+| style="height: 23px" | <br/>
+|-
+| style="height: 23px" | LZO<br/>
+| style="height: 23px" | wordcount<br/>
+| style="height: 23px" | <br/>
+| style="height: 23px" | <br/>
+| style="height: 23px" | <br/>
+|-
+| style="height: 23px" | LZ4<br/>
+| style="height: 23px" | wordcount<br/>
+| style="height: 23px" | <br/>
+| style="height: 23px" | <br/>
+| style="height: 23px" | <br/>
+|-
+| style="height: 23px" | Snappy<br/>
+| style="height: 23px" | wordcount<br/>
+| style="height: 23px" | <br/>
+| style="height: 23px" | <br/>
+| style="height: 23px" | <br/>
+|}
+
+
+
+{| cellpadding="1" cellspacing="1" border="1" width="744"
+|-
+| colspan="1" rowspan="2" style="background-color: rgb(102, 153, 255)" | '''<span style="font-family:verdana,geneva,sans-serif">Compression Type</span>'''<br/><br/>
+| colspan="1" rowspan="2" style="background-color: rgb(102, 153, 255)" | '''<span style="font-family:verdana,geneva,sans-serif">Benchmark</span>'''<br/><br/>
+| colspan="4" rowspan="1" style="background-color: rgb(102, 153, 255); text-align: center" | '''<span style="font-family:verdana,geneva,sans-serif">MapReduce Phase</span>''' '''<span style="font-family:verdana,geneva,sans-serif">with SSE4.2 Disabled</span>'''<br/>
+|-
+| style="background-color: rgb(102, 153, 255); text-align: center" | '''<span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif">Map Input</span></span>'''<br/>
+| style="background-color: rgb(102, 153, 255); text-align: center" | '''<span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif">Map output</span></span>'''<br/>
+| style="background-color: rgb(102, 153, 255); text-align: center" | '''<span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif">Final Reduce ouput</span></span>'''<br/>
+|-
+| style="height: 23px" | <span style="font-family:verdana,geneva,sans-serif">Gzip</span><br/>
+| style="height: 23px" | wordcount<br/>
+| style="height: 23px" | <br/>
+| style="height: 23px" | <br/>
+| style="height: 23px" | <br/>
+|-
+| style="height: 23px" | IGzip<br/>
+| style="height: 23px" | wordcount<br/>
+| style="height: 23px" | <br/>
+| style="height: 23px" | <br/>
+| style="height: 23px" | <br/>
+|-
+| style="height: 23px" | Bzip2<br/>
+| style="height: 23px" | wordcount<br/>
+| style="height: 23px" | <br/>
+| style="height: 23px" | <br/>
+| style="height: 23px" | <br/>
+|-
+| style="height: 23px" | LZO<br/>
+| style="height: 23px" | wordcount<br/>
+| style="height: 23px" | <br/>
+| style="height: 23px" | <br/>
+| style="height: 23px" | <br/>
+|-
+| style="height: 23px" | LZ4<br/>
+| style="height: 23px" | wordcount<br/>
+| style="height: 23px" | <br/>
+| style="height: 23px" | <br/>
+| style="height: 23px" | <br/>
+|-
+| style="height: 23px" | Snappy<br/>
+| style="height: 23px" | wordcount<br/>
+| style="height: 23px" | <br/>
+| style="height: 23px" | <br/>
+| style="height: 23px" | <br/>
+|}
+
+= <span style="font-family:verdana,geneva,sans-serif">Performance Test</span> =
+
+== <span style="font-family:verdana,geneva,sans-serif">Performance Metrics</span> ==
+
+{| cellpadding="1" cellspacing="1" border="1" width="746"
+|-
+| style="text-align: center; height: 21px; background-color: rgb(102, 153, 255)" | '''<span style="font-family:verdana,geneva,sans-serif">Items</span>'''<br/>
+| style="text-align: center; height: 21px; background-color: rgb(102, 153, 255)" | '''<span style="font-family:verdana,geneva,sans-serif">Description</span>'''<br/>
+|-
+| style="text-align: center; height: 21px" | <span style="font-family:verdana,geneva,sans-serif">Map Time</span><br/>
+| style="text-align: center; height: 21px" | <span style="font-family:verdana,geneva,sans-serif">Total of MapReduce Map phase execute time</span> (min)<br/>
+|-
+| style="text-align: center; height: 21px" | <span style="font-family:verdana,geneva,sans-serif">Reduce Time</span><br/>
+| style="text-align: center; height: 21px" | <span style="font-family:verdana,geneva,sans-serif">Total of MapReduce Reduce phase execute time (min)</span><br/>
+|-
+| style="text-align: center; height: 21px" | <span style="font-family:verdana,geneva,sans-serif">Job Time</span><br/>
+| style="text-align: center; height: 21px" | <span style="font-family:verdana,geneva,sans-serif">Total of MapReduce job execute time (min)</span><br/>
+|}
+
+
+
+== <span style="font-family:verdana,geneva,sans-serif">Test Cases Matrix</span> ==
+
+{| cellpadding="1" cellspacing="1" border="1" width="801"
+|-
+| colspan="1" rowspan="2" style="background-color: rgb(102, 153, 255)" | '''<span style="font-family:verdana,geneva,sans-serif">Compression Type</span>'''<br/><br/>
+| colspan="1" rowspan="2" style="background-color: rgb(102, 153, 255)" | '''<span style="font-family:verdana,geneva,sans-serif">Benchmark</span>'''<br/><br/>
+| rowspan="2" style="background-color: rgb(102, 153, 255)" | <span style="font-family:verdana,geneva,sans-serif">'''Data Size'''</span><br/>
+| colspan="4" rowspan="1" style="background-color: rgb(102, 153, 255); text-align: center" | '''<span style="font-family:verdana,geneva,sans-serif">MapReduce Phase</span>''' '''<span style="font-family:verdana,geneva,sans-serif">with SSE4.2 <span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif">Enabled</span></span></span></span></span>'''<br/>
+|-
+| style="background-color: rgb(102, 153, 255); text-align: center" | '''<span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif">Map Input</span></span>'''<br/>
+| style="background-color: rgb(102, 153, 255); text-align: center" | '''<span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif">Map output</span></span>'''<br/>
+| style="background-color: rgb(102, 153, 255); text-align: center" | '''<span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif">Final Reduce ouput</span></span>'''<br/>
+|-
+| <span style="font-family:verdana,geneva,sans-serif">Gzip</span><br/>
+| <span style="font-family:verdana,geneva,sans-serif">DFSIO-Read</span><br/>
+| style="text-align: center" | <span style="font-family:verdana,geneva,sans-serif">100GB/</span><br/>
+| <br/>
+| <br/>
+| <br/>
+|-
+| <br/>
+| <span style="font-family:verdana,geneva,sans-serif">DFSIO-Write</span><br/>
+| style="text-align: center" | <span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif">100GB</span></span><br/>
+| <br/>
+| <br/>
+| <br/>
+|-
+| <br/>
+| <span style="font-family:verdana,geneva,sans-serif">Terasort</span><br/>
+| style="text-align: center" | <span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif">100GB</span></span><br/>
+| <br/>
+| <br/>
+| <br/>
+|-
+| IGzip<br/>
+| <span style="font-family:verdana,geneva,sans-serif">DFSIO-Read</span><br/>
+| style="text-align: center" | <span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif">100GB</span></span><br/>
+| <br/>
+| <br/>
+| <br/>
+|-
+| <br/>
+| <span style="font-family:verdana,geneva,sans-serif">DFSIO-Write</span><br/>
+| style="text-align: center" | <span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif">100GB</span></span><br/>
+| <br/>
+| <br/>
+| <br/>
+|-
+| <br/>
+| <span style="font-family:verdana,geneva,sans-serif">Terasort</span><br/>
+| style="text-align: center" | <span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif">100GB</span></span><br/>
+| <br/>
+| <br/>
+| <br/>
+|-
+| Bzip2<br/>
+| <span style="font-family:verdana,geneva,sans-serif">DFSIO-Read</span><br/>
+| style="text-align: center" | <span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif">100GB</span></span><br/>
+| <br/>
+| <br/>
+| <br/>
+|-
+| <br/>
+| <span style="font-family:verdana,geneva,sans-serif">DFSIO-Write</span><br/>
+| style="text-align: center" | <span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif">100GB</span></span><br/>
+| <br/>
+| <br/>
+| <br/>
+|-
+| <br/>
+| <span style="font-family:verdana,geneva,sans-serif">Terasort</span><br/>
+| style="text-align: center" | <span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif">100GB</span></span><br/>
+| <br/>
+| <br/>
+| <br/>
+|-
+| LZO<br/>
+| <span style="font-family:verdana,geneva,sans-serif">DFSIO-Read</span><br/>
+| style="text-align: center" | <span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif">100GB</span></span><br/>
+| <br/>
+| <br/>
+| <br/>
+|-
+| <br/>
+| <span style="font-family:verdana,geneva,sans-serif">DFSIO-Write</span><br/>
+| style="text-align: center" | <span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif">100GB</span></span><br/>
+| <br/>
+| <br/>
+| <br/>
+|-
+| <br/>
+| <span style="font-family:verdana,geneva,sans-serif">Terasort</span><br/>
+| style="text-align: center" | <span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif">100GB</span></span><br/>
+| <br/>
+| <br/>
+| <br/>
+|-
+| LZ4<br/>
+| <span style="font-family:verdana,geneva,sans-serif">DFSIO-Read</span><br/>
+| style="text-align: center" | <span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif">100GB</span></span><br/>
+| <br/>
+| <br/>
+| <br/>
+|-
+| <br/>
+| <span style="font-family:verdana,geneva,sans-serif">DFSIO-Write</span><br/>
+| style="text-align: center" | <span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif">100GB</span></span><br/>
+| <br/>
+| <br/>
+| <br/>
+|-
+| <br/>
+| <span style="font-family:verdana,geneva,sans-serif">Terasort</span><br/>
+| style="text-align: center" | <span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif">100GB</span></span><br/>
+| <br/>
+| <br/>
+| <br/>
+|-
+| Snappy<br/>
+| <span style="font-family:verdana,geneva,sans-serif">DFSIO-Read</span><br/>
+| style="text-align: center" | <span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif">100GB</span></span><br/>
+| <br/>
+| <br/>
+| <br/>
+|-
+| <br/>
+| <span style="font-family:verdana,geneva,sans-serif">DFSIO-Write</span><br/>
+| style="text-align: center" | <span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif">100GB</span></span><br/>
+| <br/>
+| <br/>
+| <br/>
+|-
+| <br/>
+| <span style="font-family:verdana,geneva,sans-serif">Terasort</span><br/>
+| style="text-align: center" | <span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif">100GB</span></span><br/>
+| <br/>
+| <br/>
+| <br/>
+|}
+
+
+
+{| cellpadding="1" cellspacing="1" border="1" width="801"
+|-
+| colspan="1" rowspan="2" style="background-color: rgb(102, 153, 255)" | '''<span style="font-family:verdana,geneva,sans-serif">Compression Type</span>'''<br/><br/>
+| colspan="1" rowspan="2" style="background-color: rgb(102, 153, 255)" | '''<span style="font-family:verdana,geneva,sans-serif">Benchmark</span>'''<br/><br/>
+| rowspan="2" style="background-color: rgb(102, 153, 255)" | <span style="font-family:verdana,geneva,sans-serif">'''Data Size'''</span><br/>
+| colspan="4" rowspan="1" style="background-color: rgb(102, 153, 255); text-align: center" | '''<span style="font-family:verdana,geneva,sans-serif">MapReduce Phase</span>''' '''<span style="font-family:verdana,geneva,sans-serif">with SSE4.2 <span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif">Disabled</span></span></span></span></span>'''<br/>
+|-
+| style="background-color: rgb(102, 153, 255); text-align: center" | '''<span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif">Map Input</span></span>'''<br/>
+| style="background-color: rgb(102, 153, 255); text-align: center" | '''<span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif">Map output</span></span>'''<br/>
+| style="background-color: rgb(102, 153, 255); text-align: center" | '''<span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif">Final Reduce ouput</span></span>'''<br/>
+|-
+| <span style="font-family:verdana,geneva,sans-serif">Gzip</span><br/>
+| <span style="font-family:verdana,geneva,sans-serif">DFSIO-Read</span><br/>
+| style="text-align: center" | <span style="font-family:verdana,geneva,sans-serif">100GB</span><br/>
+| <br/>
+| <br/>
+| <br/>
+|-
+| <br/>
+| <span style="font-family:verdana,geneva,sans-serif">DFSIO-Write</span><br/>
+| style="text-align: center" | <span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif">100GB</span></span><br/>
+| <br/>
+| <br/>
+| <br/>
+|-
+| <br/>
+| <span style="font-family:verdana,geneva,sans-serif">Terasort</span><br/>
+| style="text-align: center" | <span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif">100GB</span></span><br/>
+| <br/>
+| <br/>
+| <br/>
+|-
+| IGzip<br/>
+| <span style="font-family:verdana,geneva,sans-serif">DFSIO-Read</span><br/>
+| style="text-align: center" | <span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif">100GB</span></span><br/>
+| <br/>
+| <br/>
+| <br/>
+|-
+| <br/>
+| <span style="font-family:verdana,geneva,sans-serif">DFSIO-Write</span><br/>
+| style="text-align: center" | <span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif">100GB</span></span><br/>
+| <br/>
+| <br/>
+| <br/>
+|-
+| <br/>
+| <span style="font-family:verdana,geneva,sans-serif">Terasort</span><br/>
+| style="text-align: center" | <span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif">100GB</span></span><br/>
+| <br/>
+| <br/>
+| <br/>
+|-
+| Bzip2<br/>
+| <span style="font-family:verdana,geneva,sans-serif">DFSIO-Read</span><br/>
+| style="text-align: center" | <span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif">100GB</span></span><br/>
+| <br/>
+| <br/>
+| <br/>
+|-
+| <br/>
+| <span style="font-family:verdana,geneva,sans-serif">DFSIO-Write</span><br/>
+| style="text-align: center" | <span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif">100GB</span></span><br/>
+| <br/>
+| <br/>
+| <br/>
+|-
+| <br/>
+| <span style="font-family:verdana,geneva,sans-serif">Terasort</span><br/>
+| style="text-align: center" | <span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif">100GB</span></span><br/>
+| <br/>
+| <br/>
+| <br/>
+|-
+| LZO<br/>
+| <span style="font-family:verdana,geneva,sans-serif">DFSIO-Read</span><br/>
+| style="text-align: center" | <span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif">100GB</span></span><br/>
+| <br/>
+| <br/>
+| <br/>
+|-
+| <br/>
+| <span style="font-family:verdana,geneva,sans-serif">DFSIO-Write</span><br/>
+| style="text-align: center" | <span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif">100GB</span></span><br/>
+| <br/>
+| <br/>
+| <br/>
+|-
+| <br/>
+| <span style="font-family:verdana,geneva,sans-serif">Terasort</span><br/>
+| style="text-align: center" | <span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif">100GB</span></span><br/>
+| <br/>
+| <br/>
+| <br/>
+|-
+| LZ4<br/>
+| <span style="font-family:verdana,geneva,sans-serif">DFSIO-Read</span><br/>
+| style="text-align: center" | <span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif">100GB</span></span><br/>
+| <br/>
+| <br/>
+| <br/>
+|-
+| <br/>
+| <span style="font-family:verdana,geneva,sans-serif">DFSIO-Write</span><br/>
+| style="text-align: center" | <span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif">100GB</span></span><br/>
+| <br/>
+| <br/>
+| <br/>
+|-
+| <br/>
+| <span style="font-family:verdana,geneva,sans-serif">Terasort</span><br/>
+| style="text-align: center" | <span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif">100GB</span></span><br/>
+| <br/>
+| <br/>
+| <br/>
+|-
+| Snappy<br/>
+| <span style="font-family:verdana,geneva,sans-serif">DFSIO-Read</span><br/>
+| style="text-align: center" | <span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif">100GB</span></span><br/>
+| <br/>
+| <br/>
+| <br/>
+|-
+| <br/>
+| <span style="font-family:verdana,geneva,sans-serif">DFSIO-Write</span><br/>
+| style="text-align: center" | <span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif">100GB</span></span><br/>
+| <br/>
+| <br/>
+| <br/>
+|-
+| <br/>
+| <span style="font-family:verdana,geneva,sans-serif">Terasort</span><br/>
+| style="text-align: center" | <span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif">100GB</span></span><br/>
+| <br/>
+| <br/>
+| <br/>
+|}
+
+= Relibilty Test =
+
+= <span style="font-family:verdana,geneva,sans-serif">Issue Tracking</span> =
+
+= <span style="font-family:verdana,geneva,sans-serif">SSE4.2 Tips</span> =
+
+== <span style="font-family:verdana,geneva,sans-serif">How to identify if CUP supports SSE4.2 instruction set&nbsp;?</span> ==
+
+<span style="font-family:verdana,geneva,sans-serif">Check out the output&nbsp; of "cat /proc/cpuinfo | grep sse4_2 | wc -l" and if the value is larger than 0 then indicate the CPU suppports SSE4.2 instruction set.</span>
