@@ -59,7 +59,7 @@ Support Intel License Issue, IGzip compression
 
 | <span style="font-family: verdana,geneva,sans-serif">Todd Lipcon (Cloudera)</span><br/>
 | Zhou, Yi / Ji, hong<br/>
-| [[QA SSE 4.2 Accelerated Compression Codec|Test Plan]]<br/>
+| [[SSE-4.2-Accelerated-Compression-Codec-Test-Plan|Test Plan]]<br/>
 | 
 Dev code scope is under the discussion
 
