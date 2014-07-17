@@ -15,6 +15,7 @@ in order to enable to use this feature, HFile V3 version should be turned on. Sh
 &nbsp; <name>hfile.format.version</name>
 &nbsp; <value>3</value>
 </property></pre>
+
 == Enable Simple User Access to HBase ==
 
 To make HBase secure against attacks, you must configure HBase for secure operation.
@@ -41,7 +42,7 @@ To make HBase secure against attacks, you must configure HBase for secure operat
 <name>hbase.security.authentication</name>
 <value>simple</value>
 </property></pre></div></div>
-= <span style="font-size: 29px;">Test Scenario</span> =
+= Test Scenario =
 
 The test will base on the following items
 
