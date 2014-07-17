@@ -372,7 +372,7 @@ CTR Mode
 
 = Test Tips =
 
-*<span style="font-family:verdana,geneva,sans-serif">[https://bigdata-wiki.ic.intel.com:8444/wiki/index.php/QA_Diceros_Test_Tips#AES-NI_Relating_Tips AES-NI & RNG relating tips]</span>
+*<span style="font-family:verdana,geneva,sans-serif">[[Diceros-Test-Tips#AESNI_Relating_Tips|AES-NI & RNG relating tips]]</span>
 *<span style="font-family:verdana,geneva,sans-serif">[https://bigdata-wiki.ic.intel.com:8444/wiki/index.php/QA_Diceros_Test_Tips#Get_Started_with_Functional_Test Get started with functional test]</span>
 *[https://bigdata-wiki.ic.intel.com:8444/wiki/index.php/QA_Diceros_Test_Tips#Get_started_with_performance_test <span style="font-family:verdana,geneva,sans-serif">Get started with performance test</span>]
 *[https://bigdata-wiki.ic.intel.com:8444/wiki/index.php/QA_Diceros_Test_Tips#Problems_and_Solvings Problems and Solvings]
