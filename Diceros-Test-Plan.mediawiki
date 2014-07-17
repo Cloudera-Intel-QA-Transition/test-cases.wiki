@@ -231,7 +231,7 @@ Test should cover the following OS: (Refer to [http://www.cloudera.com/content/c
 | style="text-align: center" | <span style="font-family:verdana,geneva,sans-serif">'''KAT-Text'''</span><br/>
 | <span style="font-family:verdana,geneva,sans-serif">Variable plain-text(cipher-text) known answer test</span><br/>
 | style="text-align: center" | 
-<span style="font-family:verdana,geneva,sans-serif">[Diceros-Test-Cases | CBC Mode]</span>
+<span style="font-family:verdana,geneva,sans-serif">[[Diceros-Test-Cases | CBC Mode]]</span>
 
 [https://bigdata-wiki.ic.intel.com:8444/wiki/index.php/QA_Diceros_Test_Cases#KAT_for_AES-CTR CTR Mode]
 
