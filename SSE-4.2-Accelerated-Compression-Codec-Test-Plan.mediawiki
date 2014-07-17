@@ -1,4 +1,4 @@
-= <span style="font-family:verdana,geneva,sans-serif">Introdcution</span> =
+= Introdcution =
 
 <span style="font-family:verdana,geneva,sans-serif">IDH/CDH Joint Enhancement Feature - SSE 4.2 accelerated compression codec support Intel License issue, IGzip compression format.</span>
 
@@ -6,7 +6,7 @@
 
 
 
-== <span style="font-family:verdana,geneva,sans-serif">Schedule & Status</span> ==
+== Schedule & Status ==
 
 {| style="width:471px" cellpadding="0" cellspacing="1" border="1" width="471"
 |-
@@ -31,7 +31,7 @@
 
 
 
-== <span style="font-family:verdana,geneva,sans-serif">Ownership</span> ==
+== Ownership ==
 
 {| style="width:377px" cellpadding="0" cellspacing="1" border="1" width="377"
 |-
@@ -52,7 +52,7 @@
 
 
 
-== <span style="font-family:verdana,geneva,sans-serif">Related Terminology</span> ==
+== Related Terminology ==
 
 {| style="width:824px" cellpadding="0" cellspacing="1" border="1" width="824"
 |-
@@ -82,9 +82,9 @@
 
 
 
-= <span style="font-family:verdana,geneva,sans-serif">Configuration</span> =
+= Configuration =
 
-== <span style="font-family:verdana,geneva,sans-serif">SSE4.2 in Hadoop</span> ==
+== SSE4.2 in Hadoop ==
 
 {| cellpadding="1" cellspacing="1" border="1" width="558"
 |-
@@ -103,9 +103,9 @@
 
 TBD....
 
-== <span style="font-family:verdana,geneva,sans-serif">Data Compression in Hadoop</span> ==
+== Data Compression in Hadoop ==
 
-=== <span style="font-family:verdana,geneva,sans-serif">Compression Format Options in Hadoop</span> ===
+=== Compression Format Options in Hadoop ===
 
 {| cellpadding="1" cellspacing="1" border="1" width="649"
 |-
@@ -161,7 +161,7 @@ TBD....
 
 <span style="font-family:verdana,geneva,sans-serif">'''<u>Note:</u>''' Typically, a single large compressed file is stored in HDFS with many data blocks that are distributed across many data nodes. When the file has been compressed by using one of the splittable algorithms, the data blocks can be decompressed in parallel by multiple MapReduce tasks. However, if a file has been compressed by a non-splittable algorithm, Hadoop must pull all the blocks together and use a single MapReduce task to decompress them.</span>
 
-=== <span style="font-family:verdana,geneva,sans-serif">Compression Phase in Hadoop MR Job Cycle</span> ===
+=== Compression Phase in Hadoop MR Job Cycle ===
 
 {| cellpadding="0" cellspacing="1" border="1" width="852"
 |-
@@ -260,7 +260,7 @@ TBD....
 
 
 
-= <span style="font-family:verdana,geneva,sans-serif">Test Category</span> =
+= Test Category =
 
 {| cellpadding="1" cellspacing="1" border="1" width="953"
 |-
@@ -295,9 +295,9 @@ TBD....
 | <span style="font-family:verdana,geneva,sans-serif">Test data compression at different data size when SSE4.2 <span style="font-family:verdana,geneva,sans-serif">enabled/disabled</span> and collect test performance data to compare their gap/improvement</span><br/>
 |}
 
-= <span style="font-family:verdana,geneva,sans-serif">Functional Test</span> =
+= Functional Test =
 
-== <span style="font-family:verdana,geneva,sans-serif">Test Scenarios</span> ==
+== Test Scenarios ==
 
 {| cellpadding="0" cellspacing="1" border="1" width="873"
 |-
@@ -338,7 +338,7 @@ TBD....
 | style="height: 18px" | <span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif">SSE4.2 <span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif"><span style="font-family:verdana,geneva,sans-serif">Disabled</span></span></span></span></span></span><br/>
 |}
 
-== <span style="font-family:verdana,geneva,sans-serif">Test Critera</span> ==
+== Test Critera ==
 
 {| cellpadding="1" cellspacing="1" border="1" width="743"
 |-
@@ -352,7 +352,7 @@ TBD....
 | style="text-align: center; height: 21px" | <span style="font-family:verdana,geneva,sans-serif">Data compression Correctness</span><br/>
 |}
 
-== <span style="font-family:verdana,geneva,sans-serif">Test Cases Matrix</span> ==
+== Test Cases Matrix ==
 
 {| cellpadding="1" cellspacing="1" border="1" width="744"
 |-
@@ -450,9 +450,9 @@ TBD....
 | style="height: 23px" | <br/>
 |}
 
-= <span style="font-family:verdana,geneva,sans-serif">Performance Test</span> =
+= Performance Test =
 
-== <span style="font-family:verdana,geneva,sans-serif">Performance Metrics</span> ==
+== Performance Metrics ==
 
 {| cellpadding="1" cellspacing="1" border="1" width="746"
 |-
@@ -471,7 +471,7 @@ TBD....
 
 
 
-== <span style="font-family:verdana,geneva,sans-serif">Test Cases Matrix</span> ==
+== Test Cases Matrix ==
 
 {| cellpadding="1" cellspacing="1" border="1" width="801"
 |-
@@ -753,10 +753,10 @@ TBD....
 
 = Relibilty Test =
 
-= <span style="font-family:verdana,geneva,sans-serif">Issue Tracking</span> =
+= Issue Tracking =
 
-= <span style="font-family:verdana,geneva,sans-serif">SSE4.2 Tips</span> =
+= SSE4.2 Tips =
 
-== <span style="font-family:verdana,geneva,sans-serif">How to identify if CUP supports SSE4.2 instruction set&nbsp;?</span> ==
+== How to identify if CUP supports SSE4.2 instruction set ==
 
 <span style="font-family:verdana,geneva,sans-serif">Check out the output&nbsp; of "cat /proc/cpuinfo | grep sse4_2 | wc -l" and if the value is larger than 0 then indicate the CPU suppports SSE4.2 instruction set.</span>
