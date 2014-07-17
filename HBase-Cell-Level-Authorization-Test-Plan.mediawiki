@@ -1,377 +1,254 @@
-<h1> <span class="mw-headline" id="Feature_Description">Feature Description</span> </h1>
-<p><span class="mw-headline">Cell level authorization provides the ability to control visibility of individual rows and/or cell values accessible to different groups of users.&#160;</span>Cell level Access Control using Tags to controll the data visibility using the existing Access Controller coprocessor,&#160;this feature has been enabled in hbase 0.98.4.&#160;
-</p><p><br />
-</p>
-<h1> <span class="mw-headline" id="Prerequisites">Prerequisites</span> </h1>
-<p><span style="color: rgb(0, 0, 0); font-family: sans-serif; font-size: 13px; line-height: 19.049999237060547px;">Before using the feature, we should provide HBase with some extra configurations.</span>
-</p>
-<h2> Enable HFile V3 version </h2>
-<p>in order to enable to use this feature, HFile V3 version should be turned on. Should add the following code in the configuration file
-</p>
-<pre class="programlisting">&lt;property&gt;
-&#160; &lt;name&gt;hfile.format.version&lt;/name&gt;
-&#160; &lt;value&gt;3&lt;/value&gt;
-&lt;/property&gt;</pre>
-<h2> Enable Simple User Access to HBase </h2>
-<p>To make HBase secure against attacks, you must configure HBase for secure operation.
-</p><p>1. Server-side Configuration for Simple User Access Operation, need to add the following configuration in the hbase-site.xml
-</p>
-<div dir="ltr" style="color: rgb(0, 0, 0); font-family: sans-serif; font-size: 13px; line-height: 19.049999237060547px;"><div class="xml source-xml" style="padding: 1em; border: 1px dashed rgb(47, 111, 171); line-height: 1.1em; font-family: monospace; background-color: rgb(249, 249, 249);"><pre class="de1" style="padding: 0px; border: 0px none white; line-height: 1.2em; word-wrap: break-word; font-size: 1em; margin-top: 0px; margin-bottom: 0px; vertical-align: top; background: none;">&lt;pre class=&quot;programlisting&quot;&gt;&lt;property&gt;
-  &lt;name&gt;hbase.security.authentication&lt;/name&gt;
-  &lt;value&gt;simple&lt;/value&gt;
-&lt;/property&gt;
-&lt;property&gt;
-  &lt;name&gt;hbase.security.authorization&lt;/name&gt;
-  &lt;value&gt;true&lt;/value&gt;
-&lt;/property&gt;
-&lt;property&gt;
-  &lt;name&gt;hbase.coprocessor.master.classes&lt;/name&gt;
-  &lt;value&gt;org.apache.hadoop.hbase.security.access.AccessController&lt;/value&gt;
-&lt;/property&gt;
-&lt;property&gt;
-  &lt;name&gt;hbase.coprocessor.region.classes&lt;/name&gt;
-  &lt;value&gt;org.apache.hadoop.hbase.security.access.AccessController&lt;/value&gt;
-&lt;/property&gt;</pre>&lt;/pre&gt;</div></div>
-<p>2.<span style="color: rgb(34, 34, 34); font-family: Arial, Verdana, sans-serif; font-size: 12px;">Client-side Configuration for Simple User Access Operation</span>
-</p>
-<div dir="ltr" style="color: rgb(0, 0, 0); font-family: sans-serif; font-size: 13px; line-height: 19.049999237060547px;"><div class="xml source-xml" style="padding: 1em; border: 1px dashed rgb(47, 111, 171); line-height: 1.1em; font-family: monospace; background-color: rgb(249, 249, 249);"><pre class="de1" style="padding: 0px; border: 0px none white; line-height: 1.2em; word-wrap: break-word; font-size: 1em; margin-top: 0px; margin-bottom: 0px; vertical-align: top; background: none;">&lt;property&gt;
-&lt;name&gt;hbase.security.authentication&lt;/name&gt;
-&lt;value&gt;simple&lt;/value&gt;
-&lt;/property&gt;</pre></div></div>
-<h1> <span style="font-size: 29px;">Test Scenario</span> </h1>
-<p>The test will base on the following items
-</p>
-<ol>
-<li>no impact of no cell/row level security needs
-</li>
-<li>Users have ordered security levels within a project&#160;and can only view data at their classification level or lower. All other data is elided from their view
-</li>
-<li>A user can have different levels of access for different projects&#160;
-</li>
-</ol>
-<p>the following is the detailed test cases
-</p>
-<table border="1" cellspacing="1" cellpadding="1" style="width: 1000px;">
+= <span class="mw-headline" id="Feature_Description">Feature Description</span> =
 
-<tr>
-<td style="text-align: center;"> Test case
-</td>
-<td style="text-align: center;"> Test Description
-</td>
-<td style="text-align: center;"> Comment
-</td>
-<td style="text-align: center;"> Test Status
-</td></tr>
-<tr>
-<td style="text-align: center;">
-<p>Minimize impact to customers that don’t need row/cell-level security
-</p>
-</td>
-<td style="text-align: center;"> <br />
-</td>
-<td style="text-align: center;"> <br />
-</td>
-<td style="text-align: center;"> <br />
-</td></tr>
-<tr>
-<td> Security enforcement should occur within admin trust boundary&#160;
-</td>
-<td style="text-align: center;"> cannot rely on client to do enforcement without establishing trust
-</td>
-<td style="text-align: center;"> <br />
-</td>
-<td> <br />
-</td></tr>
-<tr>
-<td> Table and column-level permission model evaluated at higher precedence than row/cell-level visibility&#160;
-</td>
-<td style="text-align: center;"> custom co-processor should be able to alter this if desired
-</td>
-<td style="text-align: center;"> <br />
-</td>
-<td> <br />
-</td></tr>
-<tr>
-<td>
-<p>Cell/row-level security turned on and off at column family level
-</p>
-</td>
-<td style="text-align: center;"> <br />
-</td>
-<td style="text-align: center;"> <br />
-</td>
-<td> <br />
-</td></tr>
-<tr>
-<td>
-<p>Either or both individual users or individual groups can be granted visibility to a cell
-</p>
-</td>
-<td style="text-align: center;"> <br />
-</td>
-<td style="text-align: center;"> <br />
-</td>
-<td> <br />
-</td></tr>
-<tr>
-<td>
-<p>Users and groups defined and authenticated through standard Hadoop security
-</p>
-</td>
-<td style="text-align: center;"> <br />
-</td>
-<td style="text-align: center;"> <br />
-</td>
-<td> <br />
-</td></tr>
-<tr>
-<td>
-<p>Many-to-many relationship between users and groups
-</p>
-</td>
-<td style="text-align: center;"> <br />
-</td>
-<td style="text-align: center;"> <br />
-</td>
-<td> <br />
-</td></tr>
-<tr>
-<td>
-<p>Multiple users and/or groups can have visibility on the same object
-</p>
-</td>
-<td style="text-align: center;"> <br />
-</td>
-<td style="text-align: center;"> <br />
-</td>
-<td> <br />
-</td></tr>
-<tr>
-<td>
-<p>App/client can specify visibility tags per write
-</p>
-</td>
-<td style="text-align: center;"> <br />
-</td>
-<td style="text-align: center;"> <br />
-</td>
-<td> <br />
-</td></tr>
-<tr>
-<td>
-<p>No visibility tag means visible to all
-</p>
-</td>
-<td style="text-align: center;"> <br />
-</td>
-<td style="text-align: center;"> <br />
-</td>
-<td> <br />
-</td></tr>
-<tr>
-<td>
-<p>App/client can specify Delete to delete all cells for which they have visibility access
-</p>
-</td>
-<td style="text-align: center;"> <br />
-</td>
-<td style="text-align: center;"> <br />
-</td>
-<td> <br />
-</td></tr>
-<tr>
-<td>
-<p>App/client cannot Delete cells with for which they don’t have visibility access
-</p>
-</td>
-<td style="text-align: center;"> <br />
-</td>
-<td style="text-align: center;"> <br />
-</td>
-<td> <br />
-</td></tr>
-<tr>
-<td> Delete can specify a set visibility tags to delete and only delete cells that have that particular tag(s)&#160;
-</td>
-<td style="text-align: center;"> cannot delete a cell for which that user doesn’t have visibility access
-</td>
-<td style="text-align: center;"> <br />
-</td>
-<td> <br />
-</td></tr>
-<tr>
-<td> App/client can specify Delete of only cells that have no tags (i.e. visible to all).&#160;
-</td>
-<td style="text-align: center;">
-<p>API needs a way to distinguish between delete no tags versus delete all my tags.
-</p>
-</td>
-<td style="text-align: center;"> <br />
-</td>
-<td> <br />
-</td></tr>
-<tr>
-<td> Get, Scan return all values for which the user has visibility access&#160;
-</td>
-<td style="text-align: center;"> no errors just silently skipped
-</td>
-<td style="text-align: center;"> <br />
-</td>
-<td> <br />
-</td></tr>
-<tr>
-<td>
-<p>Mutation APIs (e.g. Increment) require visibility access
-</p>
-</td>
-<td style="text-align: center;"> <br />
-</td>
-<td style="text-align: center;"> <br />
-</td>
-<td> <br />
-</td></tr>
-<tr>
-<td>
-<p>Put allows user to write any visibility tags the framework allows the user to apply
-</p>
-</td>
-<td style="text-align: center;"> <br />
-</td>
-<td style="text-align: center;"> <br />
-</td>
-<td> <br />
-</td></tr>
-<tr>
-<td> Column qualifier versions are kept per visibility access expression&#160;
-</td>
-<td style="text-align: center;"> repeatedly writing a column qualifier with a different access expression will not cause a higher expression to compact away
-</td>
-<td style="text-align: center;"> <br />
-</td>
-<td> <br />
-</td></tr>
-<tr>
-<td>
-<p>If a user has no visibility into any cell within a row, the row-name is also not visible to them
-</p>
-</td>
-<td style="text-align: center;"> <br />
-</td>
-<td style="text-align: center;"> <br />
-</td>
-<td> <br />
-</td></tr></table>
-<p>all the operation to permission mapping should be test<b>ed</b>
-</p>
-<table border="1" cellspacing="1" cellpadding="1" style="width: 500px;">
+<span class="mw-headline">Cell level authorization provides the ability to control visibility of individual rows and/or cell values accessible to different groups of users.&nbsp;</span>Cell level Access Control using Tags to controll the data visibility using the existing Access Controller coprocessor,&nbsp;this feature has been enabled in hbase 0.98.4.&nbsp;
 
-<tr>
-<td style="text-align: center;"> <b><span style="font-size:larger;">permission</span></b>
-</td>
-<td style="text-align: center;"> <b><span style="font-size:larger;">Operation</span></b>
-</td></tr>
-<tr>
-<td style="text-align: center;"> Read
-</td>
-<td style="text-align: center;"> Get
-</td></tr>
-<tr>
-<td style="text-align: center;"> <br />
-</td>
-<td style="text-align: center;"> Exists
-</td></tr>
-<tr>
-<td style="text-align: center;"> <br />
-</td>
-<td style="text-align: center;"> Scan
-</td></tr>
-<tr>
-<td style="text-align: center;"> Write
-</td>
-<td style="text-align: center;"> Put
-</td></tr>
-<tr>
-<td style="text-align: center;"> <br />
-</td>
-<td style="text-align: center;"> Delete
-</td></tr>
-<tr>
-<td style="text-align: center;"> <br />
-</td>
-<td style="text-align: center;"> Lock/UnlockRow
-</td></tr>
-<tr>
-<td style="text-align: center;"> <br />
-</td>
-<td style="text-align: center;"> IncrementColumnValue
-</td></tr>
-<tr>
-<td style="text-align: center;"> <br />
-</td>
-<td style="text-align: center;"> CheckAndDelete/Put
-</td></tr>
-<tr>
-<td style="text-align: center;"> Create
-</td>
-<td style="text-align: center;"> Create
-</td></tr>
-<tr>
-<td style="text-align: center;"> <br />
-</td>
-<td style="text-align: center;"> Alter
-</td></tr>
-<tr>
-<td style="text-align: center;"> <br />
-</td>
-<td style="text-align: center;"> Drop
-</td></tr>
-<tr>
-<td style="text-align: center;"> <br />
-</td>
-<td style="text-align: center;"> Bulk Load
-</td></tr>
-<tr>
-<td style="text-align: center;"> Admin
-</td>
-<td style="text-align: center;"> Enable/Disable
-</td></tr>
-<tr>
-<td style="text-align: center;"> <br />
-</td>
-<td style="text-align: center;"> Snapshot/Restore/Clone
-</td></tr>
-<tr>
-<td style="text-align: center;"> <br />
-</td>
-<td style="text-align: center;"> Split
-</td></tr>
-<tr>
-<td style="text-align: center;"> <br />
-</td>
-<td style="text-align: center;"> Flush
-</td></tr>
-<tr>
-<td style="text-align: center;"> <br />
-</td>
-<td style="text-align: center;"> Compact
-</td></tr>
-<tr>
-<td style="text-align: center;"> <br />
-</td>
-<td style="text-align: center;"> Major Compact
-</td></tr>
-<tr>
-<td style="text-align: center;"> <br />
-</td>
-<td style="text-align: center;"> Grant
-</td></tr>
-<tr>
-<td style="text-align: center;"> <br />
-</td>
-<td style="text-align: center;"> Revoke
-</td></tr>
-<tr>
-<td style="text-align: center;"> <br />
-</td>
-<td style="text-align: center;"> Shutdown
-</td></tr></table>
+
+
+= <span class="mw-headline" id="Prerequisites">Prerequisites</span> =
+
+<span style="color: rgb(0, 0, 0); font-family: sans-serif; font-size: 13px; line-height: 19.049999237060547px;">Before using the feature, we should provide HBase with some extra configurations.</span>
+
+== Enable HFile V3 version ==
+
+in order to enable to use this feature, HFile V3 version should be turned on. Should add the following code in the configuration file
+<pre class="programlisting"><property>
+&nbsp; <name>hfile.format.version</name>
+&nbsp; <value>3</value>
+</property></pre>
+== Enable Simple User Access to HBase ==
+
+To make HBase secure against attacks, you must configure HBase for secure operation.
+
+1. Server-side Configuration for Simple User Access Operation, need to add the following configuration in the hbase-site.xml
+<div dir="ltr" style="color: rgb(0, 0, 0); font-family: sans-serif; font-size: 13px; line-height: 19.049999237060547px;"><div class="xml source-xml" style="padding: 1em; border: 1px dashed rgb(47, 111, 171); line-height: 1.1em; font-family: monospace; background-color: rgb(249, 249, 249);"><pre class="de1" style="padding: 0px; border: 0px none white; line-height: 1.2em; word-wrap: break-word; font-size: 1em; margin-top: 0px; margin-bottom: 0px; vertical-align: top; background: none;"><pre class="programlisting"><property>
+  <name>hbase.security.authentication</name>
+  <value>simple</value>
+</property>
+<property>
+  <name>hbase.security.authorization</name>
+  <value>true</value>
+</property>
+<property>
+  <name>hbase.coprocessor.master.classes</name>
+  <value>org.apache.hadoop.hbase.security.access.AccessController</value>
+</property>
+<property>
+  <name>hbase.coprocessor.region.classes</name>
+  <value>org.apache.hadoop.hbase.security.access.AccessController</value>
+</property></pre>&lt;/pre&gt;</div></div>
+2.<span style="color: rgb(34, 34, 34); font-family: Arial, Verdana, sans-serif; font-size: 12px;">Client-side Configuration for Simple User Access Operation</span>
+<div dir="ltr" style="color: rgb(0, 0, 0); font-family: sans-serif; font-size: 13px; line-height: 19.049999237060547px;"><div class="xml source-xml" style="padding: 1em; border: 1px dashed rgb(47, 111, 171); line-height: 1.1em; font-family: monospace; background-color: rgb(249, 249, 249);"><pre class="de1" style="padding: 0px; border: 0px none white; line-height: 1.2em; word-wrap: break-word; font-size: 1em; margin-top: 0px; margin-bottom: 0px; vertical-align: top; background: none;"><property>
+<name>hbase.security.authentication</name>
+<value>simple</value>
+</property></pre></div></div>
+= <span style="font-size: 29px;">Test Scenario</span> =
+
+The test will base on the following items
+
+#no impact of no cell/row level security needs
+#Users have ordered security levels within a project&nbsp;and can only view data at their classification level or lower. All other data is elided from their view
+#A user can have different levels of access for different projects&nbsp;
+
+the following is the detailed test cases
+
+{| border="1" cellspacing="1" cellpadding="1" style="width: 1000px;"
+|-
+| style="text-align: center;" | Test case
+| style="text-align: center;" | Test Description
+| style="text-align: center;" | Comment
+| style="text-align: center;" | Test Status
+|-
+| style="text-align: center;" | 
+Minimize impact to customers that don’t need row/cell-level security
+
+| style="text-align: center;" | <br/>
+| style="text-align: center;" | <br/>
+| style="text-align: center;" | <br/>
+|-
+| Security enforcement should occur within admin trust boundary&nbsp;
+| style="text-align: center;" | cannot rely on client to do enforcement without establishing trust
+| style="text-align: center;" | <br/>
+| <br/>
+|-
+| Table and column-level permission model evaluated at higher precedence than row/cell-level visibility&nbsp;
+| style="text-align: center;" | custom co-processor should be able to alter this if desired
+| style="text-align: center;" | <br/>
+| <br/>
+|-
+| 
+Cell/row-level security turned on and off at column family level
+
+| style="text-align: center;" | <br/>
+| style="text-align: center;" | <br/>
+| <br/>
+|-
+| 
+Either or both individual users or individual groups can be granted visibility to a cell
+
+| style="text-align: center;" | <br/>
+| style="text-align: center;" | <br/>
+| <br/>
+|-
+| 
+Users and groups defined and authenticated through standard Hadoop security
+
+| style="text-align: center;" | <br/>
+| style="text-align: center;" | <br/>
+| <br/>
+|-
+| 
+Many-to-many relationship between users and groups
+
+| style="text-align: center;" | <br/>
+| style="text-align: center;" | <br/>
+| <br/>
+|-
+| 
+Multiple users and/or groups can have visibility on the same object
+
+| style="text-align: center;" | <br/>
+| style="text-align: center;" | <br/>
+| <br/>
+|-
+| 
+App/client can specify visibility tags per write
+
+| style="text-align: center;" | <br/>
+| style="text-align: center;" | <br/>
+| <br/>
+|-
+| 
+No visibility tag means visible to all
+
+| style="text-align: center;" | <br/>
+| style="text-align: center;" | <br/>
+| <br/>
+|-
+| 
+App/client can specify Delete to delete all cells for which they have visibility access
+
+| style="text-align: center;" | <br/>
+| style="text-align: center;" | <br/>
+| <br/>
+|-
+| 
+App/client cannot Delete cells with for which they don’t have visibility access
+
+| style="text-align: center;" | <br/>
+| style="text-align: center;" | <br/>
+| <br/>
+|-
+| Delete can specify a set visibility tags to delete and only delete cells that have that particular tag(s)&nbsp;
+| style="text-align: center;" | cannot delete a cell for which that user doesn’t have visibility access
+| style="text-align: center;" | <br/>
+| <br/>
+|-
+| App/client can specify Delete of only cells that have no tags (i.e. visible to all).&nbsp;
+| style="text-align: center;" | 
+API needs a way to distinguish between delete no tags versus delete all my tags.
+
+| style="text-align: center;" | <br/>
+| <br/>
+|-
+| Get, Scan return all values for which the user has visibility access&nbsp;
+| style="text-align: center;" | no errors just silently skipped
+| style="text-align: center;" | <br/>
+| <br/>
+|-
+| 
+Mutation APIs (e.g. Increment) require visibility access
+
+| style="text-align: center;" | <br/>
+| style="text-align: center;" | <br/>
+| <br/>
+|-
+| 
+Put allows user to write any visibility tags the framework allows the user to apply
+
+| style="text-align: center;" | <br/>
+| style="text-align: center;" | <br/>
+| <br/>
+|-
+| Column qualifier versions are kept per visibility access expression&nbsp;
+| style="text-align: center;" | repeatedly writing a column qualifier with a different access expression will not cause a higher expression to compact away
+| style="text-align: center;" | <br/>
+| <br/>
+|-
+| 
+If a user has no visibility into any cell within a row, the row-name is also not visible to them
+
+| style="text-align: center;" | <br/>
+| style="text-align: center;" | <br/>
+| <br/>
+|}
+
+all the operation to permission mapping should be test'''ed'''
+
+{| border="1" cellspacing="1" cellpadding="1" style="width: 500px;"
+|-
+| style="text-align: center;" | '''<span style="font-size:larger;">permission</span>'''
+| style="text-align: center;" | '''<span style="font-size:larger;">Operation</span>'''
+|-
+| style="text-align: center;" | Read
+| style="text-align: center;" | Get
+|-
+| style="text-align: center;" | <br/>
+| style="text-align: center;" | Exists
+|-
+| style="text-align: center;" | <br/>
+| style="text-align: center;" | Scan
+|-
+| style="text-align: center;" | Write
+| style="text-align: center;" | Put
+|-
+| style="text-align: center;" | <br/>
+| style="text-align: center;" | Delete
+|-
+| style="text-align: center;" | <br/>
+| style="text-align: center;" | Lock/UnlockRow
+|-
+| style="text-align: center;" | <br/>
+| style="text-align: center;" | IncrementColumnValue
+|-
+| style="text-align: center;" | <br/>
+| style="text-align: center;" | CheckAndDelete/Put
+|-
+| style="text-align: center;" | Create
+| style="text-align: center;" | Create
+|-
+| style="text-align: center;" | <br/>
+| style="text-align: center;" | Alter
+|-
+| style="text-align: center;" | <br/>
+| style="text-align: center;" | Drop
+|-
+| style="text-align: center;" | <br/>
+| style="text-align: center;" | Bulk Load
+|-
+| style="text-align: center;" | Admin
+| style="text-align: center;" | Enable/Disable
+|-
+| style="text-align: center;" | <br/>
+| style="text-align: center;" | Snapshot/Restore/Clone
+|-
+| style="text-align: center;" | <br/>
+| style="text-align: center;" | Split
+|-
+| style="text-align: center;" | <br/>
+| style="text-align: center;" | Flush
+|-
+| style="text-align: center;" | <br/>
+| style="text-align: center;" | Compact
+|-
+| style="text-align: center;" | <br/>
+| style="text-align: center;" | Major Compact
+|-
+| style="text-align: center;" | <br/>
+| style="text-align: center;" | Grant
+|-
+| style="text-align: center;" | <br/>
+| style="text-align: center;" | Revoke
+|-
+| style="text-align: center;" | <br/>
+| style="text-align: center;" | Shutdown
+|}
