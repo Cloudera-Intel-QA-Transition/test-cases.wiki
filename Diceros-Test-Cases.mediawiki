@@ -1,4 +1,4 @@
-= <span style="color:#6699ff">'''Terminology'''</span> =
+= Terminology =
 
 *KEY&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; - The secret for AES to encrypt / decrypt plain-text data.
 *IV&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; -&nbsp; Initialization Vector, used by all mode except ECB
@@ -7,7 +7,7 @@
 
 
 
-= <span style="color:#6699ff">'''Known Answer Test (KAT)'''</span> =
+= Known Answer Test (KAT) =
 
 == <span style="color:#6699ff">'''GFSbox KAT'''</span> ==
 
