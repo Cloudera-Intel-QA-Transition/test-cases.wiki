@@ -77,7 +77,7 @@ Test plan is in progress
 | CSBT (Cross-site Big Table)<br/>
 | Du, Jingcheng/Li, Jiajia
 | Hao, Xin/Tang, Yan
-| [[QA CSBT|Test Plan]]<br/>
+| [[CSBT-Test-Plan|Test Plan]]<br/>
 | 
 Dev code review is in progress
 
@@ -88,7 +88,7 @@ Test plan in progress
 | MOB (Medium&nbsp;Object)
 | Du, Jingcheng
 | Hao, Xin/Tang, Yan
-| [[QA MOB|Test Plan]]<br/>
+| [[HBase-MOB-Test-Plan|Test Plan]]<br/>
 | 
 Dev in progress
 
