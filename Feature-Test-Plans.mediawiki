@@ -28,7 +28,7 @@ Test plan is in progress.
 | HBase Cell-level encryption
 | Andrew<br/>
 | Xiaomin / Yao, Yi<br/>
-| [[QA HBase Cell Level Encryption Test Plan|Test Plan]]<br/>
+| [[HBase-Cell-Level-Encryption-Test-Plan|Test Plan]]<br/>
 | Padding, feature is not ready in 0.98.4<br/>
 |-
 | '''Security'''
