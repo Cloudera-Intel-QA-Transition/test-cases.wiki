@@ -231,9 +231,7 @@ Test should cover the following OS: (Refer to [http://www.cloudera.com/content/c
 | style="text-align: center" | <span style="font-family:verdana,geneva,sans-serif">'''KAT-Text'''</span><br/>
 | <span style="font-family:verdana,geneva,sans-serif">Variable plain-text(cipher-text) known answer test</span><br/>
 | style="text-align: center" | 
-<span style="font-family:verdana,geneva,sans-serif">[[Diceros-Test-Cases | CBC Mode]]</span>
-
-[https://bigdata-wiki.ic.intel.com:8444/wiki/index.php/QA_Diceros_Test_Cases#KAT_for_AES-CTR CTR Mode]
+<span style="font-family:verdana,geneva,sans-serif">[[Diceros-Test-Cases | Test Cases]]</span>
 
 | style="text-align: center" | 
 <span style="font-family:verdana,geneva,sans-serif">512</span>
@@ -244,9 +242,7 @@ Test should cover the following OS: (Refer to [http://www.cloudera.com/content/c
 | style="text-align: center" | <span style="font-family:verdana,geneva,sans-serif">'''KAT-Key'''</span><br/>
 | <span style="font-family:verdana,geneva,sans-serif">Variable key known answer test</span><br/>
 | style="text-align: center" | 
-<span style="font-family:verdana,geneva,sans-serif">[https://bigdata-wiki.ic.intel.com:8444/wiki/index.php/QA_Diceros_Test_Cases#CBC_Mode_3 CBC Mode]</span>
-
-[https://bigdata-wiki.ic.intel.com:8444/wiki/index.php/QA_Diceros_Test_Cases#KAT_for_AES-CTR CTR Mode]
+<span style="font-family:verdana,geneva,sans-serif">[[Diceros-Test-Cases | Test Cases]]</span>
 
 | style="text-align: center" | 
 <span style="font-family:verdana,geneva,sans-serif">768</span>
@@ -257,9 +253,8 @@ Test should cover the following OS: (Refer to [http://www.cloudera.com/content/c
 | style="text-align: center" | <span style="font-family:verdana,geneva,sans-serif">'''KAT-GFSbox'''</span><br/>
 | <span style="font-family:verdana,geneva,sans-serif">GF_Sbox known answer test</span><br/>
 | style="text-align: center" | 
-<span style="font-family:verdana,geneva,sans-serif">[https://bigdata-wiki.ic.intel.com:8444/wiki/index.php/QA_Diceros_Test_Cases#CBC_Mode CBC Mode]</span>
+<span style="font-family:verdana,geneva,sans-serif">[[Diceros-Test-Cases | Test Cases]]</span>
 
-[https://bigdata-wiki.ic.intel.com:8444/wiki/index.php/QA_Diceros_Test_Cases#KAT_for_AES-CTR CTR Mode]
 
 | style="text-align: center" | 
 <span style="font-family:verdana,geneva,sans-serif">24</span>
@@ -270,9 +265,8 @@ Test should cover the following OS: (Refer to [http://www.cloudera.com/content/c
 | style="text-align: center" | <span style="font-family:verdana,geneva,sans-serif">'''KAT-KeySbox'''</span><br/>
 | <span style="font-family:verdana,geneva,sans-serif">Key_Sbox known answer test</span><br/>
 | style="text-align: center" | 
-<span style="font-family:verdana,geneva,sans-serif">[https://bigdata-wiki.ic.intel.com:8444/wiki/index.php/QA_Diceros_Test_Cases#CBC_Mode_2 CBC Mode]</span>
+<span style="font-family:verdana,geneva,sans-serif">[[Diceros-Test-Cases | Test Cases]]</span>
 
-[https://bigdata-wiki.ic.intel.com:8444/wiki/index.php/QA_Diceros_Test_Cases#KAT_for_AES-CTR CTR Mode]
 
 | style="text-align: center" | 
 <span style="font-family:verdana,geneva,sans-serif">78</span>
@@ -299,7 +293,7 @@ Test should cover the following OS: (Refer to [http://www.cloudera.com/content/c
 | style="text-align: center" | <span style="font-family:verdana,geneva,sans-serif">'''MMT-Text'''</span><br/>
 | Multi-block message test<br/>
 | style="text-align: center" | 
-[https://bigdata-wiki.ic.intel.com:8444/wiki/index.php/QA_Diceros_Test_Cases#CBC_Mode_5 CBC Mode]
+[[Diceros-Test-Cases | Test Cases]]
 
 CTR Mode
 
