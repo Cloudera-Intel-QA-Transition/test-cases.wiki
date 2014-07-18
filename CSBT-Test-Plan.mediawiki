@@ -76,7 +76,7 @@ This is to review and reuse old CSBT api test case as much as possible
 Enhance&nbsp; test cases for 'compact' operation, to improve coverage
 
 | WW29.5<br/>
-| 0%<br/>
+| 100%<br/>
 |-
 ! scope="row" | <br/>
 | create table test case enhancement<br/>
@@ -84,7 +84,7 @@ Enhance&nbsp; test cases for 'compact' operation, to improve coverage
 Enhance all the create table test cases, to add real data write and read logic to ensure the correctness.
 
 | WW30.1.<br/>
-| 0%<br/>
+| 100%<br/>
 |-
 ! scope="row" | <br/>
 | cluster hierarchy test case enhancement<br/>
@@ -92,7 +92,7 @@ Enhance all the create table test cases, to add real data write and read logic t
 Add more CSBT API test cases into cluster hierarchy test, based on designing more typical cluster hierarchy.
 
 | WW30.2<br/>
-| 0%<br/>
+| 100%<br/>
 |-
 ! scope="row" | <br/>
 | MapReduce over HBase test case enhancement<br/>
