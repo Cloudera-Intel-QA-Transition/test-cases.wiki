@@ -1,4 +1,4 @@
-= <span class="mw-headline" id="CSBT.C2.A0Feature_Overview">CSBT&nbsp;Feature Overview</span> =
+= CSBT&nbsp;Feature Overview =
 
 == <span class="mw-headline" id="Feature_Description">Feature Description</span> ==
 
