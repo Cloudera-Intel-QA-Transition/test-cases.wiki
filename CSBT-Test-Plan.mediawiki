@@ -3352,8 +3352,8 @@ value:true
 === Csbt-Shell Patch Application ===
 
 csbt-shell.patch is needed to be applied if users want to run hbase shell.
-
-patch -p0 < csbt-shell.patch
+download the hbase 0.98.2 src code;
+in src path: patch -p0 < csbt-shell.patch
 
 === <span class="mw-headline" id="Test_Cases_to_Validate_the_Env">Test Cases to Validate the Env&nbsp;</span> ===
 
