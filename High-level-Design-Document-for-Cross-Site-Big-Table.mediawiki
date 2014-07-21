@@ -1,0 +1,120 @@
+= Introduction =
+
+&nbsp; As HBase continues to expand in areas of application and enterprise or government deployments, there is a growing demand for storing data across geographically distributed datacenters for improved availability and disaster recovery.<br/>&nbsp; The cross-site big table extends the Apache HBase to make it well-suited for cross-datacenter and cross-regional deployments, providing the capabilities of creating and accessing HBase tables that are partitioned and backed-up over a number of distributed datacenters.<br/><br/>&nbsp; The data in the cross-site big table is a virtual table. It’s composed of several physical tables in the data centers, and the physical tables in the data centers are where the data are actually stored.<br/>&nbsp; The data in the virtual big table are partitioned into different data centers by rules. Each data center could have peers for the data replication, which could improve the availability and disaster recovery.
+
+[[File:Csbt 1.png]]
+
+
+
+= Requirements =
+
+&nbsp; We plan to implement the cross-site big table based on the Apache HBase 0.94.12.<br/>&nbsp; Generally, the requirements could be summarized as the following aspects.<br/>&nbsp; '''Please notice, in the following part of this document, the cross-site big table will be abbreviated as CSBT.'''
+
+== Implement the CSBT, make all the operations that work in HTable work in the CSBT ==
+
+&nbsp; Make all the operations that work against the HTable work against the CSBT, e.g. put, get, scan, exeCoprocessor, etc.<br/>&nbsp; The CSBT implements the HTableInterface, and is built on the top of the HTable. There’re many places directly use the HTable, we need to find them and replace them with an implementation of the HTableInterfaceFactory.
+
+== The CSBT should have the tree hierarchy ==
+
+&nbsp; We could image that CSBT is located within a logical cross-site cluster, and the cross-site cluster has a hierarchy.<br/>&nbsp; The tree hierarchy could be defined by users, for instance, country-state-city-district structure. The hierarch should have one root. All the nodes expect the leaves in the tree could be either physical clusters, or logical ones which are not existent at all.<br/>&nbsp; The hierarchy should look like the figure mentioned in the '''Introduce '''chapter.
+
+== MapReduce over the CSBT ==
+
+&nbsp; The MapReduce could work with the CSBT.
+
+== Failover ==
+
+&nbsp; This feature helps to improve the data availability.<br/>&nbsp; If one cluster is not reachable, the backup ones should be used instead, and should be only used in read-only way. Any operations directly to the backup ones are NOT allowed.
+
+== Global Zookeeper HA ==
+
+&nbsp; This is related with the design of the CSBT. The CSBT relies on a global Zookeeper to work together. If the Zookeeper is unavailable, the CSBT won’t work. So we should improve the availability of this global Zookeeper.
+
+
+
+= High Level Design =
+
+[[File:Csbt 2.png]]
+
+
+
+&nbsp; The CSBT is coordinated by the global Zookeeper, and the CSBT information is stored there.
+
+
+
+== Data in the Global Zookeeper ==
+
+&nbsp; We have three nodes in the Zookeeper to define two types of information, clusters and tables. The node structure looks like the following.<br/><br/>CrossSite<br/>|_ _Clusters&nbsp;&nbsp; //all the clusters<br/>|&nbsp;&nbsp;&nbsp; |_ _{Cluster_1} //the name of the cluster.<br/>|&nbsp;&nbsp;&nbsp; |&nbsp;&nbsp;&nbsp;&nbsp; |_ _address: {the address of the Cluster_1}<br/>|&nbsp;&nbsp;&nbsp; |&nbsp;&nbsp;&nbsp;&nbsp; |_ _peers&nbsp;&nbsp; //the peer clusters for the data replication.<br/>|&nbsp;&nbsp;&nbsp; |&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |_ _ {cluster_address}<br/>|&nbsp;&nbsp;&nbsp; |&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |_ _ {cluster_address}<br/>|&nbsp;&nbsp;&nbsp; |_ _{Cluster_2}<br/>|_ _Tables&nbsp;&nbsp; //all the CSBT tables<br/>|&nbsp;&nbsp;&nbsp; |_ _ {table_1}&nbsp;&nbsp; //the name of the table.<br/>|&nbsp;&nbsp;&nbsp; |&nbsp;&nbsp;&nbsp;&nbsp; |_ _ state: {state of the CSBT table}<br/>|&nbsp;&nbsp;&nbsp; |&nbsp;&nbsp;&nbsp;&nbsp; |_ _ desc: {table description of the CSBT table}<br/>|&nbsp;&nbsp;&nbsp; |&nbsp;&nbsp;&nbsp;&nbsp; |_ _ splitKeys: {the splitKeys}<br/>|&nbsp;&nbsp;&nbsp; |&nbsp;&nbsp;&nbsp;&nbsp; |_ _ locator: {the cluster locator} //used to route records to clusters<br/>|&nbsp;&nbsp;&nbsp; |_ _ {table_2}<br/>|<br/>|_ _ Hierarchy<br/>|&nbsp;&nbsp;&nbsp; |_ _ {cluster_1}:<br/>|&nbsp;&nbsp;&nbsp; |&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |_ _ {cluster_2}<br/>|&nbsp;&nbsp;&nbsp; |&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |_ _ {cluster_3}<br/>|&nbsp;&nbsp;&nbsp; |_ _ {cluster_2}<br/>|&nbsp;&nbsp;&nbsp; |&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |_ _ {cluster_4}<br/>|&nbsp;&nbsp;&nbsp; |&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |_ _ {cluster_5}<br/>|&nbsp;&nbsp;&nbsp; |_ _ {cluster_3}<br/>|&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |_ _ {cluster_7}<br/>|&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |_ _ {cluster_7}<br/><br/><br/>&nbsp; The “Cluster” node contains the information of the existent clusters. Each cluster defined in under the “Cluster” node is physical one. It has two children – address and peers. The peers are used for the data replication and possible failover.<br/>&nbsp; The data replication directly uses the replication feature of the Apache HBase.<br/><br/>&nbsp; The “Tables” node contains the information of the existent CSBTs.
+
+*State: the state of the CSBT, it indicate whether the CSBT is enabled.
+*Desc: the HTableDescriptor of the CSBT.
+*SplitKeys: the split keys of the HTables in the CSBT.
+*Locator: The class name. It’s used to route the records to the unique cluster.
+*Hierarchy: Define the tree hierarchy of the logical cluster where the CSBT is located. All the nodes under this hierarchy expect the leaves are either physical or logical ones. The leaves must be physical.
+
+
+
+== Cluster locator ==
+
+&nbsp; The cluster locator is used to route the records to the clusters. Usually the locator parse the row key of each record, and find the cluster name from it.<br/>&nbsp; For example, we could define a location named PrefixClusterLocator, this locator use the prefix separated by character (e.g. the comma) of the row key as the cluster name. In this case, if a row key is “shanghai,000123”, the cluster name is shanghai.<br/>&nbsp; So no matter how many layers in the hierarchy, we could use only one step to route the operations (put/delete/get) into the clusters.
+
+== Operations ==
+
+=== Create/Enable/Disable/Drop ===
+
+[[File:Csbt 3.png]]
+
+&nbsp; When users try to create/enable/disable/delete the CSBT, the following steps occurs one by one.
+
+*The first step is to create node under the “CSBT/Tables” node.
+*The client creates the HTables in all the clusters directly with HBaseAdmin.
+
+=== Get/Put/Delete ===
+
+[[File:Csbt 4.png]]
+
+&nbsp; When users try to get/put/delete against the CSBT, the following steps occurs one by one.
+
+*Retrieve the cluster locator for the CSBT from the global Zookeeper.
+*Map the row key to a unique cluster.
+*Find the cluster address from the global Zookeeper.
+*Perform the operations to the target cluster.
+
+&nbsp; In order to reduce the access to the global Zookeeper, the cluster locator and cluster address could be cached in the client.
+
+
+
+=== Scan and execute the coprocessor ===
+
+[[File:Csbt 5.png]]
+
+&nbsp; When users execute the scan or coprocessor, the command will be routed to the related cluster, and the response will be merged in the client side.<br/>&nbsp; Users could indicate start/stop key and cluster name
+
+*The start/stop key to directly locate the physical cluster in one step.
+*The cluster name is to clarify the node (i.e. cluster) in the hierarchy. All the physical clusters under this node will be the target clusters in these executions.
+
+=== Failover ===
+
+&nbsp; The data replication improves the availability and disaster recovery.
+
+&nbsp; The failover feature leverages the replications in the peers, but the read-only failover.<br/>&nbsp; Each cluster could have one or multiple backup clusters, we call them peers. If the data replication is enabled, the data inserted into the primary cluster will be copied to the peers asynchronously. These replications are used for the implementation of the fail in the CSBT, and only used for the read-only purpose.
+
+*If the primary cluster is not reachable, the peers will be used instead only in the read-only operations, the client is NOT allowed to write to the peers directly.
+
+[[File:Csbt 6.png]]
+
+
+
+=== MapReduce over the CSBT ===
+
+&nbsp; About this feature, to support scanning the CSBT with MapReduce is enough. We could implement a java file like TableMapReduceUtil to submit a MR job over a CSBT.
+
+[[File:Csbt 7.png]]
+
+&nbsp; If a MR job over the CSBT is submitted from a cluster (clusterA), the execution looks like MR-in-each-cluster > M’R-in-clusterA, the M’ is an IdentityMapper.<br/>1.&nbsp;&nbsp;&nbsp; This job will be submitted to all the physical clusters of this CSBT,<br/>2.&nbsp;&nbsp;&nbsp; The result of the job will be written into a temp directory of each cluster.<br/>3.&nbsp;&nbsp;&nbsp; When all the jobs are finished in the physical ones, a new job will be submitted in the clusterA. The mapper is an IdentityMapper, and the reduce task will be re-executed in the clusterA.
+
+
+
+=== Global Zookeeper HA ===
+
+&nbsp; The global Zookeepers which are used by CSBT need be separated from the Zookeepers used by the HTable.<br/>&nbsp; In order to implement the the Zookeeper HA, the global Zookeepers are spanned across the data centers.<br/>&nbsp; The Zookeeper has three types, leader, followers and observers.<br/>&nbsp; More lead/followers will impact the write performance of Zookeeper, but more observers won’t. We could leverage the observers to implement the Zookeeper HA. You could find more details through the link [http://zookeeper.apache.org/doc/r3.3.2/zookeeperObservers.html http://zookeeper.apache.org/doc/r3.3.2/zookeeperObservers.html].<br/>&nbsp; We could deploy the leader/followers in one or across DCs. then in each DC, we could deploy the observers. The write requests which come from the DC will be redirected to the leader, the read will directly against to the local observers.<br/>&nbsp; This needs no code changes in the client side, but a new configuration for the global zookeeper quorum is needed. The quorum will be configured as {local observers},{leader/followers},{observers in other DCs}. The {observers in other DCs} are optional. This quorum could be also configured in other values by the users’ purpose.
