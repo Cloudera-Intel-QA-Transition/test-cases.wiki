@@ -767,7 +767,7 @@ Here is the HBase Shell functions summary supported currently.
 | list only the direct child clusters
 |}
 
-You can refer to&nbsp;[[QA CSBT SHELL|QA_CSBT_HBaseShell_Details]]&nbsp;for test details.
+You can refer to&nbsp;[[]]&nbsp;for test details.
 
 = <span class="mw-headline" id="Test_Category.2FScenario.C2.A0Summary.5Bedit.5D"><span id="Test_Category.2FScenario.C2.A0Summary" class="mw-headline">Test Category/Scenario&nbsp;Summary</span></span> =
 
