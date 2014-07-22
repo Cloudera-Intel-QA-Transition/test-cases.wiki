@@ -36,7 +36,7 @@ Used for test driver development and basic functionality test
 | Formal VM Test Env Setup ( 4 mult-nodes clusters, 5 nodes to compose a global zookeeper. )<br/>
 | Used for real CSBT functionality test, zookeeper HA test and failover test.&nbsp;<br/>
 | WW30.1<br/>
-| 0%<br/>
+| 100%<br/>
 |-
 ! scope="row" | Functionality Test Driver<br/>
 | Prepare Test Driver for OpenSource HBase Test<br/>
