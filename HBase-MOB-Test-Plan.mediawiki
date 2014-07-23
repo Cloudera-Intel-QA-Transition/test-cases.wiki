@@ -31,23 +31,26 @@ Read characteristics:
 
 {| style="width: 500px" border="1" cellspacing="1" cellpadding="1"
 |-
-! style="background-color: rgb(153,204,255)" scope="col" | Document
+! style="background-color: rgb(153,204,255)" scope="col" | Name
 ! style="background-color: rgb(153,204,255)" scope="col" | Description
 |-
-| [https://issues.apache.org/jira/i#browse/HBASE-11339 HBASE-11339]
+| 
+[https://issues.apache.org/jira/i#browse/HBASE-11339 HBASE-11339]
+
 | 
 JIRA entry for MOB feature in Apache HBase project
 
-
-
 |-
-| [https://issues.apache.org/jira/secure/attachment/12650223/HBase%20LOB%20Design.pdf Design Doc]
+| design doc
 | 
-Design Document for MOB, which is summitted to JIRA entry HBASE-11339
+Currently the latest version is the attachment &nbsp;'HBase MOB Design-v2.pdf' on JIRA entry&nbsp;[https://issues.apache.org/jira/i#browse/HBASE-11339 HBASE-11339]
 
 |-
 | [https://github.com/intel-hadoop/HBase-LOB Current Dev Branch]
 | <div id="imcontent" dir="ltr"><br/></div><div dir="ltr"><span dir="ltr" style="font-family:'Segoe UI';word-wrap:break-word;color:#000000;font-size:10pt;direction:ltr">Dev Branch on GitHub (intel-hadoop account):&nbsp;</span><span style="color: rgb(0, 0, 0); font-family: 'Segoe UI'; font-size: 13px;">[https://github.com/intel-hadoop/HBase-LOB https://github.com/intel-hadoop/HBase-LOB]</span></div><div dir="ltr"><br/></div>
+|-
+| user level document
+| DEV is working on writing it while not finished.
 |}
 
 == Schedule ==
@@ -123,6 +126,22 @@ Validate the correctness of the following 2 housekeeping ways which MOB supports
 | -
 | -
 |-
+! scope="row" | <br/>
+| MOB HBase Snapshot Support Testing
+| 
+Validate whether hbase snapshot feature could be well supported when MOB is enabled. The following test points need to be covered:
+
+*take a snapshot
+*clone asnapshot
+*restore a snapshot
+*list snapshot
+*remove snapshot
+*exporting a snapshot to another cluster
+
+| 12
+| <br/>
+| <br/>
+|-
 ! scope="row" | '''Performance Test'''
 | MOB data write performance
 | 
@@ -163,7 +182,7 @@ Validate the correctness of all the functionality test cases, when there are 1~2
 
 (Suppose data replication is 3)
 
-| &nbsp;32
+| &nbsp;44
 | -
 | -
 |-
@@ -174,7 +193,7 @@ Validate the correctness of all the functionality test cases, when there are 1~2
 
 (Suppose data replication is 3)
 
-| &nbsp;32
+| &nbsp;44
 | -
 | -
 |}
@@ -470,6 +489,76 @@ Start sweeper tool during major compaction
 | 
 There is no MOB file unused or expired
 
+| -
+|}
+
+== HBase Snapshot Support Test ==
+
+{| border="1" cellspacing="1" cellpadding="1" style="width: 500px;"
+|-
+! scope="col" style="background-color: rgb(153, 204, 255);" | #
+! scope="col" style="background-color: rgb(153, 204, 255);" | Test Suite
+! scope="col" style="background-color: rgb(153, 204, 255);" | Test Case
+! scope="col" style="background-color: rgb(153, 204, 255);" | Test Result
+|-
+| 1
+| &nbsp;HBase Snapshot Test
+| take a snapshot (offline)
+| -
+|-
+| 2
+| <br/>
+| take a snapshot (online)
+| -
+|-
+| 3
+| <br/>
+| clone a snapshot
+| -
+|-
+| 4
+| <br/>
+| clone a snapshot (with archived MOB files)
+| <br/>
+|-
+| 5
+| <br/>
+| restore a snapshot
+| -
+|-
+| 6
+| <br/>
+| restore&nbsp;a snapshot (with archived MOB files)
+| <br/>
+|-
+| 7
+| <br/>
+| export a snapshot to another cluster
+| <br/>
+|-
+| 8
+| <br/>
+| export a snapshot to another cluster&nbsp;(with&nbsp;archived MOB files)
+| <br/>
+|-
+| 9
+| <br/>
+| list snapshot (no parameter)
+| -
+|-
+| 10
+| <br/>
+| list snapshot (by regular expression)
+| -
+|-
+| 11
+| <br/>
+| remove snapshot
+| -
+|-
+| 12
+| <br/>
+| snapshot info
 | -
 |}
 
