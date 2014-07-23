@@ -4,7 +4,7 @@ This is an optimized solution for storing records with MOB(Medium Object) files 
 
 == MOB Definition ==
 
-MOB: &nbsp;Medium&nbsp;object. &nbsp;It usually refers to BMOB(binary medium&nbsp;object) and CMOB (character medium&nbsp;object). It can be a PDF document, Word document, image, multimedia object, etc. Unlike typical records, MOB can typically be several hundred KB to several MB in size. (100KB ~ 5MB).
+MOB: &nbsp;Medium&nbsp;object. &nbsp;It usually refers to BMOB(binary medium&nbsp;object) and CMOB (character medium&nbsp;object). It can be a PDF document, Word document, image, multimedia object, etc. Unlike typical records, MOB can typically be several hundred KB to several MB in size. (100KB ~ 10MB).
 
 == MOB Characteristics ==
 
