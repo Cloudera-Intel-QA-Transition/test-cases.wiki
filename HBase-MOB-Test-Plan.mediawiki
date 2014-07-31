@@ -53,11 +53,12 @@ Currently the latest version is the attachment &nbsp;'HBase MOB Design-v2.pdf' o
 | Currently the latest version is the attachment &nbsp;'MOB user guide.docx' on JIRA entry&nbsp;[https://issues.apache.org/jira/i#browse/HBASE-11339 HBASE-11339]
 |}
 
-== Schedule ==
+== Schedule/Status ==
 
-'''This feature is still under development (e.g. HBase Snapshot Support, metrics etc.).&nbsp;'''
-
-'''The design is still under review by community.'''
+*This MOB feature design is under review and not finalized (e.g.&nbsp;Adding a threshold in column family description, In-process sweep tool)
+*Feature development is in progress (e.g. HBase Snapshot Support, metrics etc.)&nbsp;
+*Test plan is drafted, &nbsp;while needs to be updated along with latest feature design change.&nbsp;
+*Test case development is in progress while depends on design finalization and feature complete. Now 20+ functionality test cases have been developed.
 
 {| border="1" cellspacing="1" cellpadding="1" style="width: 500px;"
 |-
@@ -65,8 +66,10 @@ Currently the latest version is the attachment &nbsp;'HBase MOB Design-v2.pdf' o
 ! scope="col" style="background-color: rgb(153, 204, 255);" | QA Plan Ready
 ! scope="col" style="background-color: rgb(153, 204, 255);" | Functionality Test Case Ready
 ! scope="col" style="background-color: rgb(153, 204, 255);" | Performance Test Case Ready
+! scope="col" style="background-color: rgb(153, 204, 255);" | Failure Test Case Ready
 ! scope="col" style="background-color: rgb(153, 204, 255);" | QA End Date
 |-
+| <br/>
 | <br/>
 | <br/>
 | <br/>
