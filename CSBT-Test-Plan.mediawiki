@@ -173,7 +173,7 @@ Validate the functionality for CSBT failover
 | 
 High Level Design Document for CSBT:
 
-[https://bigdata-wiki.ic.intel.com:8444/wiki/index.php/High-level_Design_Document_for_Cross_Site_Big_Table https://bigdata-wiki.ic.intel.com:8444/wiki/index.php/High-level_Design_Document_for_Cross_Site_Big_Table]
+[https://github.com/Cloudera-Intel-QA-Transition/test-cases/wiki/High-level-Design-Document-for-Cross-Site-Big-Table https://github.com/Cloudera-Intel-QA-Transition/test-cases/wiki/High-level-Design-Document-for-Cross-Site-Big-Table]
 
 |}
 
