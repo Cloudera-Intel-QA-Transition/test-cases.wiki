@@ -1734,7 +1734,7 @@ in hbase command
 
 &nbsp;
 
-= <span class="mw-headline" id="Test_Category.2FScenario.2FTypical_Positive_Case_Details">Test Category/Scenario/Typical Positive Case Details</span> =
+= Test Category/Scenario/Typical Positive Case Details =
 
 Due to space limitations here,we only provide the typical positive cases details for each test category.
 
