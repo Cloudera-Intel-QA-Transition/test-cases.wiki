@@ -1,12 +1,12 @@
 {| style="width: 1200px" border="1" cellpadding="1" cellspacing="1"
 |-
-! scope="col" | Command<br/>
+! scope="col" | Command
 ! scope="col" | Description
 ! scope="col" | Example
 ! scope="col" | <br/>
 |-
 | add_cluster
-| <div>Adds a cluster to the cluster znode under the CSBT</div><div>Specifying duplicates in peers would consider only unique entries<br/></div>
+| <div>Adds a cluster to the cluster znode under the CSBT</div><div>Specifying duplicates in peers would consider only unique entries</div>
 | 
 *hbase> add_cluster NAME=>'cluster1', ADDRESS=>'0.0.0.0:2181:/hbase'
 
@@ -22,7 +22,7 @@
 | create_crosssitetable
 | Creates a table in the specified cluster znodes
 | 
-*&nbsp; hbase> create_crosssitetable 't1', {NAME => 'f1', VERSIONS => 5, LOCATOR=>''}''
+*&nbsp;hbase> create_crosssitetable 't1', {NAME => 'f1', VERSIONS => 5}
 *&nbsp; hbase> create_crosssitetable 't1', {NAME => 'f1'}, {NAME => 'f2'}, {NAME => 'f3'}
 *&nbsp; hbase> # The above in shorthand would be the following:
 *&nbsp; hbase> create_crosssitetable 't1', 'f1', 'f2', 'f3'
@@ -32,7 +32,7 @@
 *&nbsp; hbase> # Optionally pre-split the table into NUMREGIONS, using
 *&nbsp; hbase> # SPLITALGO ("HexStringSplit", "UniformSplit" or classname)
 *&nbsp; hbase> create_crosssitetable 't1', 'f1', {NUMREGIONS => 15, SPLITALGO => 'HexStringSplit'}
-*&nbsp; hbase> create_crosssitetable 't1', 'f1', {LOCATOR => 'org.apache.hadoop.hbase.crosssite.locator.SubstringClusterLocator', LOCATOR_ARGS=>['5','7']}
+*&nbsp; hbase> create_crosssitetable 't1', 'f1', {SPLITS => ['10', '20']}, {LOCATOR => 'org.apache.hadoop.hbase.crosssite.locator.SubstringClusterLocator', LOCATOR_ARGS=>['5','7']}
 
 | <br/>
 |-
