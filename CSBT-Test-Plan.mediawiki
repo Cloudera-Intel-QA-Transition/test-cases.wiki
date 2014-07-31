@@ -14,6 +14,15 @@ The current solution is a totally client-side solution. Try to implement the fol
 
 == <span class="mw-headline" id="High_Level_Design_Doc">Status Tracking</span> ==
 
+Currently our testing is based on OpenSource version (Bigtop-0.8.0, Apache HBase 0.98.2) and the status is on track.
+
+*Test driver/case development have been completed.
+*Formal VM test env in PRC lab has also been setup yet.
+*Test execution is in progress and almost finished (except hbase shell testing due to new design change this week, no impact to other parts).
+*Totally 8 issues are reported and 4 is still open.
+
+Next we can do CDH package testing based on a stable version's package. A new test env setup is needed. And test driver/case also need to be updated.
+<div><br/></div>
 {| style="width: 1000px" border="1" cellpadding="1" cellspacing="1" width="857"
 |-
 ! scope="row" bgcolor="#3399ff" | '''Category'''<br/>
@@ -173,11 +182,9 @@ Validate the functionality for CSBT failover
 | 
 High Level Design Document for CSBT:
 
-[https://github.com/Cloudera-Intel-QA-Transition/test-cases/wiki/High-level-Design-Document-for-Cross-Site-Big-Table https://github.com/Cloudera-Intel-QA-Transition/test-cases/wiki/High-level-Design-Document-for-Cross-Site-Big-Table]
+[[High-level Design Document for Cross Site Big Table]]
 
 |}
-
-
 
 == <span class="mw-headline" id="CSBT_API.C2.A0Supported_Scope">CSBT API&nbsp;Supported Scope</span> ==
 
@@ -771,13 +778,13 @@ You can refer to&nbsp;[[QA CSBT SHELL|QA_CSBT_HBaseShell_Details]]&nbsp;for test
 
 == Test Env Consideration ==
 
-1.we've been testing csbt feature based on Open Source, and next we will do testing based on CDH.
+1.We've been testing csbt feature based on Open Source, and next we will do testing based on CDH.
 
-2.Currently we do testing on vms in PRC lab.It consists of 4 mult-nodes clusters(3 nodes), and 5 nodes to compose a global zookeeper.
+2.Currently we do testing on vms in PRC lab.It consists of 4 multi-nodes hadoop clusters(3 nodes), along with a global zookeeper cluster (5 nodes) .
 
 3.We can not do a large scale cross Data Center (cross zone ) testing in PRC lab, due to hardware/network/infrastructure limitation. It could be covered by PRC solution team in their user scenario test.
 
-= Test Category/Scenario&nbsp;Summary =
+= <span class="mw-headline" id="Test_Category.2FScenario.C2.A0Summary.5Bedit.5D"><span id="Test_Category.2FScenario.C2.A0Summary" class="mw-headline">Test Category/Scenario&nbsp;Summary</span></span> =
 
 == Test Category Matrix ==
 
@@ -787,8 +794,7 @@ You can refer to&nbsp;[[QA CSBT SHELL|QA_CSBT_HBaseShell_Details]]&nbsp;for test
 ! scope="col" style="background-color: rgb(153, 204, 255)" | Test Category
 ! scope="col" style="background-color: rgb(153, 204, 255)" | Description
 ! scope="col" style="background-color: rgb(153, 204, 255)" | Test Case No.
-! scope="col" style="background-color: rgb(153, 204, 255)" | Test Dev Status
-! scope="col" style="background-color: rgb(153, 204, 255)" | Test Result
+! scope="col" style="background-color: rgb(153, 204, 255)" | Test Result<br/>
 |-
 | 1
 | 
@@ -797,9 +803,16 @@ Functionaltity Test for CrossSiteHBaseAdmin
 | 
 Java API Test to cover all the interfaces in&nbsp;CrossSiteHBaseAdmin&nbsp;
 
-| -
-| -
-| -
+| 560<br/>
+| 
+[https://github.com/intel-hadoop/CSBT/issues/1 issue1]
+
+[https://github.com/intel-hadoop/CSBT/issues/6 issue4]
+
+[https://github.com/intel-hadoop/CSBT/issues/6 issue6]
+
+[https://github.com/intel-hadoop/CSBT/issues/8 issue8]
+
 |-
 | 2
 | 
@@ -808,9 +821,8 @@ Functionaltity Test for CrossSiteHTable
 | 
 Java API Test to cover all the interfaces in&nbsp;CrossSiteHTable
 
-| -
-| -
-| -
+| 49<br/>
+| PASS<br/>
 |-
 | 3
 | 
@@ -819,9 +831,8 @@ Zookeeper HA Test
 | 
 Validate CSBT functionality when there are some global zookeepers node down
 
-| -
-| -
-| -
+| 6<br/>
+| PASS<br/>
 |-
 | 4
 | 
@@ -830,9 +841,8 @@ Failover Test
 | 
 Validate get/scan failover functionality for CSBT
 
-| -
-| -
-| -
+| 16<br/>
+| [https://github.com/intel-hadoop/CSBT/issues/5 issue5]<br/>
 |-
 | 5
 | 
@@ -841,20 +851,24 @@ HBase Shell Test
 | 
 Validate CSBT functionality via HBase Shell
 
-| -
-| -
-| -
+| 50<br/>
+| 
+[https://github.com/intel-hadoop/CSBT/issues/2 issue2]
+
+[https://github.com/intel-hadoop/CSBT/issues/3 issue3]
+
+[https://github.com/intel-hadoop/CSBT/issues/7 issue7]
+
 |-
-| 6
+| 6<br/>
 | 
 MapReduce over HBase Test
 
 | 
 Validate MapReduce over HBase functionality for CSBT
 
-| -
-| -
-| -
+| 10<br/>
+| PASS<br/>
 |}
 
 == Test Category 1: Functionaltity Test for CrossSiteHBaseAdmin ==
