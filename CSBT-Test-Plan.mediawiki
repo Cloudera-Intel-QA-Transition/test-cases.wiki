@@ -1,4 +1,4 @@
-= CSBT&nbsp;Feature Overview =
+= <span class="mw-headline" id="CSBT.C2.A0Feature_Overview">CSBT&nbsp;Feature Overview</span> =
 
 == <span class="mw-headline" id="Feature_Description">Feature Description</span> ==
 
@@ -50,7 +50,7 @@ Develop HBase Test Driver based on old Self Load test, to enable Open Source HBa
 | Test Report Generation Enhancement<br/>
 | TestNG/ReportNG integration with current JUnit4 test cases, to enhance test report generation.<br/>
 | WW30.2<br/>
-| 80%, need further enhancement along with test case dev.<br/>
+| 100%<br/>
 |-
 ! scope="row" | Functionality Test Case Development/Enhancement<br/>
 | Old CSBT api test case porting (basic api cases)<br/>
@@ -100,7 +100,7 @@ Add more CSBT API test cases into cluster hierarchy test, based on designing mor
 Port MapReduce over HBase example cases into current test driver. Add more test cases to improve coverage.
 
 | WW30.5<br/>
-| 0%<br/>
+| 100%<br/>
 |-
 ! scope="row" | Test Execution + Bug Report + Debug Support
 | CSBT API Test 1 (NONE compression)<br/>
@@ -112,7 +112,7 @@ Port MapReduce over HBase example cases into current test driver. Add more test 
 *MapReduce Over HBase API cases.
 
 | WW31.1<br/>
-| 30%<br/>
+| 100%<br/>
 |-
 ! scope="row" | <br/>
 | CSBT API Test 2 (SNAPPY compression)<br/>
@@ -124,7 +124,7 @@ Port MapReduce over HBase example cases into current test driver. Add more test 
 *MapReduce Over HBase API cases.
 
 | WW31.2<br/>
-| 0%<br/>
+| 90%(need further bug verify.)<br/>
 |-
 ! scope="row" | <br/>
 | CSBT HBase Shell Test<br/>
@@ -134,7 +134,7 @@ Port MapReduce over HBase example cases into current test driver. Add more test 
 Validate the CSBT basic functionality via HBase Shell
 
 | WW31.3<br/>
-| 0%<br/>
+| 70% (Need to re-test this part due to design change for csbt hbase shell)<br/>
 |-
 ! scope="row" | <br/>
 | Zookeeper HA Test<br/>
@@ -144,7 +144,7 @@ Validate the CSBT basic functionality via HBase Shell
 Validate the functionality for Zookeeper HA
 
 | WW31.4<br/>
-| 0%<br/>
+| 100%<br/>
 |-
 ! scope="row" | <br/>
 | CSBT Failover Test<br/>
@@ -154,7 +154,7 @@ Validate the functionality for Zookeeper HA
 Validate the functionality for CSBT failover
 
 | WW31.4<br/>
-| 0%<br/>
+| 90%(need further bug verify.)<br/>
 |}
 
 == <span class="mw-headline">Related Document</span> ==
@@ -173,7 +173,7 @@ Validate the functionality for CSBT failover
 | 
 High Level Design Document for CSBT:
 
-[https://github.com/Cloudera-Intel-QA-Transition/test-cases/wiki/High-level-Design-Document-for-Cross-Site-Big-Table https://github.com/Cloudera-Intel-QA-Transition/test-cases/wiki/High-level-Design-Document-for-Cross-Site-Big-Table]
+[https://bigdata-wiki.ic.intel.com:8444/wiki/index.php/High-level_Design_Document_for_Cross_Site_Big_Table https://bigdata-wiki.ic.intel.com:8444/wiki/index.php/High-level_Design_Document_for_Cross_Site_Big_Table]
 
 |}
 
@@ -731,7 +731,7 @@ Here is the HBase Shell functions summary supported currently.
 | Enable a cross site table.
 |-
 | disable_crosssite table<br/>
-| Disable a cross site table.
+| Disable a cross site table.<br/>
 |-
 | delete_crosssite table<br/>
 | Deletes a cross site table
@@ -761,13 +761,13 @@ Here is the HBase Shell functions summary supported currently.
 | delete data from csbt
 |-
 | list_childclusters<br/>
-| list all child clusters
+| list all child clusters<br/>
 |-
 | list_descendantclusters<br/>
-| list only the direct child clusters
+| list all the descendant child clusters<br/>
 |}
 
-You can refer to&nbsp;[[https://github.com/Cloudera-Intel-QA-Transition/test-cases/wiki/QA-CSBT-SHELL]]&nbsp;for test details.
+You can refer to&nbsp;[[QA CSBT SHELL|QA_CSBT_HBaseShell_Details]]&nbsp;for test details.
 
 = <span class="mw-headline" id="Test_Category.2FScenario.C2.A0Summary.5Bedit.5D"><span id="Test_Category.2FScenario.C2.A0Summary" class="mw-headline">Test Category/Scenario&nbsp;Summary</span></span> =
 
@@ -1316,22 +1316,13 @@ case2-5,case2-6
 
 4.Here is the test case summaries. You can refer to the case details in the last chapter.And due to space limitations,we only provide the positive cases details.The reference case numbers of the positive cases for each api are noted in the column "Reference Detail Case NO."
 
-5.For failover test,without-hierarchy and with-hierarchy scenarios will be covered
-<ul style="/* insecure input */">
-<li>&nbsp; without-hierarchy: no hierarchy among clusters clusterA,clusterB & clusterC.</li>
-</ul>
+5.For failover test,without-hierarchy and with-hierarchy scenarios will be covered.
 
-*&nbsp; with-hierarchy: cluster A is the parent of clusterB & clusterC
-
-6.&nbsp; the cases below are typically based on the cluster topology, and the cases will both cover inside peer(the peer cluster is in the csbt clusters.) and outside peer(the peer cluster is not added into the csbt clusters).
-
-*&nbsp; clusterB is a peer for clusterA
-*&nbsp; clusterC is a peer for clusterB
-*&nbsp; clusterA is a peer for clusterC.
+6.the cases will both cover inside peer(the peer cluster is in the csbt clusters.) and outside peer(the peer cluster is not added into the csbt clusters).
 
 === <span class="mw-headline" id="Failover_Test_without_hierarchy"><span id="Failover_Test_without_hierarchy" class="mw-headline">Failover Test without hierarchy</span></span> ===
 
-{| style="font-size: 12.727272033691406px; color: rgb(0, 0, 0); font-family: sans-serif; line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="820"
+{| style="font-size: 12.727272033691406px; color: rgb(0, 0, 0); font-family: sans-serif; line-; width: 1000px; height: 19px" border="1" cellpadding="1" cellspacing="1" width="820"
 |-
 ! scope="col" bgcolor="#3399ff" | Case Name<br/>
 ! scope="col" bgcolor="#3399ff" | Reference Detail Case NO.
@@ -1339,23 +1330,47 @@ case2-5,case2-6
 ! scope="col" bgcolor="#3399ff" | Comment<br/>
 |-
 | rowspan="3" | Get Failover<br/>
-| rowspan="3" | case4-1<br/>
-| 1.shut down one cluster(clusterA),and get a record from clusterA<br/>
-| rowspan="3" | In each scenario,check the log to view the request&nbsp; redirection.<br/>
+| rowspan="3" | case4-1,case4-2,case4-3<br/>
+| <p style="text-align: justify">1.(ClusterA,B.C are added in the csbt clusters, ClusterD is an outside peer for ClusterB, ClusterA is an inside peer for ClusterB.)</p><p style="text-align: justify">shut down clusterB, and get a record from clusterB;</p><p style="text-align: justify">shut down peer ClusterA, and get a record from clusterB;</p>
+| rowspan="3" | 
+In each scenario,check the log to view the request&nbsp; redirection.
+
 |-
-| 2.shut down one cluster(clusterB),and get a record from clusterB<br/>
+| 
+2.(ClusterA,B.C are added in the csbt clusters, ClusterD is an outside peer for ClusterB)
+
+shut down clusterB, and get a record from clusterB;
+
 | rowspan="2" | <br/>
 |-
-| 3.shut down two clusters(clusterA&clusterB),and get a record from both clusters.<br/>
+| 
+3.(ClusterA,B.C,D are all added in the csbt clusters,ClusterA and&nbsp; ClusterD&nbsp; are both inside peers for ClusterB)
+
+shut down clusterB, and get a record from clusterB;
+
+shut down peer ClusterA, and get a record from clusterB;
+
 |-
 | rowspan="3" | Scan Failover
-| rowspan="3" | case4-2
-| 1.shut down one cluster(clusterA),and scan the cross site table from clusterA<br/>
+| rowspan="3" | case4-4,case4-5,case4-6<br/>
+| 
+1.(ClusterA,B.C are added in the csbt clusters, ClusterD is an outside peer for ClusterB, ClusterA is an inside peer for ClusterB.)
+
+shut down clusterB, and scan table against clusterB; shut down peer ClusterA, and scan table against clusterB;
+
 | rowspan="3" | In each scenario,check the log to view the request&nbsp; redirection.<br/>
 |-
-| 2.shut down one cluster(clusterA),and scan the cross site table from clusterB<br/>
+| 
+2.(ClusterA,B.C are added in the csbt clusters, ClusterD is an outside peer for ClusterB) shut down clusterB, and scan table against clusterB;
+
 |-
-| 3.shut down two clusters(clusterA&clusterB),and scan the cross site table from both clusters.<br/>
+| 
+3.(ClusterA,B.C,D are all added in the csbt clusters,ClusterA and&nbsp; ClusterD&nbsp; are both inside peers for ClusterB)
+
+shut down clusterB, and scan table against clusterB;
+
+shut down peer ClusterA, and scan table against clusterB;
+
 |}
 
 '''Negative Test Case:'''
@@ -1381,7 +1396,7 @@ case2-5,case2-6
 ! scope="col" bgcolor="#3399ff" | Comment<br/>
 |-
 | rowspan="4" | Get Failover<br/>
-| rowspan="4" | case4-3<br/>
+| rowspan="4" | case4-7<br/>
 | 1.shut down parent cluster (clusterA),and get a record from clusterA<br/>
 | rowspan="4" | In each scenario,check the log to view the request&nbsp; redirection.<br/>
 |-
@@ -1415,7 +1430,7 @@ case2-5,case2-6
 |-
 ! scope="col" bgcolor="#3399ff" | Case Name
 ! scope="col" bgcolor="#3399ff" | Test Cases
-! scope="col" bgcolor="#3399ff" | Comment
+! scope="col" bgcolor="#3399ff" | Comment<br/>
 |-
 | rowspan="2" | Write Failover<br/>
 | 1.shut down the parent cluster(clusterA),and write to the cross site table to clusterA<br/>
@@ -1426,9 +1441,9 @@ case2-5,case2-6
 
 === Failover Test Driver ===
 
-we have developed the failover test driver cause we should to shorten the trytime. here we use a symple case to show the usage of the failover test tool.
+we have developed the failover test driver cause we should&nbsp; shorten the try time. here we use a simple case to show the usage of the failover test tool.
 
-<span style="font-size: 12px">1.check out the testcase from svn</span>
+<span style="font-size: 12px">1.check out the testcase from svn</span>(The failover test driver is included in&nbsp;<span style="font-size: 12px">&nbsp;the api test cases</span>)
 
 <span style="font-size: 12px">2.add cluster ClusterA, ClusterB. and another cluster ClusterC is not added to the clusters.</span>
 
@@ -1450,13 +1465,29 @@ we have developed the failover test driver cause we should to shorten the trytim
 
 <span style="font-size: 12px">5.shutdown the ClusterA</span>, now we'll use the testtool to test if the request can redirect to the peer clusterC.
 
-6.replace the jar files in the res folder with the current jars in your cluster.
+6<span style="font-size: 12px">.update the testcase params</span>
 
-7.export the CSBTFailoverTestTool project to jar(eg. CSBTFailoverTestTool.jar)
+<span style="font-size: 12px">&nbsp; &nbsp; eg. the ClusterA has been shut down, and we will test if it can failover to the peer ClusterC</span>
 
-8.hadoop jar CSBTFailoverTestTool.jar com.intel.test.hbase.csbt.CSBTFailoverTestTool FailoverTest(tableName) ClusterA(the cluster to scan against ) <span style="font-size: 12px">ClusterA,100(the row to get)</span>
+<span style="font-size: 12px">&nbsp; &nbsp;&nbsp;</span><span style="font-size: 12px">String[] clusterName={"ClusterA"}; &nbsp;</span>
 
-9 check the test case outputs to see if it can failover to ClusterC
+<span style="font-size: 12px">&nbsp; &nbsp; String getRow="ClusterA,100";</span>
+
+{| style="font-size: 12px; width: 500px" border="1" cellpadding="1" cellspacing="1"
+|-
+| <div><br/></div><div>public class FailoverTestCommon extends HBaseTestCaseCommon{</div><div>protected void runOneSimpleCaseWrapper(String caseName) {</div><div>System.out.println("====== BEGIN " + caseName + " ======");</div><div>String tableName="FailoverTest"; &nbsp;&nbsp;</div><div>boolean result = true;</div><div>try {</div><div>cshba=new &nbsp;CrossSiteHBaseAdmin(conf);</div><div><br/></div><div><br/></div><div>conf.setBoolean("hbase.crosssite.table.failover", true);</div><div>conf.setInt(HConstants.HBASE_CLIENT_RETRIES_NUMBER, 2);</div><div>conf.setInt(HConstants.HBASE_RPC_TIMEOUT_KEY, 1000);</div><div>csht=new CrossSiteHTable(conf,tableName);</div><div>&nbsp;</div><div>/**to specify the shutdown clusters**/</div><div>&nbsp; &nbsp;String[] clusterName={};</div><div>/** test failover scan **/</div><div>Scan scan=new Scan();</div><div>ResultScanner scanner=csht.getScanner(scan, clusterName);</div><div>for(Result res:scanner){</div><div>//validate res.....</div><div>System.out.println("===result:"+res);</div><div>}</div><div>/** test failover get **/<br/></div><div>//specify the row to get from the shutdown cluster</div><div>String getRow="ClusterB,r1";</div><div>Get get=new Get(Bytes.toBytes(getRow));</div><div>Result resultget=csht.get(get);</div><div>System.out.println("===result:"+resultget);</div><div>}catch (Throwable e) {</div><div>e.printStackTrace();</div><div>errorMsg.append("Error occurs during basic create test clusters!");</div><div>result=false;</div><div>}finally{</div><div>if(cshba!=null){</div><div>System.out.println("===close cshba");</div><div>try {</div><div>cshba.close();</div><div>} catch (IOException e) {</div><div>// TODO Auto-generated catch block</div><div>e.printStackTrace();</div><div>}</div><div>}</div><div>}</div><div><br/></div><div>System.out.println("Test Result: " + result);</div><div>System.out.println("Error Message: " + errorMsg.toString());</div><div>System.out.println("====== END " + caseName + " ======");</div><div>assertTrue(errorMsg.toString(), result);</div><div>}<br/></div><div>}</div><div><br/></div>
+|}
+
+<span style="font-size: 12px">7. modify the test case's conf file</span>
+
+{| style="width: 500px" border="1" cellpadding="1" cellspacing="1"
+|-
+| <div>&lt;TestClasses&gt;<br/></div><div>&lt;TestClass name="com.intel.test.idh.hbase.basictest.testclasses.FailoverTest"/&gt;<br/></div><div>&lt;/TestClasses&gt;<br/></div>
+|}
+
+8. run the testcase with ant.
+
+9 check the test case outputs to see if it can failover to ClusterC , and scan the rows.
 
 == <span class="mw-headline" id="Test_Category_5:_HBase_Shell_Test">Test Category 5: HBase Shell Test</span> ==
 
@@ -1510,11 +1541,15 @@ Here is the case summaries. You can refer to the case details in the last chapte
 |-
 | create_crosssite table
 | case5-8
-| 1. Create Cross-Site Big Table directly
+| 1. Create Cross-Site Big Table directly<br/>
 | 1. Create a Cross-Site Big Table again when there is an existing table
 2.Create a Cross-Site Big Table when there is no glocal zookeeper configured (or incorrect zookeeper configuration) 3.Create Cross-Site Big Table with special characters (e.g. "," "-")
 
 | 
+cover various kinds of commands:
+
+[https://bigdata-wiki.ic.intel.com:8444/wiki/index.php/QA_CSBT_SHELL EXAMPLE]
+
 |-
 | enable_crosssite table
 | case5-9
@@ -1633,7 +1668,7 @@ case5-3,case5-4
 
 == <span class="mw-headline" id="Test_Category_5:_HBase_Shell_Test">Test Category 6: &nbsp;MapReduce over HBase&nbsp;Test</span> ==
 
-{| style="font-size: 12.727272033691406px; color: rgb(0, 0, 0); font-family: sans-serif; line-height: 19.049999237060547px; width: 500px" border="1" cellpadding="1" cellspacing="1"
+{| style="font-size: 12.7273px; color: rgb(0, 0, 0); font-family: sans-serif; height: 100px; width: 800px" border="1" cellpadding="1" cellspacing="1" width="666"
 |-
 | bgcolor="#3399ff" | '''Test catalog'''<br/>
 | bgcolor="#3399ff" | '''Reference detail cases no.'''<br/>
@@ -1641,15 +1676,49 @@ case5-3,case5-4
 | bgcolor="#3399ff" | '''comment'''<br/>
 |-
 | InputFormatClass
-| case6-1<br/>
-| 1. run rowcount on a csbt
+| 
+case6-1,case6-2,
+
+case6-3,case6-4,
+
+case6-5,case6-6,
+
+case6-7,case6-8
+
+| 
+1. run rowcount on a csbt in hbase command
+
+&nbsp;2.run rowcount with left and right range on a csbt in hbase command
+
+&nbsp;3.run rowcounte with only left bound on a csbt in hbase command
+
+&nbsp;4.run rowcounte with only right bound on a csbt in hbase command
+
+5. run rowcount on a csbt in hadoop command
+
+&nbsp;6.run rowcount with left and right range on a csbt in hadoop command
+
+&nbsp;7.run rowcounte with only left bound on a csbt in hadoop command
+
+&nbsp;8.run rowcounte with only right bound on a csbt in hadoop command
+
 | <br/>
 |-
 | OutputFormatClass
-| case6-2<br/>
-| 1.export the rows from a csbt into another csbt
+| case6-9,case6-10<br/>
+| 
+1.export the rows from a normal hbase table&nbsp; into a csbt
+
+in hadoop command
+
+2.export the rows from a normal hbase table&nbsp; into a csbt
+
+in hbase command
+
 | <br/>
 |}
+
+&nbsp;
 
 = <span class="mw-headline" id="Test_Category.2FScenario.2FTypical_Positive_Case_Details">Test Category/Scenario/Typical Positive Case Details</span> =
 
@@ -3226,62 +3295,211 @@ Record is sent from clusterB&clusterC&nbsp;<span lang="EN-US">and includes the t
 
 == <span class="mw-headline" id="Test_Category_5:_HBase_Shell_Test.5Bedit.5D">Test Category 6: Mapreduce over HBase Test</span> ==
 
-=== case6-1 rowcounter on a csbt ===
+=== case6-1 rowcounter on a csbt in hbase command ===
 
-{| style="width: 500px" border="1" cellpadding="1" cellspacing="1"
+{| style="width: 800px" border="1" cellpadding="1" cellspacing="1" width="500"
 |-
 | bgcolor="#3399ff" | '''Test steps'''<br/>
 | bgcolor="#3399ff" | '''expected results'''
 |-
-| 1.checkout the sourcce code from svn&nbsp;[https://sh-ssvn.sh.intel.com/ssg_repos/svn_hadoop/hadoop/hadoop/QA/Basic_Functionality_test/trunk/CrossSiteHBase/MapreduceTest&nbsp https://sh-ssvn.sh.intel.com/ssg_repos/svn_hadoop/hadoop/hadoop/QA/Basic_Functionality_test/trunk/CrossSiteHBase/MapreduceTest];<br/>
+| 1.create a csbt<br/>
 | <br/>
 |-
-| 2.replace the hbase-site.xml in res with the xml file in your cluster<br/>
+| 2put 20 rows into the csbt cover two clusters(eg. ClusterA,00-ClusterA,09;ClusterB,00-ClusterB,09)<br/>
 | <br/>
 |-
-| 3.cd the root path of the project; and mvn clean package<br/>
+| 3.execute the jar with hbase command<br/>
 | <br/>
 |-
-| 4.create a csbt TEST_CSBT_Rowcounter&nbsp; in your clusters,and put some rows<br/>
-| <br/>
-|-
-| 5.cd bin, sh runRowCounter.sh<br/>
-| <br/>
-|-
-| 7.check if the rowcounter is right<br/>
-| the rowcounter is right&nbsp;<br/>
+| 4.validate the rowcounter number in the log file<br/>
+| the rowcounter is right(20)<br/>
 |}
 
-=== case6-2 export the rows from a csbt into another csbt ===
+=== case6-2 rowcounter on a csbt with both range in hbase command ===
 
-{| style="width: 500px" border="1" cellpadding="1" cellspacing="1"
+{| style="width: 800px" border="1" cellpadding="1" cellspacing="1" width="500"
+|-
+| bgcolor="#3399ff" | '''Test steps'''<br/>
+| bgcolor="#3399ff" | '''expected results'''
+|-
+| 1.create a csbt<br/>
+| <br/>
+|-
+| 2put 20 rows into the csbt cover two clusters(eg. ClusterA,00-ClusterA,09;ClusterB,00-ClusterB,09)<br/>
+| <br/>
+|-
+| 3.execute the jar with hbase command and give the both range parameters(eg.ClusterA,01,ClusterA,08 )<br/>
+| <br/>
+|-
+| 4.validate the rowcounter number in the log file<br/>
+| the rowcounter is right(7)<br/>
+|}
+
+=== case6-3 rowcounter on a csbt with only left range in hbase command ===
+
+{| style="width: 800px" border="1" cellpadding="1" cellspacing="1" width="500"
+|-
+| bgcolor="#3399ff" | '''Test steps'''<br/>
+| bgcolor="#3399ff" | '''expected results'''
+|-
+| 1.create a csbt<br/>
+| <br/>
+|-
+| 2put 20 rows into the csbt cover two clusters(eg. ClusterA,00-ClusterA,09;ClusterB,00-ClusterB,09)<br/>
+| <br/>
+|-
+| 3.execute the jar with hbase command and give the left range parameters(eg.ClusterA,01 )<br/>
+| <br/>
+|-
+| 4.validate the rowcounter number in the log file<br/>
+| the rowcounter is right(19)<br/>
+|}
+
+=== case6-4 rowcounter on a csbt with only right range in hbase command ===
+
+{| style="width: 800px" border="1" cellpadding="1" cellspacing="1" width="500"
 |-
 | bgcolor="#3399ff" | '''Test steps'''<br/>
 | bgcolor="#3399ff" | '''expected results'''<br/>
 |-
-| 1.checkout the sourcce code from svn&nbsp;[https://sh-ssvn.sh.intel.com/ssg_repos/svn_hadoop/hadoop/hadoop/QA/Basic_Functionality_test/trunk/CrossSiteHBase/MapreduceTest&nbsp https://sh-ssvn.sh.intel.com/ssg_repos/svn_hadoop/hadoop/hadoop/QA/Basic_Functionality_test/trunk/CrossSiteHBase/MapreduceTest]<br/>
+| 1.create a csbt<br/>
 | <br/>
 |-
-| 2.replace the hbase-site.xml in res with the xml file in your cluster
+| 2put 20 rows into the csbt cover two clusters(eg. ClusterA,00-ClusterA,09;ClusterB,00-ClusterB,09)<br/>
 | <br/>
 |-
-| 3.cd the root path of the project; and mvn clean package<br/>
+| 3.execute the jar with hbase command and give the left range parameters(eg.ClusterA,09 )<br/>
 | <br/>
 |-
-| 5.create a table TEST_CSBT_RecordCopy1 in your clusters,and put some rows<br/>
-| <br/>
-|-
-| 6.create anther empty table TEST_CSBT_RecordCopy2 with the same structure as the RecordCopy1.<br/>
-| <br/>
-|-
-| 7.cd bin, sh runRecordCopy.sh<br/>
-| <br/>
-|-
-| 8.check if TEST_CSBT_RecordCopy2 has all the rows in TEST_CSBT_RecordCopy1<br/>
-| TEST_CSBT_RecordCopy2 has all the rows in csbt1<br/>
+| 4.validate the rowcounter number in the log file<br/>
+| the rowcounter is right(9)<br/>
 |}
 
+=== case6-5 rowcounter on a csbt in hadoop command ===
 
+{| style="width: 800px" border="1" cellpadding="1" cellspacing="1" width="500"
+|-
+| bgcolor="#3399ff" | '''Test steps'''<br/>
+| bgcolor="#3399ff" | '''expected results'''
+|-
+| 1.create a csbt<br/>
+| <br/>
+|-
+| 2put 20 rows into the csbt cover two clusters(eg. ClusterA,00-ClusterA,09;ClusterB,00-ClusterB,09)<br/>
+| <br/>
+|-
+| 3.execute the jar with hadoop command<br/>
+| <br/>
+|-
+| 4.validate the rowcounter number in the log file<br/>
+| the rowcounter is right(20)<br/>
+|}
+
+=== case6-6 rowcounter on a csbt with both range in hadoop command ===
+
+{| style="width: 800px" border="1" cellpadding="1" cellspacing="1" width="500"
+|-
+| bgcolor="#3399ff" | '''Test steps'''<br/>
+| bgcolor="#3399ff" | '''expected results'''
+|-
+| 1.create a csbt<br/>
+| <br/>
+|-
+| 2put 20 rows into the csbt cover two clusters(eg. ClusterA,00-ClusterA,09;ClusterB,00-ClusterB,09)<br/>
+| <br/>
+|-
+| 3.execute the jar with hadoop command and give the both range parameters(eg.ClusterA,01,ClusterA,08 )<br/>
+| <br/>
+|-
+| 4.validate the rowcounter number in the log file<br/>
+| the rowcounter is right(7)<br/>
+|}
+
+=== case6-7 rowcounter on a csbt with only left range in hadoop command ===
+
+{| style="width: 800px" border="1" cellpadding="1" cellspacing="1" width="500"
+|-
+| bgcolor="#3399ff" | '''Test steps'''<br/>
+| bgcolor="#3399ff" | '''expected results'''
+|-
+| 1.create a csbt<br/>
+| <br/>
+|-
+| 2put 20 rows into the csbt cover two clusters(eg. ClusterA,00-ClusterA,09;ClusterB,00-ClusterB,09)<br/>
+| <br/>
+|-
+| 3.execute the jar with hadoop command and give the left range parameters(eg.ClusterA,01 )<br/>
+| <br/>
+|-
+| 4.validate the rowcounter number in the log file<br/>
+| the rowcounter is right(19)<br/>
+|}
+
+=== case6-8 rowcounter on a csbt with only right range in hadoop command ===
+
+{| style="width: 800px" border="1" cellpadding="1" cellspacing="1" width="500"
+|-
+| bgcolor="#3399ff" | '''Test steps'''<br/>
+| bgcolor="#3399ff" | '''expected results'''<br/>
+|-
+| 1.create a csbt<br/>
+| <br/>
+|-
+| 2put 20 rows into the csbt cover two clusters(eg. ClusterA,00-ClusterA,09;ClusterB,00-ClusterB,09)<br/>
+| <br/>
+|-
+| 3.execute the jar with hadoop command and give the left range parameters(eg.ClusterA,09 )<br/>
+| <br/>
+|-
+| 4.validate the rowcounter number in the log file<br/>
+| the rowcounter is right(9)<br/>
+|}
+
+=== case6-9 export the rows from a normal table into a csbt in hadoop command ===
+
+{| style="width: 800px" border="1" cellpadding="1" cellspacing="1"
+|-
+| bgcolor="#3399ff" | '''Test steps'''<br/>
+| bgcolor="#3399ff" | '''expected results'''<br/>
+|-
+| 1.create a normal hbase table(eg. normalTable)<br/>
+| <br/>
+|-
+| 2put some rows into the table(eg. ClusterA,00-ClusterA,09;ClusterB,00-ClusterB,09)<br/>
+| <br/>
+|-
+| 3.create a csbt with the same column<br/>
+| <br/>
+|-
+| 4.execute the jar with hadoop command.<br/>
+| <br/>
+|-
+| 5.use crosssite_get api to validate if all the records in the normal table have been imported into the csbt.<br/>
+| all the records in the normal table have been imported into the csbt.<br/>
+|}
+
+=== case6-10 export the rows from a normal table into a csbt in hbase command ===
+
+{| style="width: 800px" border="1" cellpadding="1" cellspacing="1"
+|-
+| bgcolor="#3399ff" | '''Test steps'''<br/>
+| bgcolor="#3399ff" | '''expected results'''<br/>
+|-
+| 1.create a normal hbase table(eg. normalTable)<br/>
+| <br/>
+|-
+| 2put some rows into the table(eg. ClusterA,00-ClusterA,09;ClusterB,00-ClusterB,09)<br/>
+| <br/>
+|-
+| 3.create a csbt with the same column<br/>
+| <br/>
+|-
+| 4.execute the jar with hbase command.<br/>
+| <br/>
+|-
+| 5.use crosssite_get api to validate if all the records in the normal table have been imported into the csbt.<br/>
+| all the records in the normal table have been imported into the csbt.<br/>
+|}
 
 = Appendix: Test Environment Setup Tips =
 
@@ -3349,11 +3567,17 @@ value:true
 
 '''after the steps above, please restart the hbase service.'''
 
-=== Csbt-Shell Patch Application ===
+=== Csbt-Shell Application ===
 
-csbt-shell.patch is needed to be applied if users want to run hbase shell.
-download the hbase 0.98.2 src code;
-in src path: patch -p0 < csbt-shell.patch
+1. prepare a ruby file of hbase-0.98.2
+
+2.download the csbt src from github.
+
+3.copy CSBT-master/hbase-csbt-shell/bin/* to HBASE_HOME/bin/
+
+4.copy the files in CSBT-master/hbase-csbt-shell/hbase-shell/src/main/ruby/&nbsp; to the corresponding path in the ruby file of hbase-0.98.2
+
+5.then replace the ruby file in HBASE_HOME/lib with the new ruby file.
 
 === <span class="mw-headline" id="Test_Cases_to_Validate_the_Env">Test Cases to Validate the Env&nbsp;</span> ===
 
