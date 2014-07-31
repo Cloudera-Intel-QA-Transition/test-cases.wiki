@@ -50,10 +50,14 @@ Currently the latest version is the attachment &nbsp;'HBase MOB Design-v2.pdf' o
 | <div id="imcontent" dir="ltr"><br/></div><div dir="ltr"><span dir="ltr" style="font-family:'Segoe UI';word-wrap:break-word;color:#000000;font-size:10pt;direction:ltr">Dev Branch on GitHub (intel-hadoop account):&nbsp;</span><span style="color: rgb(0, 0, 0); font-family: 'Segoe UI'; font-size: 13px;">[https://github.com/intel-hadoop/HBase-LOB https://github.com/intel-hadoop/HBase-LOB]</span></div><div dir="ltr"><br/></div>
 |-
 | user level document
-| DEV is working on writing it while not finished.
+| Currently the latest version is the attachment &nbsp;'MOB user guide.docx' on JIRA entry&nbsp;[https://issues.apache.org/jira/i#browse/HBASE-11339 HBASE-11339]
 |}
 
 == Schedule ==
+
+'''This feature is still under development (e.g. HBase Snapshot Support, metrics etc.).&nbsp;'''
+
+'''The design is still under review by community.'''
 
 {| border="1" cellspacing="1" cellpadding="1" style="width: 500px;"
 |-
@@ -122,7 +126,7 @@ Validate the correctness of the following 2 housekeeping ways which MOB supports
 *Delete expired MOB files according to the TTL in the column family (triggered by compaction)
 *Use sweeper tool to clean the unused and expired MOB data (triggered by user)
 
-| &nbsp;8
+| &nbsp;18
 | -
 | -
 |-
@@ -182,7 +186,7 @@ Validate the correctness of all the functionality test cases, when there are 1~2
 
 (Suppose data replication is 3)
 
-| &nbsp;44
+| &nbsp;54
 | -
 | -
 |-
@@ -193,7 +197,7 @@ Validate the correctness of all the functionality test cases, when there are 1~2
 
 (Suppose data replication is 3)
 
-| &nbsp;44
+| &nbsp;54
 | -
 | -
 |}
@@ -428,66 +432,180 @@ Table Split
 ! scope="col" style="background-color: rgb(153, 204, 255);" | Test Result
 |-
 | 1
-| rowspan="2" colspan="1" | 
-Delete expired MOB files according to the&nbsp;'''TTL'''
+| colspan="1" | 
+ExpiredMobFileCleaner Test
 
 | 
-MOB files are expired
+Positive Case:
+
+*MOB file expired
+*minVersion==0
 
 | -
 |-
 | 2
+| colspan="1" | <br/>
 | 
-MOB files are actually NOT expired
+Negative Case:
+
+*MOB file expired
+*minVersion!=0
 
 | -
 |-
 | 3
-| rowspan="8" colspan="1" | Use&nbsp;'''sweeper tool'''&nbsp;to clean the unused and expired MOB data<br/>&nbsp;<br/>
+| colspan="1" | <br/>
 | 
-Start sweeper tool to do housekeeping (MOB files are expired)
+Negative Case
+
+*MOB file NOT expired
+*minVersion!=0
 
 | -
 |-
 | 4
+| colspan="1" | <br/>
 | 
-Start sweeper tool to do housekeeping (MOB files are actually NOT expired)
+Negative Case
+
+*MOB file NOT expired
+*minVersion!=0
 
 | -
 |-
 | 5
+| colspan="1" | Sweep Tool Standalone Test
 | 
-<span style="font-size: 11.818181991577148px;">Perform '''update '''operation during sweeper tool running</span>
+Positive Case:
+
+*MOB file expired
+*minVersion==0
 
 | -
 |-
 | 6
+| colspan="1" | <br/>
 | 
-Perform '''delete '''operation during sweeper tool&nbsp;running
+Positive Case:
+
+*MOB file expired
+*minVersion!=0
 
 | -
 |-
 | 7
+| colspan="1" | <br/>
 | 
-Perform '''delete & major compaction''' during&nbsp;sweeper tool running
+Positive Case:
+
+*MOB file NOT expired
+*MOB file too small (size < configured bytes)
+*Too many records are deleted in MOB file
 
 | -
 |-
 | 8
+| colspan="1" | <br/>
 | 
-Perform '''major compaction''' during sweeper tool running
+Positive Case:
+
+*MOB file NOT expired
+*MOB file too small (size < configured bytes)
+*No record are deleted in MOB file
 
 | -
 |-
 | 9
+| colspan="1" | <br/>
 | 
-Start sweeper tool during major compaction
+Positive Case:
+
+*MOB file NOT expired
+*MOB file NOT small (size >= configured bytes)
+*Too many records are deleted in MOB file
 
 | -
 |-
 | 10
+| colspan="1" | <br/>
 | 
-There is no MOB file unused or expired
+Negative Case:
+
+*MOB file NOT expired
+*MOB file NOT small (size >= configured bytes)
+*No record are deleted in MOB file
+*minVersion==0
+
+| -
+|-
+| 11
+| colspan="1" | <br/>
+| 
+Negative Case:
+
+*MOB file NOT expired
+*MOB file NOT small (size >= configured bytes)
+*No record are deleted in MOB file
+*minVersion!=0
+
+| -
+|-
+| 12
+| colspan="1" | Sweep Tool Integration Test
+| 
+Start Sweep Tool when there is already a running sweep process. It should quit directly.
+
+| -
+|-
+| 13
+| colspan="1" | <br/>
+| 
+Start Sweep Tool when there is already a major compaction started. It should quit directly.
+
+| -
+|-
+| 14
+| colspan="1" | <br/>
+| 
+Start Major Compaction when there is already a running sweep process. The major compaction should be changed to a minor one.
+
+| -
+|-
+| 15
+| colspan="1" | <br/>
+| 
+Start Major Compaction when there is already a major compaction started.
+
+| -
+|-
+| 16
+| colspan="1" | <br/>
+| 
+Perform&nbsp;'''update&nbsp;'''operation during Sweep Tool&nbsp;running
+
+| -
+|-
+| 17
+| colspan="1" | <br/>
+| 
+Perform '''delete '''operation during Sweep Tool&nbsp;running
+
+| -
+|-
+| 18
+| colspan="1" | HileCleaner Test
+| 
+Create a HBase table with MOB enabled, insert data, take snapshot.
+
+Start a long time scan
+
+Start Sweep Tool to trigger compaction (it will generate archived MOB file, which has a TTL)
+
+Suppose the archived MOB file will NOT be expired according its TTL during the whole scan, then the scan result should NOT be impacted by the Sweep Tool operation.
+
+After a long time, the archived MOB file will be expired.
+
+Start the same scan again, and the scan result will be impacted since the archived MOB file will be invalid(or deleted).
 
 | -
 |}
