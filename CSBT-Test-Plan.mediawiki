@@ -143,7 +143,7 @@ Port MapReduce over HBase example cases into current test driver. Add more test 
 Validate the CSBT basic functionality via HBase Shell
 
 | WW31.3<br/>
-| 70% (Need to re-test this part due to new design change for CSBT HBase Shell)<br/>
+| 90% (Need further bug verify)<br/>
 |-
 ! scope="row" | <br/>
 | Zookeeper HA Test<br/>
@@ -163,7 +163,7 @@ Validate the functionality for Zookeeper HA
 Validate the functionality for CSBT failover
 
 | WW31.4<br/>
-| 90%(need further bug verify.)<br/>
+| 90%(need to test an updated API.)<br/>
 |}
 
 == <span class="mw-headline">Related Document</span> ==
@@ -809,8 +809,6 @@ Java API Test to cover all the interfaces in&nbsp;CrossSiteHBaseAdmin&nbsp;
 
 [https://github.com/intel-hadoop/CSBT/issues/6 issue4]
 
-[https://github.com/intel-hadoop/CSBT/issues/6 issue6]
-
 [https://github.com/intel-hadoop/CSBT/issues/8 issue8]
 
 |-
@@ -856,6 +854,8 @@ Validate CSBT functionality via HBase Shell
 [https://github.com/intel-hadoop/CSBT/issues/2 issue2]
 
 [https://github.com/intel-hadoop/CSBT/issues/3 issue3]
+
+[https://github.com/intel-hadoop/CSBT/issues/6 issue6]
 
 [https://github.com/intel-hadoop/CSBT/issues/7 issue7]
 
