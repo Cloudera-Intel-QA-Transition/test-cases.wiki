@@ -55,7 +55,7 @@ Currently the latest version is the attachment &nbsp;'HBase MOB Design-v2.pdf' o
 
 == Schedule/Status ==
 
-*This MOB feature design is under review and not finalized (e.g.&nbsp;Adding a threshold in column family description, In-process sweep tool)
+*MOB feature design is under review and not finalized (e.g.&nbsp;Adding a threshold in column family description, In-process sweep tool)
 *Feature development is in progress (e.g. HBase Snapshot Support, metrics etc.)&nbsp;
 *Test plan is drafted, &nbsp;while needs to be updated along with latest feature design change.&nbsp;
 *Test case development is in progress while depends on design finalization and feature complete. Now 20+ functionality test cases have been developed.
@@ -800,40 +800,58 @@ Failure test will validate the correctness of all the MOB functionality test cas
 ! scope="col" style="background-color: rgb(153, 204, 255);" | Test Result
 |-
 | 1
-| rowspan="3" colspan="1" | HBase Region Server Down<br/>
+| colspan="1" | HBase Region Server Down<br/>
 | 
-&nbsp;HTable CRUD Test
+&nbsp;HTable APITest
 
 | -
 |-
 | 2
+| colspan="1" | <br/>
 | 
-&nbsp;HBase Administration Operation Test
+HBase Administration Operation Test
 
 | -
 |-
 | 3
+| colspan="1" | <br/>
 | 
 &nbsp;MOB Housekeeping Test
 
 | -
 |-
 | 4
-| rowspan="3" colspan="1" | HDFS Datanode Server Down<br/>
+| colspan="1" | <br/>
 | 
-&nbsp;HTable CRUD Test
+MOB HBase Snapshot Support Testing
 
 | -
 |-
 | 5
+| colspan="1" | HDFS Datanode Server Down<br/>
 | 
-&nbsp;HBase Administration Operation Test
+HTable APITest
 
 | -
 |-
 | 6
+| colspan="1" | <br/>
+| 
+HBase Administration Operation Test
+
+| -
+|-
+| 7
+| colspan="1" | <br/>
 | 
 &nbsp;MOB Housekeeping Test
+
+| -
+|-
+| 8
+| colspan="1" | <br/>
+| 
+MOB HBase Snapshot Support Testing
 
 | -
 |}
