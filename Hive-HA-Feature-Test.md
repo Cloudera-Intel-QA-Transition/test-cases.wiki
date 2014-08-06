@@ -59,4 +59,5 @@ If possible ,We should also design fully automatic test framework and integrate 
 
 # Related Document
 [Apache Hive](http://hive.apache.org)
+
 [http://www.thecloudavenue.com/2013/11/differentWaysOfConfiguringHiveMetastore.html]
