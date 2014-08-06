@@ -14,15 +14,37 @@ There're 3 deployment models for Hive service:
 * remote metastore
 
 Actually, only __remote metastore__ is widely used for real-world deployment, and which is also the only supported option in CDH. Apparently, below are required to accomplish High Availability for Hive:
+* HDFS is highly available
 * Metastore service is highly available
 * the back database is highly available
 
+The database high availability could be achieved by deploying a reliable database product such as MariaDB. Cloudera Manager provides options to use customer's existent Database during installing CDH cluster.  As Database high availability is not in the scope of this task, we will just verify metastore HA with the built-in database provided by Cloudera Manager.
 
-# Test Cases
-| Tables        | Are           | Cool  |
-| ------------- |:-------------:| -----:|
-| col 3 is      | right-aligned | $1600 |
-| col 2 is      | centered      |   $12 |
-| zebra stripes | are neat      |    $1 |
+The community committed some metastore fix ([HIVE-1696](https://issues.apache.org/jira/browse/HIVE-1696), [HIVE-2467](https://issues.apache.org/jira/browse/HIVE-2467), and [HIVE-3255](https://issues.apache.org/jira/browse/HIVE-3255)) to support metastore HA in secure environment. We need to verify that:
+* these fix is there in CDH build ([CDH 5.2 nightly](http://nightly.cloudera.com/cdh5))
+* the CM ([latest release: 5.1.1](https://www.cloudera.com/content/support/en/downloads/cloudera_manager/cm-5-1-1.html)) is enabled to support Hive HA configuration
+* Hive HA works as expected for all designed test scenarios.
+
+# General Test Steps
+We'll conduct the test cases after using CM to deploy CDH cluster, the rough steps will be ([CM doc](http://www.cloudera.com/content/cloudera-content/cloudera-docs/CM5/latest/Cloudera-Manager-Installation-Guide/cm5ig_intro_to_cm_install.html)):
+
+1. Install CM with embedded postgre database
+2. Add cluster nodes in CM web UI
+3. Configure multiple metastore services for Hive
+4. deploy the cluster
+5. Run some Hive scripts to create some initial tables
+6. Enable HDFS HA
+7. Run tests to verify Hive HA works as expected
+8. Enable Kerberos for CDH cluster
+9. Run tests to verify Hiva HA works as expected
+10. Finish
+
+# Functional Tests
+
+| Case #       | Description          | Result  | Comment |
+| ------------- |:-------------:| -----:|--:|
+| 1      | * |  ||
+| 2      | centered      |   $12 ||
+| 3 | are neat      |    $1 ||
 # Related Document
 
