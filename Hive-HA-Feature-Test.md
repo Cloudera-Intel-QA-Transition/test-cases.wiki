@@ -33,18 +33,24 @@ We'll conduct the test cases after using CM to deploy CDH cluster, the rough ste
 3. Configure multiple metastore services for Hive
 4. deploy the cluster
 5. Run some Hive scripts to create some initial tables
-6. Enable HDFS HA
+6. Enable HDFS HA, and update Hive Metastore ([CDH doc](http://www.cloudera.com/content/cloudera-content/cloudera-docs/CDH5/latest/CDH5-High-Availability-Guide/cdh5hag_hdfs_ha_cdh_components_config.html))
 7. Run tests to verify Hive HA works as expected
 8. Enable Kerberos for CDH cluster
 9. Run tests to verify Hiva HA works as expected
 10. Finish
 
 # Functional Tests
+Below test cases are mostly conducted manually, and should be verified in both Kerberos mode and Simple security mode.
 
 | Case #       | Description          | Result  | Comment |
-| ------------- |:-------------:| -----:|--:|
-| 1      | *abc |  ||
-| 2      | centered      |   $12 ||
-| 3 | are neat      |    $1 ||
+| --- | --- | --- | --- |
+| 1  |<ul><li>Run a hive query</li><li>kill a metastore</li><li>query still succeeds</li></ul> |  |  |
+| 2  |<ul><li>Run a hive query</li><li>cut network link between hive client and metastore</li><li>query still succeeds</li></ul>     |   |  |
+| 3  |<ul><li>Run a hive query</li><li>cut network link between metastore and database</li><li>query still succeeds</li></ul>   | |  |
+| 4  | <ul><li>Run a hive query</li><li>kill the active namenode</li><li>query still succeeds</li></ul>   | |  |
+| 5  | <ul><li>Run a hive query</li><li>cut network link between hive client and Namenode</li><li>query still succeeds</li></ul>   | |  |
+
+* we can simply use 'iptables" tool to cut network link
+
 # Related Document
 
