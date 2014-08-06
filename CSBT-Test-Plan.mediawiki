@@ -163,7 +163,7 @@ Validate the functionality for Zookeeper HA
 Validate the functionality for CSBT failover
 
 | WW31.4<br/>
-| 90%(need to test an updated API.)<br/>
+| 100%<br/>
 |}
 
 == <span class="mw-headline">Related Document</span> ==
