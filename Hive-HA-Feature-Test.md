@@ -37,20 +37,26 @@ We'll conduct the test cases after using CM to deploy CDH cluster, the rough ste
 7. Run tests to verify Hive HA works as expected
 8. Enable Kerberos for CDH cluster
 9. Run tests to verify Hiva HA works as expected
-10. Finish
 
 # Functional Tests
-Below test cases are mostly conducted manually, and should be verified in both Kerberos mode and Simple security mode.
+Below test cases are mostly conducted manually, and should be verified in both **Kerberos mode** and **Simple security mode**.
 
-| Case #       | Description          | Result  | Comment |
+| Case#  | Description | Result  | Comment |
 | --- | --- | --- | --- |
-| 1  |<ul><li>Run a hive query</li><li>kill a metastore</li><li>query still succeeds</li></ul> |  |  |
-| 2  |<ul><li>Run a hive query</li><li>cut network link between hive client and metastore</li><li>query still succeeds</li></ul>     |   |  |
-| 3  |<ul><li>Run a hive query</li><li>cut network link between metastore and database</li><li>query still succeeds</li></ul>   | |  |
-| 4  | <ul><li>Run a hive query</li><li>kill the active namenode</li><li>query still succeeds</li></ul>   | |  |
-| 5  | <ul><li>Run a hive query</li><li>cut network link between hive client and Namenode</li><li>query still succeeds</li></ul>   | |  |
+| 1  |<ul><li>Run a hive/hcat query</li><li>kill a metastore</li><li>query still succeeds</li></ul> |  |  |
+| 2  |<ul><li>Run a hive/hcat query</li><li>cut network link between hive client and metastore</li><li>query still succeeds</li></ul>     |   |  |
+| 3  |<ul><li>Run a hive/hcat query</li><li>cut network link between metastore and database</li><li>query still succeeds</li></ul>   | |  |
+| 4  | <ul><li>Run a hive/hcat query</li><li>kill the active namenode</li><li>query still succeeds</li></ul>   | |  |
+| 5  | <ul><li>Run a hive/hcat query</li><li>cut network link between hive client and Namenode</li><li>query still succeeds</li></ul>   | |  |
+| 6  | <ul><li>Create a hive table</li><li>kill a metastore</li><li>hcat still could access the table</li></ul>   | |  |
+| 7  | <ul><li>Create a hive table</li><li>cut network link between hive client and metastore</li><li>hcat  to drop this table</li><li>hive cannot access the table</li></ul>   | |  |
+| 8  | <ul><li>Create a hive table</li><li>kill a metastore</li><li>cut network link between metastore and database</li><li>hcat to alter the table</li><li>hive could access the table</li></ul>   | |  |
 
 * we can simply use 'iptables" tool to cut network link
 
-# Related Document
+# Automatic Tests
+If possible ,We should also design fully automatic test framework and integrate above test cases. 
 
+# Related Document
+[Apache Hive](http://hive.apache.org)
+[http://www.thecloudavenue.com/2013/11/differentWaysOfConfiguringHiveMetastore.html]
