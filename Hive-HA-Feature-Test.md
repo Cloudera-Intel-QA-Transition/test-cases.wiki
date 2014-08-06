@@ -43,7 +43,7 @@ We'll conduct the test cases after using CM to deploy CDH cluster, the rough ste
 
 | Case #       | Description          | Result  | Comment |
 | ------------- |:-------------:| -----:|--:|
-| 1      | * |  ||
+| 1      | *abc |  ||
 | 2      | centered      |   $12 ||
 | 3 | are neat      |    $1 ||
 # Related Document
