@@ -121,7 +121,7 @@ Port MapReduce over HBase example cases into current test driver. Add more test 
 *MapReduce Over HBase API cases.
 
 | WW31.1<br/>
-| 100%<br/>
+| 90%(need further bug verify.)<br/>
 |-
 ! scope="row" | <br/>
 | CSBT API Test 2 (SNAPPY compression)<br/>
@@ -810,6 +810,8 @@ Java API Test to cover all the interfaces in&nbsp;CrossSiteHBaseAdmin&nbsp;
 [https://github.com/intel-hadoop/CSBT/issues/6 issue4]
 
 [https://github.com/intel-hadoop/CSBT/issues/8 issue8]
+
+[https://github.com/intel-hadoop/CSBT/issues/10 issue10]
 
 |-
 | 2
