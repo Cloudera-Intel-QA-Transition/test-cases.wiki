@@ -51,6 +51,7 @@ Have sent email to IEEL team, wait for their reply to finish test env setup
 
 Test plan in progress
 
+|Integration test env is setup yet. Test plan (Conf+Perf) is ready. Running test from ww33.1.
 |-
 | '''SSE4.2'''<br/>
 | style="text-align: left; vertical-align: top" | 
@@ -84,6 +85,7 @@ Dev code review is in progress
 
 Test plan in progress
 
+| 2 rounds based on Hbase 0.98.2 are done (bigtop 0.8.0). 10 issues were reported and 8 closed.
 |-
 | '''HBase'''
 | MOB (Medium&nbsp;Object)
