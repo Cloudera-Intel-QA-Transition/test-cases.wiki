@@ -90,11 +90,8 @@ Test plan in progress
 | Du, Jingcheng
 | Hao, Xin/Tang, Yan
 | [[HBase-MOB-Test-Plan|Test Plan]]<br/>
-| 
-Dev in progress
-
-Test plan in progress
-
+| Dev in progress. Test plan in progress
+| Dev is in progress. We enhance Bigtop to build and deploy HBase with MOB branch.
 |}
 
 == Intel/Cloudera Joint Features ==
