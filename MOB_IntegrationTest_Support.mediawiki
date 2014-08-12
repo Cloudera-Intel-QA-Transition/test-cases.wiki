@@ -10,7 +10,7 @@
 
 = Task Plan & Status Tracking =
 
-{| border="1" cellspacing="1" cellpadding="1" style="width: 500px;"
+{| border="1" cellspacing="1" cellpadding="1" style="width: 800px;"
 |-
 ! scope="col" style="background-color: rgb(153, 204, 255);" | Task
 ! scope="col" style="background-color: rgb(153, 204, 255);" | Desciption/Comment
