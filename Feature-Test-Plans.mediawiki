@@ -8,6 +8,7 @@
 ! style="background-color: rgb(153,204,255)" scope="col" | QA Owner
 ! style="background-color: rgb(153,204,255)" scope="col" | QA Plan
 ! style="background-color: rgb(153,204,255)" scope="col" | WW29.1 Status
+! style="background-color: rgb(153,204,255)" scope="col" | WW33.2 Status
 |-
 | 
 '''Security'''
