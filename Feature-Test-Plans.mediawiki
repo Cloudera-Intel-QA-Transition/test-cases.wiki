@@ -117,6 +117,7 @@ Test plan in progress
 Test plan, cases, drivers are ready.
 
 Test is in progress
+| Test was finished. Diceros was also removed from transition.
 
 |}
 
