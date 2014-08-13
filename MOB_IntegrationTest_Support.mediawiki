@@ -1,22 +1,31 @@
 = Test Requirement Tracking =
 
 == WW33.1 Sync Meeting Notes ==
-<div><div>1. Current requirement: (1)&nbsp;Setup build/deployment for MOB integration test, and &nbsp;(2) test org.apache.hadoop.hbase.IntegrationTestIngestMOB with ChaosMonkey (2 days)<br/></div><div>2. Weihua will discuss with OpenSource about whether we need to add other cases on WW33, and then we will discuss next step.<br/></div><div>3. Will keep sync with each other daily in WW33</div></div>
+
+#<span style="font-size: 12px;">Current requirement: (1)&nbsp;Setup build/deployment for MOB integration test, and &nbsp;(2) test org.apache.hadoop.hbase.IntegrationTestIngestMOB with ChaosMonkey (2 days)</span>
+#Weihua will discuss with OpenSource about whether it's needed to add other cases on WW33, and then will discuss next step tasks together.
+#Will keep sync with each other daily in WW33
+
 == WW33.2 Sync Meeting Notes ==
 
-1. We have finished package build and cluster deployment for MOB integration test. Now are working on&nbsp;test org.apache.hadoop.hbase.IntegrationTestIngestMOB with ChaosMonkey.
+#<span style="font-size: 12px;">QA team have finished package build and cluster deployment for MOB integration test. Now are working on&nbsp;test org.apache.hadoop.hbase.IntegrationTestIngestMOB with ChaosMonkey.</span>
+#Discussion meeting with OpenSource is rescheduled to WW33.3.
 
-2. Discussion meeting with OpenSource is rescheduled to WW33.3.
+== WW33.3 Sync Meeting Notes ==
+
+#Integration test: test environment is setup by QA team on VM pool. &nbsp;QA team will setup a test environment on physical cluster – 4 nodes. – will complete in ww33
+#QA team will run integration test regularly and develop team will provide test driver and test cases – will start to run regular test on ww33.5. &nbsp;Unit test will be integrated to this physical cluster.
+#New requirement: MOB performance data collection – should be completed in ww34.5
 
 = Task Plan & Status Tracking =
 
-{| border="1" cellspacing="1" cellpadding="1" style="width: 800px;"
+{| style="width: 800px" border="1" cellspacing="1" cellpadding="1"
 |-
-! scope="col" style="background-color: rgb(153, 204, 255);" | Task
-! scope="col" style="background-color: rgb(153, 204, 255);" | Desciption/Comment
-! scope="col" style="background-color: rgb(153, 204, 255);" | Owner
-! scope="col" style="background-color: rgb(153, 204, 255);" | Planed Finish Date
-! scope="col" style="background-color: rgb(153, 204, 255);" | Status
+! style="background-color: rgb(153,204,255)" scope="col" | Task
+! style="background-color: rgb(153,204,255)" scope="col" | Desciption/Comment
+! style="background-color: rgb(153,204,255)" scope="col" | Owner
+! style="background-color: rgb(153,204,255)" scope="col" | Planed Finish Date
+! style="background-color: rgb(153,204,255)" scope="col" | Status
 |-
 | MOB package build
 | 
@@ -47,10 +56,42 @@ ChaosMonkey rampup
 | Done
 |-
 | 
-Start real testing
+&nbsp;test IntegrationTestIngestMOB with ChaosMonkey&nbsp; (on VM)
 
-| test org.apache.hadoop.hbase.IntegrationTestIngestMOB with ChaosMonkey
+| Setup VM test env, test org.apache.hadoop.hbase.IntegrationTestIngestMOB with ChaosMonkey
 | Xin/YaoYi/Yuyun
 | WW33.2
+| Done
+|-
+| 4-node physical cluster setup&nbsp;&nbsp;(CentOS6.4) for both&nbsp;integration test and performance test
+| OS installation, integration test env setup (via bigtop),&nbsp; performance test env setup (Ganglia, ntp)
+| Xin/YaoYi
+| WW33.4
 | In progress
+|-
+| Regular unit test enabling
+| Setup regular nightly testing for MOB unit test
+| YaoYi/Xin
+| WW33.4
+| In progress
+|-
+| Regular integration test enabling
+| Setup regular nightly testing for MOB integraton test (with ChaosMonkey)
+| Yuyun/Xin
+| WW33.5
+| In progress
+|-
+| 
+Performance test design
+
+| Design performance test scenario, methodology etc.
+| Xin/YaoYi/Yuyun
+| WW34.1
+| Not start
+|-
+| Performance test implmentation + execution + report
+| Performance test driver/case development, test execution, test report generation.
+| Xin/YaoYi/Yuyun
+| WW34.5
+| Not start
 |}
