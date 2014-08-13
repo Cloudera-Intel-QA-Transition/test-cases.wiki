@@ -50,7 +50,7 @@ Below test cases are mostly conducted manually, and should be verified in both *
 | 5  | <ul><li>Run a hive/hcat query</li><li>cut network link between hive client and Namenode</li><li>query still succeeds</li></ul>   | |  |
 | 6  | <ul><li>Create a hive table</li><li>kill a metastore</li><li>hcat still could access the table</li></ul>   | |  |
 | 7  | <ul><li>Create a hive table</li><li>cut network link between hive client and metastore</li><li>hcat  to drop this table</li><li>hive cannot access the table</li></ul>   | |  |
-| 8  | <ul><li>Create a hive table</li><li>kill a metastore</li><li>cut network link between metastore and database</li><li>hcat to alter the table</li><li>hive could access the table</li></ul>   | |  |
+| 8  | <ul><li>Create a hive table</li><li>cut network link between metastore and database</li><li>hcat to alter the table</li><li>hive could access the table</li></ul>   | |  |
 
 * we can simply use 'iptables" tool to cut network link
 
