@@ -1,0 +1,35 @@
+== Final Objectives ==
+The objective of IDH feature transition is to :
+# Provide a polished final release suitable for meeting the needs of ''Cloudera'' for CDH5.2 and later release
+
+== Final Release Requirements ==
+
+{{Template:Release_criteria_preamble|prerelease=Final}}
+{{anchor|process-requirements}}
+=== <span style="text-decoration:underline">Process requirements</span> ===
+
+{{anchor|final-blockers-closed}}
+
+{{anchor|installer-requirements}}
+=== <span style="text-decoration:underline">Installer requirements</span> ===
+{{anchor|image-consistency-verification}}
+==== Media consistency verification ====
+Validation of install media must work correctly for all release-blocking images.
+{{hidden|header=Details|content=This means that the installer's mechanism for verifying that the install medium is intact must complete successfully if the medium is correctly written and return a legible failure message if it is not.|headerstyle=background:#e5e5e5|fw1=normal|ta1=left}}
+{{hidden|header=References|content=
+* [https://lists.fedoraproject.org/pipermail/test/2012-February/105350.html Proposed 2012-02-01], [https://lists.fedoraproject.org/pipermail/test/2012-February/105677.html implemented 2012-02-20]
+* [https://fedoraproject.org/w/index.php?title=Fedora_18_Final_Release_Criteria&diff=294172&oldid=293093 Re-worded 2012-06-29], [https://lists.fedoraproject.org/pipermail/test/2012-October/111098.html extended 2012-10-24], and re-written again for major Fedora 19 criteria revision
+* Test case: [[QA:Testcase_Mediakit_ISO_Checksums]] (incomplete)
+|headerstyle=background:#e5e5e5|fw1=normal|ta1=left}}
+
+{{Template:Release_criteria_definition|prerelease=Final}}
+
+== Contingency Plan ==
+* If all of the ''Final Release Requirements'' are not met by 20:00 UTC on Tuesday the week prior to release day, the release will be delayed by one week so that the Final Release Requirements can be met.  
+* One week will be added to all remaining tasks in the release schedule, including the final release date.
+* This decision will be made.
+
+== Confirming Final Requirements ==
+QA has the responsibility of determining whether the criteria for the release has been met (as outlined above) through discussion with Development and Release Engineering.  QA's findings will be reviewed and discussed.
+
+== Related Pages ==
