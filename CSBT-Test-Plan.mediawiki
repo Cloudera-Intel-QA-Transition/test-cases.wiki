@@ -3935,7 +3935,7 @@ The following cases are all based on case1-1,including 3clusters:clusterA,cluste
 | all the records in the normal table have been imported into the csbt.<br/>
 |}
 
-= Appendix: Test Environment Setup on OpenSource Tips =
+= Appendix1: Test Environment Setup on OpenSource Tips =
 
 == <span class="mw-headline">Test Env Setup</span> ==
 
@@ -3947,7 +3947,7 @@ The following cases are all based on case1-1,including 3clusters:clusterA,cluste
 
 3.mvn install
 
-4.add the jar to lib folder in hbase.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+4.add the jars (csbt-server and csbt-client ) to lib folder in hbase.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 
 === <span class="mw-headline" id="Global_Zookeeper_Configuration">Global Zookeeper Configuration</span> ===
 
@@ -3999,25 +3999,163 @@ name:hbase.crosssite.table.failover
 
 value:true
 
+=== <span class="mw-headline" id="Hbase_Configuration">Hbase Coprocessor Case Configuration</span> ===
+
+At HBase&nbsp;'''server&nbsp;'''side, modify some coprocessor related configuration file hbase-site.xml in all clusters.
+
+*edit the '''hbase.coprocessor.region.classes''' property
+
+name:hbase.coprocessor.region.classes
+
+value:com.intel.test.osh.hbase.csbt.test.RowCountEndpoint,org.apache.hadoop.hbase.coprocessor.ColumnAggregationEndpoint,org.apache.hadoop.hbase.coprocessor.ProtobufCoprocessorService,org.apache.hadoop.hbase.coprocessor.ColumnAggregationEndpointWithErrors
+
+*edit the '''hbase.coprocessor.master.classes''' property
+
+name:hbase.coprocessor.master.classes
+
+value:org.apache.hadoop.hbase.coprocessor.ProtobufCoprocessorService
+
 '''after the steps above, please restart the hbase service.'''
 
 === Csbt-Shell Application ===
 
-1. prepare a ruby file of hbase-0.98.2
-
-2.download the csbt src from github.
-
-3.copy CSBT-master/hbase-csbt-shell/bin/* to HBASE_HOME/bin/
-
-4.copy the files in CSBT-master/hbase-csbt-shell/hbase-shell/src/main/ruby/&nbsp; to the corresponding path in the ruby file of hbase-0.98.2
-
-5.then replace the ruby file in HBASE_HOME/lib with the new ruby file.
+#download the csbt src from github.
+#copy CSBT-master/hbase-csbt-shell/bin/* to HBASE_HOME/bin/
+#copy the files in CSBT-master/hbase-csbt-shell/hbase-shell/src/main/ruby/&nbsp; to the corresponding path in the ruby file of your opensource hadoop cluster
 
 === <span class="mw-headline" id="Test_Cases_to_Validate_the_Env">Test Cases to Validate the Env&nbsp;</span> ===
 
-we use hbase shell to validate the env:
+we use hbase-csbt shell to validate the env:
 
-enter hbase shell in one of the clusters.
+enter hbase-csbt&nbsp; shell in one of the clusters.
+
+&nbsp; 1. hbase(main)> list_cluster
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0 cluster.
+
+&nbsp; 2. hbase(main)>add_cluster NAME=>'ClusterA',ADDRESS=>'clusterA_address:2181:/hbase'
+
+&nbsp; 3. hbase(main)> list_cluster
+
+&nbsp;&nbsp;&nbsp;&nbsp; ClusterA
+
+&nbsp; 4. hbase(main)>add_cluster NAME=>'ClusterB',ADDRESS=>'clusterB_address:2181:/hbase'
+
+&nbsp; 5. hbase(main)> list_cluster
+
+&nbsp;&nbsp;&nbsp;&nbsp; ClusterA
+
+&nbsp;&nbsp;&nbsp;&nbsp; ClusterB
+
+&nbsp; 6. hbase(main)>list_crosssitetable
+
+&nbsp;&nbsp;&nbsp;&nbsp; 0 table.
+
+&nbsp; 7. hbase(main)>create_crosssitetable 'testtable','f1'
+
+&nbsp; 8. hbase(main)>list_crosssitetable
+
+&nbsp;&nbsp;&nbsp;&nbsp; testtable
+
+&nbsp; 9. hbase(main)>crosssite_put 'testtable','ClusterA,001','f1','value'
+
+&nbsp; 10.hbase(main)>crosssite_put 'testtable','ClusterB,001','f1','value'
+
+&nbsp; 11.hbase(main)>crosssite_scan 'testtable'
+
+= Appendix2: Test Environment Setup on CDH Tips =
+
+== <span class="mw-headline">Test Env Setup</span> ==
+
+=== <span class="mw-headline" id="Setup.C2.A0multiple_hadoop_clusters">Setup&nbsp;multiple hadoop clusters</span> ===
+
+<span class="mw-headline">1.setup three clusters based on bigtop-0.8.0.</span>
+
+<span class="mw-headline">2.get source code from github&nbsp;</span>[https://github.com/intel-hadoop/CSBT https://github.com/intel-hadoop/CSBT]
+
+3.mvn install
+
+4.add the jars (csbt-server and csbt-client ) to lib folder in hbase.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+=== <span class="mw-headline" id="Global_Zookeeper_Configuration">Global Zookeeper Configuration</span> ===
+
+This global zookeeper is a different zookeeper ensemble with the ones used in clusters. The nodes of the global zookeeper are spanned across clusters. Only a few of them are configured as leader/followers, most of them are configured as observer. The write performance won’t be impacted. Any of nodes is not available, the global zookeeper could work well.<br/><br/>Suppose the hostname for global zookeeper nodes are: zookeeper1, zookeeper2, zookeeper3
+
+On each node, use 'yum install zookeeper-server' to install zookeeper-server rpm
+
+==== <span class="mw-headline" id="normal_case.28no_observers.29">normal case(no observers)</span> ====
+
+1.in each node's /usr/lib/zookeeper/conf/zoo.cfg:<br/><br/>&nbsp;server.1=zookeeper1:2888:3888<br/>&nbsp;server.2=zookeeper2:2888:3888<br/>&nbsp;server.3=zookeeper3:2888:3888<br/><br/>&nbsp;2.add myid file in each node and echo server_id into the file.
+
+vi /var/lib/zookeeper/myid&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'''(server.1 means the global zookeeper node's myid is 1. You can echo 1 into the /var/lib/zookeeper/myid file.)'''
+
+after updating the configure files, please start zookeeper-server service.
+
+==== <span class="mw-headline" id="case_with_observers">case with observers</span> ====
+
+two changes&nbsp;:<br/><br/>1. In every global zookeeper server config file((/usr/lib/zookeeper/conf/zoo.cfg), you must add&nbsp;:observer to the end of the server definition line&nbsp;for each Observer. For example, if server.3 is an observer and the other two are not, then:<br/><br/>server.1=zookeeper1:2888:3888
+
+server.2=zookeeper2:2888:3888
+
+server.3=zookeeper3:2888:3888:observer
+
+2. In the config file (/usr/lib/zookeeper/conf/zoo.cfg) of each Observer, you must place this line:<br/><br/>peerType=observer
+
+after updating the configure files, please start zookeeper-server service.
+
+=== <span class="mw-headline" id="Hbase_Configuration">Hbase Configuration</span> ===
+
+At HBase&nbsp;'''server&nbsp;'''side, modify some HBase configuration file hbase-site.xml in all clusters.
+
+*edit the&nbsp;'''hbase.crosssite.global.zookeeper&nbsp;'''property'''.'''
+
+name:hbase.crosssite.global.zookeeper<br/>value:zookeeper1,zookeeper2,zookeeper3:2181:/hbase
+
+*add a property (Optional, if enabling replication, it is required)
+
+name:'''hbase.replication'''
+
+value:true
+
+*edit the&nbsp;'''hbase.replication.sink.service'''&nbsp;property&nbsp;&nbsp;(Optional, if enabling replication, it is required)
+
+use org.apache.hadoop.hbase.replication.regionserver.CrossSiteReplication.
+
+*edit the&nbsp;'''hbase.crosssite.table.failover'''&nbsp;property
+
+name:hbase.crosssite.table.failover
+
+value:true
+
+=== <span class="mw-headline" id="Hbase_Configuration">Hbase Coprocessor Case Configuration</span> ===
+
+At HBase&nbsp;'''server&nbsp;'''side, modify some coprocessor related configuration file hbase-site.xml in all clusters.
+
+*edit the '''hbase.coprocessor.region.classes''' property
+
+name:hbase.coprocessor.region.classes
+
+value:com.intel.test.cdh.hbase.csbt.test.RowCountEndpoint,org.apache.hadoop.hbase.coprocessor.ColumnAggregationEndpoint,org.apache.hadoop.hbase.coprocessor.ProtobufCoprocessorService,org.apache.hadoop.hbase.coprocessor.ColumnAggregationEndpointWithErrors
+
+*edit the '''hbase.coprocessor.master.classes''' property
+
+name:hbase.coprocessor.master.classes
+
+value:org.apache.hadoop.hbase.coprocessor.ProtobufCoprocessorService
+
+'''after the steps above, please restart the hbase service.'''
+
+=== Csbt-Shell Application ===
+
+#download the csbt src from github.
+#copy CSBT-master/hbase-csbt-shell/bin/* to HBASE_HOME/bin/
+#copy the files in CSBT-master/hbase-csbt-shell/hbase-shell/src/main/ruby/&nbsp; to the corresponding path in the ruby file of your opensource hadoop cluster
+
+=== <span class="mw-headline" id="Test_Cases_to_Validate_the_Env">Test Cases to Validate the Env&nbsp;</span> ===
+
+we use hbase-csbt shell to validate the env:
+
+enter hbase-csbt&nbsp; shell in one of the clusters.
 
 &nbsp; 1. hbase(main)> list_cluster
 
