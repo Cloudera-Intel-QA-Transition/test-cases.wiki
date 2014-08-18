@@ -67,19 +67,19 @@ ChaosMonkey rampup
 | OS installation, integration test env setup (via bigtop),&nbsp; performance test env setup (Ganglia, ntp)
 | Xin/YaoYi
 | WW33.4
-| In progress
+| Done
 |-
 | Regular unit test enabling
 | Setup regular nightly testing for MOB unit test
 | YaoYi/Xin
 | WW33.4
-| In progress
+| Done
 |-
 | Regular integration test enabling
 | Setup regular nightly testing for MOB integraton test (with ChaosMonkey)
 | Yuyun/Xin
 | WW33.5
-| In progress
+| Done
 |-
 | 
 Performance test design
@@ -87,7 +87,7 @@ Performance test design
 | Design performance test scenario, methodology etc.
 | Xin/YaoYi/Yuyun
 | WW34.1
-| Not start
+| Done
 |-
 | Performance test driver/case dev 0 (Prepare HTable table for data insert)
 | Develop standalone test tool to construct a HTable for MOB data insert, according to performance test requirement
