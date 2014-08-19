@@ -267,7 +267,7 @@ Include 3 steps teragen, terasort , teravalidate
 | 
 Test HAM 1TB dataset integrated with SLURM + Lustre for Hadoop cluster
 
-| Specify runtime paramters 10000000000 (1TB)<br/>
+| Specify runtime paramters 10000000000 (each row 100 Byte, 1TB)<br/>
 |}
 
 == Job Submission Test via SLURM system ==
@@ -284,28 +284,28 @@ Description
 | 1<br/>
 | Job Subumission via SLURM srun<br/>
 | 
-Submit Hadoop M/R job via srun meeting required resouce (postive)
+Submit Hadoop M/R job in parallel (3* 10GB sort data) via srun meeting required resouce (postive)
 
 | <br/>
 |-
 | 2<br/>
 | <br/>
 | 
-Submit Hadoop M/R job via srun lack of required resouce (negative)
+Submit Hadoop M/R job in parallel (3* 10GB sort data) via srun lack of required resouce (negative)
 
 | <br/>
 |-
 | 3<br/>
 | Job Subumission via SLURM sbatch<br/>
 | 
-Submit Hadoop M/R job via batch file meeting required resource (postive)
+Submit Hadoop M/R job in parallel (3* 10GB sort data)&nbsp; via sbatch file meeting required resource (postive)
 
 | <br/>
 |-
 | 4<br/>
 | <br/>
 | 
-Submit Hadoop M/R job via batch file lack of required resouce (negative)
+Submit Hadoop M/R job in parallel (3* 10GB sort data)&nbsp; via sbatch file lack of required resouce (negative)
 
 | <br/>
 |-
@@ -340,7 +340,41 @@ Cancel M/R job when M/R job is in progress
 
 == Fine Gained Resource Control Feature Test ==
 
-== Hive M/R Integration Test ==
+HPC adapter launches an Application Master process for each MR Job or Yarn application like Yarn does. These below are the resource configurations for Application Master. These can be changed for each application. These resources will be deducted from the available resources in the HPC cluster ( 'sinfo -lNe' command result) when the application master starts runningHPC adapter launches an Application Master process for each MR Job or Yarn application like Yarn does. These below are the resource configurations for Application Master. These can be changed for each application. These resources will be deducted from the available resources in the HPC cluster (sinfo command result) when the application master starts running
+
+<span style="font-family:verdana,geneva,sans-serif">App Master resource settings like in yarn-site.xml</span>:
+<div dir="ltr" style="color: rgb(0, 0, 0); font-family: sans-serif; font-size: 13px; line-height: 19.049999237060547px"><div class="xml source-xml" style="padding: 1em; border: 1px dashed rgb(47, 111, 171); line-height: 1.1em; font-family: monospace; background-color: rgb(249, 249, 249)">&lt;property&gt;<br/>&nbsp;&nbsp;&nbsp; &lt;description&gt;The amount of memory the app master needs.&lt;/description&gt;<br/>&nbsp;&nbsp;&nbsp; &lt;name&gt;'''yarn.application.hpc.am.resource.mb'''&lt;/name&gt;<br/>&nbsp;&nbsp;&nbsp; &lt;value&gt;'''2048'''&lt;/value&gt;<br/>&lt;/property&gt;<br/>&lt;property&gt;<br/>&nbsp;&nbsp;&nbsp; &lt;description&gt;The number of virtual cores the app master needs.&lt;/description&gt;<br/>&nbsp;&nbsp;&nbsp; &lt;name&gt;'''yarn.application.hpc.am.resource.cpu-vcores'''&lt;/name&gt;<br/>&nbsp;&nbsp;&nbsp; &lt;value&gt;'''1'''&lt;/value&gt;<br/>&lt;/property&gt;<br/></div></div>
+M/R Job settings like below:
+<div dir="ltr" style="color: rgb(0, 0, 0); font-family: sans-serif; font-size: 13px; line-height: 19.049999237060547px"><div class="xml source-xml" style="padding: 1em; border: 1px dashed rgb(47, 111, 171); line-height: 1.1em; font-family: monospace; background-color: rgb(249, 249, 249)">
+mapreduce.map.memory.mb &nbsp;- Memory required to run map task
+
+mapreduce.map.cpu.vcores – CPU’s required to run map task
+
+mapreduce.reduce.memory.mb – Memory required to run reduce task
+
+mapreduce.reduce.cpu.vcores – CPU’s required to run reduce task
+</div></div>
+The total avaiable resources from output of 'sinfo -lNe' like below:
+<div dir="ltr" style="color: rgb(0, 0, 0); font-family: sans-serif; font-size: 13px; line-height: 19.049999237060547px"><div class="xml source-xml" style="padding: 1em; border: 1px dashed rgb(47, 111, 171); line-height: 1.1em; font-family: monospace; background-color: rgb(249, 249, 249)">NODELIST&nbsp;&nbsp; NODES PARTITION&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; STATE CPUS&nbsp;&nbsp;&nbsp; S:C:T MEMORY TMP_DISK WEIGHT FEATURES REASON<br/>ham[2-4]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 3&nbsp;&nbsp;&nbsp; debug*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; idle&nbsp;&nbsp; 16&nbsp;&nbsp; 16:1:1&nbsp; 32768&nbsp;&nbsp;&nbsp; 32768&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 1&nbsp;&nbsp; (null) none<br/></div></div>
+As per current HPC resouce, we recommand below M/R Job setting:
+<div dir="ltr" style="color: rgb(0, 0, 0); font-family: sans-serif; font-size: 13px; line-height: 19.049999237060547px"><div class="xml source-xml" style="padding: 1em; border: 1px dashed rgb(47, 111, 171); line-height: 1.1em; font-family: monospace; background-color: rgb(249, 249, 249)">
+mapreduce.map.memory.mb = 2048
+
+mapreduce.map.cpu.vcores = 1
+
+mapreduce.reduce.memory.mb = 2048
+
+mapreduce.reduce.cpu.vcores = 1
+
+'''Note: If reducers are going to handle more data then configure below:'''
+
+mapreduce.map.memory.mb = 2048
+
+mapreduce.map.cpu.vcores = 1
+
+mapreduce.reduce.memory.mb = 4096
+mapreduce.reduce.cpu.vcores = 2<br/></div></div>
+
 
 {| cellpadding="1" cellspacing="1" border="1" width="1023"
 |-
@@ -352,7 +386,104 @@ Description
 
 |-
 | 1<br/>
-| TPC-H benchmark Test (22 cases)<br/>
+| Sleep Benchmark<br/>
+| 
+Test HAM fine-gained resource&nbsp; with request normal resoures
+
+*-Dmapreduce.map.memory.mb=2048
+*-Dmapreduce.map.cpu.vcores=2
+*-Dmapreduce.reduce.memory.mb=4096
+*-Dmapreduce.reduce.cpu.vcores=4
+
+| <br/>
+|-
+| 2<br/>
+| <br/>
+| 
+Test HAM fine-gained resource with requesting 'zero' resoures
+
+*-Dmapreduce.map.memory.mb=0
+*-Dmapreduce.map.cpu.vcores=0
+*-Dmapreduce.reduce.memory.mb=0
+*-Dmapreduce.reduce.cpu.vcores=0
+
+| style="white-space: nowrap" | <br/>
+|-
+| 3<br/>
+| <br/>
+| 
+Test HAM fine-gained resource with requesting maximum avaiable resoures
+
+*-Dmapreduce.map.memory.mb=32768
+*-Dmapreduce.map.cpu.vcores=16
+*-Dmapreduce.reduce.memory.mb=32768
+*-Dmapreduce.reduce.cpu.vcores=16
+
+| <br/>
+|-
+| 4<br/>
+| <br/>
+| 
+Test HAM fine-gained resource with requesting excess avaiable resoures
+
+*-Dmapreduce.map.memory.mb=40960
+*-Dmapreduce.map.cpu.vcores=17
+*-Dmapreduce.reduce.memory.mb=40960
+*-Dmapreduce.reduce.cpu.vcores=17
+
+| <br/>
+|-
+| 5<br/>
+| Terasort Benchmark<br/>
+| 
+Test HAM based on fine-grained resource using 1TB dataset as sort input
+
+*-Dmapreduce.map.memory.mb=2048
+*-Dmapreduce.map.cpu.vcores=1
+*-Dmapreduce.reduce.memory.mb=2048
+*-Dmapreduce.reduce.cpu.vcores=1
+
+| <br/>
+|-
+| 6<br/>
+| Wordcount Benchmark<br/>
+| Test HAM based on fine-grained resource with request normal resoures
+*-Dmapreduce.map.memory.mb=2048
+*-Dmapreduce.map.cpu.vcores=2
+*-Dmapreduce.reduce.memory.mb=4096
+*-Dmapreduce.reduce.cpu.vcores=4
+
+| <br/>
+|-
+| 7<br/>
+| DFSIO Benchmark<br/>
+| Test HAM based on fine-grained resource with request normal resoures
+*-Dmapreduce.map.memory.mb=2048
+*-Dmapreduce.map.cpu.vcores=2
+*-Dmapreduce.reduce.memory.mb=4096
+*-Dmapreduce.reduce.cpu.vcores=4
+
+| <br/>
+|-
+| 8<br/>
+| Distributed Shell YARN Application<br/>
+| <br/>
+| <br/>
+|}
+
+== Hive M/R Integration Test ==
+
+{| cellpadding="1" cellspacing="1" border="1" width="693"
+|-
+! scope="col" style="background-color: rgb(153, 204, 255)" | #<br/>
+! scope="col" style="background-color: rgb(153, 204, 255); width: 150px" | Test Suite<br/>
+! scope="col" style="background-color: rgb(153, 204, 255)" | Test Case<br/>
+! scope="col" style="background-color: rgb(153, 204, 255)" | 
+Description
+
+|-
+| 1<br/>
+| TPC-H Hive benchmark Test (22 cases)<br/>
 | 
 HQL: q1_pricing_summary_report
 
@@ -466,14 +597,136 @@ HQL: q1_pricing_summary_report
 
 == Pig M/R Integration Test ==
 
+{| cellpadding="1" cellspacing="1" border="1" width="694"
+|-
+! scope="col" style="background-color: rgb(153, 204, 255)" | #<br/>
+! scope="col" style="background-color: rgb(153, 204, 255); width: 150px" | Test Suite<br/>
+! scope="col" style="background-color: rgb(153, 204, 255)" | Test Case<br/>
+! scope="col" style="background-color: rgb(153, 204, 255)" | 
+Description
+
+|-
+| 1<br/>
+| TPC-H Pig benchmark Test (22 cases)<br/>
+| 
+Pig Latin: q1_pricing_summary_report
+
+| <br/>
+|-
+| 2<br/>
+| <br/>
+| Pig Latin: q2_minimum_cost_supplier<br/>
+| <br/>
+|-
+| 3<br/>
+| <br/>
+| Pig Latin: q3_shipping_priority<br/>
+| <br/>
+|-
+| 4<br/>
+| <br/>
+| Pig Latin: q4_order_priority<br/>
+| <br/>
+|-
+| 5<br/>
+| <br/>
+| Pig Latin: q5_local_supplier_volume<br/>
+| <br/>
+|-
+| 6<br/>
+| <br/>
+| Pig Latin: q6_forecast_revenue_change<br/>
+| <br/>
+|-
+| 7<br/>
+| <br/>
+| Pig Latin: q7_volume_shipping<br/>
+| <br/>
+|-
+| 8<br/>
+| <br/>
+| Pig Latin: q8_national_market_share<br/>
+| <br/>
+|-
+| 9<br/>
+| <br/>
+| Pig Latin: q9_product_type_profit<br/>
+| <br/>
+|-
+| 10<br/>
+| <br/>
+| Pig Latin: q10_returned_item<br/>
+| <br/>
+|-
+| 11<br/>
+| <br/>
+| Pig Latin: q11_important_stock<br/>
+| <br/>
+|-
+| 12<br/>
+| <br/>
+| Pig Latin: q12_shipping<br/>
+| <br/>
+|-
+| 13<br/>
+| <br/>
+| Pig Latin: q13_customer_distribution<br/>
+| <br/>
+|-
+| 14<br/>
+| <br/>
+| Pig Latin: q14_promotion_effect<br/>
+| <br/>
+|-
+| 15<br/>
+| <br/>
+| Pig Latin: q15_top_supplier<br/>
+| <br/>
+|-
+| 16<br/>
+| <br/>
+| Pig Latin: q16_parts_supplier_relationship<br/>
+| <br/>
+|-
+| 17<br/>
+| <br/>
+| Pig Latin: q17_small_quantity_order_revenue<br/>
+| <br/>
+|-
+| 18<br/>
+| <br/>
+| Pig Latin: q18_large_volume_customer<br/>
+| <br/>
+|-
+| 19<br/>
+| <br/>
+| Pig Latin: q19_discounted_revenue<br/>
+| <br/>
+|-
+| 20<br/>
+| <br/>
+| Pig Latin: q20_potential_part_promotion<br/>
+| <br/>
+|-
+| 21<br/>
+| <br/>
+| Pig Latin: q21_suppliers_who_kept_orders_waiting<br/>
+| <br/>
+|-
+| 22<br/>
+| <br/>
+| Pig Latin: q22_global_sales_opportunity<br/>
+| <br/>
+|}
+
 == HBase M/R integration Test ==
 
 {| cellpadding="1" cellspacing="1" border="1" width="1023"
 |-
-! scope="col" style="background-color: rgb(153, 204, 255);" | #<br/>
-! scope="col" style="background-color: rgb(153, 204, 255); width: 150px;" | Test Suite<br/>
-! scope="col" style="background-color: rgb(153, 204, 255);" | Test Case<br/>
-! scope="col" style="background-color: rgb(153, 204, 255);" | 
+! scope="col" style="background-color: rgb(153, 204, 255)" | #<br/>
+! scope="col" style="background-color: rgb(153, 204, 255); width: 150px" | Test Suite<br/>
+! scope="col" style="background-color: rgb(153, 204, 255)" | Test Case<br/>
+! scope="col" style="background-color: rgb(153, 204, 255)" | 
 Test Result
 
 |-
@@ -529,19 +782,68 @@ HBase Bulk Load Test
 
 = Issue Tracking =
 
+{| cellpadding="1" cellspacing="1" border="1" width="1021"
+|-
+| style="background-color: rgb(153, 204, 255)" | 
+'''&nbsp;ID'''
+
+| style="background-color: rgb(153, 204, 255)" | '''Type'''<br/>
+| style="background-color: rgb(153, 204, 255)" | '''Priority'''
+| style="background-color: rgb(153, 204, 255)" | '''Status'''
+| style="background-color: rgb(153, 204, 255)" | '''Summary'''<br/>
+| style="background-color: rgb(153, 204, 255)" | '''Assignee'''
+| style="background-color: rgb(153, 204, 255)" | '''Reporter'''<br/>
+|-
+| 1<br/>
+| Bug<br/>
+| P1<br/>
+| Open<br/>
+| M/R job throws out&nbsp; 'No map outputs found. At least one is expected' when sleep time is set by 'zero'<br/>
+| Omkar<br/>
+| Zhou Yi<br/>
+|-
+| 2<br/>
+| Bug<br/>
+| P1<br/>
+| Open<br/>
+| Fail to get available CPU/Memory resouces at maximum<br/>
+| Devaraj<br/>
+| Zhou Yi<br/>
+|-
+| 3<br/>
+| Bug<br/>
+| P1<br/>
+| Open<br/>
+| Fail to allocate Memory resource even if there is still available Memory resouce in resource pool<br/>
+| Devaraj<br/>
+| Zhou Yi<br/>
+|-
+| 4<br/>
+| Bug<br/>
+| P1<br/>
+| Open<br/>
+| Throws out 'Checksum Error'/ 'Error while doing final merge'/ 'No map outputs found. At least one is expected!' in Reduce phase when runing '1TB' Terasort benchmark testing<br/>
+| Devaraj<br/>
+| Zhou Yi<br/>
+|}
+
 = Appendix: Test Env Setup Tips =
 
 == Hardware/Software requirement ==
 
-{| cellpadding="1" cellspacing="1" border="1" width="504"
+{| cellpadding="1" cellspacing="1" border="1" width="863"
 |-
 | style="text-align: center; background-color: rgb(153, 204, 255); height: 10px" | '''OS'''<br/>
-| style="text-align: center; background-color: rgb(153, 204, 255); height: 10px" | '''HPC Job Scheduler'''<br/>
-| style="text-align: center; background-color: rgb(153, 204, 255); height: 10px" | '''CDH Package'''<br/>
-| style="text-align: center; background-color: rgb(153, 204, 255); height: 10px" | '''File System'''<br/>
+| style="text-align: center; background-color: rgb(153, 204, 255); height: 10px" | '''Job Scheduler'''<br/>
+| style="text-align: center; background-color: rgb(153, 204, 255); height: 10px" | '''Hadoop'''<br/>
+| style="text-align: center; background-color: rgb(153, 204, 255); height: 10px" | '''HAM'''<br/>
+| style="text-align: center; background-color: rgb(153, 204, 255); height: 10px" | '''Lustre File System'''<br/>
 |-
 | style="text-align: center" | CentOS 6.5(Minimal)<br/>
 | style="text-align: center" | SLRUM 2.5.6<br/>
-| style="text-align: center" | 5.1 GA<br/>
-| style="text-align: center" | &nbsp;Lustre(IEEL 2.0.1)<br/>
+| style="text-align: center" | CDH 5.1 GA<br/>
+| style="text-align: center" | hadoop-hpc-scheduler-2.3.0-cdh5.1.0.jar<br/>
+| style="text-align: center" | 
+&nbsp;IEEL 2.0.1( including hadoop-lustre-plugin-2.3.0.jar)
+
 |}
