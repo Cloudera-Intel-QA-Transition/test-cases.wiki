@@ -117,7 +117,7 @@ Performance test design
 | Performance data collection for data write
 | Xin/YaoYi/Yuyun
 | WW34.3
-| Done
+| In progress
 |-
 | Performance test execution (data read)
 | Performance data collection for data read(random get, scan)
