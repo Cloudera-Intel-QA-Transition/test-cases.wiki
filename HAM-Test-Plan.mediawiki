@@ -1,6 +1,6 @@
 = Introduction =
 
-HAM (HPC Adapter for MapReduce) enables Hadoop to use SLURM&nbsp; scheduler as an alternative to YARN and runs based on Lustre not HDFS.
+HAM (HPC Adapter for MapReduce/YARN) enables Hadoop to use SLURM&nbsp; scheduler as an alternative to YARN and runs based on Lustre not HDFS.
 
 = Feature Supported Scope =
 
@@ -56,6 +56,8 @@ Running HBase M/R Jobs with HAM
 Running Accumulo/HBase daemons in Slurm using Slider
 
 |}
+
+
 
 = High Level Test Plans =
 
@@ -338,12 +340,14 @@ Cancel M/R job when M/R job is in progress
 | <br/>
 |}
 
-== Fine Gained Resource Control Feature Test ==
 
-HPC adapter launches an Application Master process for each MR Job or Yarn application like Yarn does. These below are the resource configurations for Application Master. These can be changed for each application. These resources will be deducted from the available resources in the HPC cluster ( 'sinfo -lNe' command result) when the application master starts runningHPC adapter launches an Application Master process for each MR Job or Yarn application like Yarn does. These below are the resource configurations for Application Master. These can be changed for each application. These resources will be deducted from the available resources in the HPC cluster (sinfo command result) when the application master starts running
 
-<span style="font-family:verdana,geneva,sans-serif">App Master resource settings like in yarn-site.xml</span>:
-<div dir="ltr" style="color: rgb(0, 0, 0); font-family: sans-serif; font-size: 13px; line-height: 19.049999237060547px"><div class="xml source-xml" style="padding: 1em; border: 1px dashed rgb(47, 111, 171); line-height: 1.1em; font-family: monospace; background-color: rgb(249, 249, 249)">&lt;property&gt;<br/>&nbsp;&nbsp;&nbsp; &lt;description&gt;The amount of memory the app master needs.&lt;/description&gt;<br/>&nbsp;&nbsp;&nbsp; &lt;name&gt;'''yarn.application.hpc.am.resource.mb'''&lt;/name&gt;<br/>&nbsp;&nbsp;&nbsp; &lt;value&gt;'''2048'''&lt;/value&gt;<br/>&lt;/property&gt;<br/>&lt;property&gt;<br/>&nbsp;&nbsp;&nbsp; &lt;description&gt;The number of virtual cores the app master needs.&lt;/description&gt;<br/>&nbsp;&nbsp;&nbsp; &lt;name&gt;'''yarn.application.hpc.am.resource.cpu-vcores'''&lt;/name&gt;<br/>&nbsp;&nbsp;&nbsp; &lt;value&gt;'''1'''&lt;/value&gt;<br/>&lt;/property&gt;<br/></div></div>
+== Fine Grained Resource Control Feature Test ==
+
+HPC adapter launches an Application Master process for each MR Job or Yarn application like Yarn does. These below are the resource configurations for Application Master. These can be changed for each application. These resources will be deducted from the available resources in the HPC cluster ( 'sinfo -lNe' command result) when the application master starts running
+
+<span style="font-family:verdana,geneva,sans-serif">yarn-site.xml</span>:
+<div dir="ltr" style="color: rgb(0, 0, 0); font-family: sans-serif; font-size: 13px; line-height: 19.049999237060547px"><div class="xml source-xml" style="padding: 1em; border: 1px dashed rgb(47, 111, 171); line-height: 1.1em; font-family: monospace; background-color: rgb(249, 249, 249)">&lt;property&gt;<br/>&nbsp;&nbsp;&nbsp; &lt;description&gt;The amount of memory the app master needs.&lt;/description&gt;<br/>&nbsp;&nbsp;&nbsp; &lt;name&gt;'''yarn.application.hpc.am.resource.mb'''&lt;/name&gt;<br/>&nbsp;&nbsp;&nbsp; &lt;value&gt;'''2048'''&lt;/value&gt;<br/>&lt;/property&gt;<br/>&lt;property&gt;<br/>&nbsp;&nbsp;&nbsp; &lt;description&gt;The number of virtual cores the app master needs.&lt;/description&gt;<br/>&nbsp;&nbsp;&nbsp; &lt;name&gt;'''yarn.application.hpc.am.resource.cpu-vcores'''&lt;/name&gt;<br/>&nbsp;&nbsp;&nbsp; &lt;value&gt;'''1'''&lt;/value&gt;<br/>&lt;/property&gt;<br/></div><div class="xml source-xml" style="padding: 1em; border: 1px dashed rgb(47, 111, 171); line-height: 1.1em; font-family: monospace; background-color: rgb(249, 249, 249)">&lt;property&gt;<br/>&nbsp;&nbsp;&nbsp; &lt;description&gt;The maximum allocation for every container request at the HPC scheduler,in MBs.&lt;/description&gt;<br/>&nbsp;&nbsp;&nbsp; &lt;name&gt;'''yarn.application.hpc.scheduler.maximum-allocation-mb'''&lt;/name&gt;<br/>&nbsp;&nbsp;&nbsp; &lt;value&gt;'''32768'''&lt;/value&gt;<br/>&lt;/property&gt;<br/><br/>&lt;property&gt;<br/>&nbsp;&nbsp;&nbsp; &lt;description&gt;The maximum allocation for every container request at the HPC scheduler,in terms of virtual CPU cores.&lt;/description&gt;<br/>&nbsp;&nbsp;&nbsp; &lt;name&gt;'''yarn.application.hpc.scheduler.maximum-allocation-vcores'''&lt;/name&gt;<br/>&nbsp;&nbsp;&nbsp; &lt;value&gt;'''16'''&lt;/value&gt;<br/>&lt;/property&gt;<br/><br/></div></div>
 M/R Job settings like below:
 <div dir="ltr" style="color: rgb(0, 0, 0); font-family: sans-serif; font-size: 13px; line-height: 19.049999237060547px"><div class="xml source-xml" style="padding: 1em; border: 1px dashed rgb(47, 111, 171); line-height: 1.1em; font-family: monospace; background-color: rgb(249, 249, 249)">
 mapreduce.map.memory.mb &nbsp;- Memory required to run map task
@@ -388,7 +392,7 @@ Description
 | 1<br/>
 | Sleep Benchmark<br/>
 | 
-Test HAM fine-gained resource&nbsp; with request normal resoures
+Test HAM based on fine-grained resource allocation with request normal resoures
 
 *-Dmapreduce.map.memory.mb=2048
 *-Dmapreduce.map.cpu.vcores=2
@@ -400,7 +404,7 @@ Test HAM fine-gained resource&nbsp; with request normal resoures
 | 2<br/>
 | <br/>
 | 
-Test HAM fine-gained resource with requesting 'zero' resoures
+Test HAM based on fine-grained resource allocation with requesting 'zero' resoures
 
 *-Dmapreduce.map.memory.mb=0
 *-Dmapreduce.map.cpu.vcores=0
@@ -412,7 +416,7 @@ Test HAM fine-gained resource with requesting 'zero' resoures
 | 3<br/>
 | <br/>
 | 
-Test HAM fine-gained resource with requesting maximum avaiable resoures
+Test HAM based on fine-grained resource allocation with requesting maximum avaiable resoures
 
 *-Dmapreduce.map.memory.mb=32768
 *-Dmapreduce.map.cpu.vcores=16
@@ -424,7 +428,7 @@ Test HAM fine-gained resource with requesting maximum avaiable resoures
 | 4<br/>
 | <br/>
 | 
-Test HAM fine-gained resource with requesting excess avaiable resoures
+Test HAM based on fine-grained resource allocation with requesting excess avaiable resoures
 
 *-Dmapreduce.map.memory.mb=40960
 *-Dmapreduce.map.cpu.vcores=17
@@ -436,7 +440,7 @@ Test HAM fine-gained resource with requesting excess avaiable resoures
 | 5<br/>
 | Terasort Benchmark<br/>
 | 
-Test HAM based on fine-grained resource using 1TB dataset as sort input
+Test HAM based on fine-grained resource allocation using 1TB dataset as sort input
 
 *-Dmapreduce.map.memory.mb=2048
 *-Dmapreduce.map.cpu.vcores=1
@@ -447,27 +451,58 @@ Test HAM based on fine-grained resource using 1TB dataset as sort input
 |-
 | 6<br/>
 | Wordcount Benchmark<br/>
-| Test HAM based on fine-grained resource with request normal resoures
+| Test HAM based on fine-grained resource allocation with request normal resoures
 *-Dmapreduce.map.memory.mb=2048
-*-Dmapreduce.map.cpu.vcores=2
-*-Dmapreduce.reduce.memory.mb=4096
-*-Dmapreduce.reduce.cpu.vcores=4
+*-Dmapreduce.map.cpu.vcores=1
+*-Dmapreduce.reduce.memory.mb=2048
+*-Dmapreduce.reduce.cpu.vcores=1
 
 | <br/>
 |-
 | 7<br/>
 | DFSIO Benchmark<br/>
-| Test HAM based on fine-grained resource with request normal resoures
+| Test HAM based on fine-grained resource allocation with request normal resoures
 *-Dmapreduce.map.memory.mb=2048
-*-Dmapreduce.map.cpu.vcores=2
-*-Dmapreduce.reduce.memory.mb=4096
-*-Dmapreduce.reduce.cpu.vcores=4
+*-Dmapreduce.map.cpu.vcores=1
+*-Dmapreduce.reduce.memory.mb=2048
+*-Dmapreduce.reduce.cpu.vcores=1
 
 | <br/>
 |-
 | 8<br/>
-| Distributed Shell YARN Application<br/>
+| Distributed-Shell YARN Application<br/>
+| 
+Test HAM YARN application based on fine-grained resource allocation
+
+-shell_command hostname -num_containers 12 -container_memory 8192 -container_vcores 8
+
 | <br/>
+|-
+| 9<br/>
+| <br/>
+| 
+Test HAM YARN application based on fine-grained resource with requesting maximum avaiable resoures
+
+-shell_command hostname -num_containers 12 -container_memory 32768 -container_vcores 16
+
+| <br/>
+|-
+| 10<br/>
+| <br/>
+| 
+Test HAM YARN application based on fine-grained resource with requesting excess avaiable resoures
+
+-shell_command hostname -num_containers 12 -container_memory 327680 -container_vcores 18
+
+| <br/>
+|-
+| 11<br/>
+| M/R and Distributedshell YARN application mixed workload<br/>
+| 
+Test HAM M/R job and DistributedShell YARN appliaction mixed workload based on fine-grained resource
+
+Lanuch 400 M/R Jobs and 2000 DistributedShell tasks
+
 | <br/>
 |}
 
@@ -780,6 +815,8 @@ HBase Bulk Load Test
 | -
 |}
 
+
+
 = Issue Tracking =
 
 {| cellpadding="1" cellspacing="1" border="1" width="1021"
@@ -805,7 +842,7 @@ HBase Bulk Load Test
 | 2<br/>
 | Bug<br/>
 | P1<br/>
-| Open<br/>
+| Fixed<br/>
 | Fail to get available CPU/Memory resouces at maximum<br/>
 | Devaraj<br/>
 | Zhou Yi<br/>
@@ -813,7 +850,7 @@ HBase Bulk Load Test
 | 3<br/>
 | Bug<br/>
 | P1<br/>
-| Open<br/>
+| Fixed<br/>
 | Fail to allocate Memory resource even if there is still available Memory resouce in resource pool<br/>
 | Devaraj<br/>
 | Zhou Yi<br/>
@@ -823,11 +860,78 @@ HBase Bulk Load Test
 | P1<br/>
 | Open<br/>
 | Throws out 'Checksum Error'/ 'Error while doing final merge'/ 'No map outputs found. At least one is expected!' in Reduce phase when runing '1TB' Terasort benchmark testing<br/>
+| Omkar<br/>
+| Zhou Yi<br/>
+|-
+| 5<br/>
+| Bug<br/>
+| P1<br/>
+| Fixed<br/>
+| Client gets stuck when run DistributedShell YARN aplication<br/>
 | Devaraj<br/>
 | Zhou Yi<br/>
+|-
+| 6<br/>
+| Bug<br/>
+| P1<br/>
+| Open<br/>
+| When requested CPU allocation excess allowed maximum allocation,M/R job get stuck<br/>
+| Devaraj<br/>
+| Zhou Yi<br/>
+|-
+| <br/>
+| <br/>
+| <br/>
+| <br/>
+| <br/>
+| <br/>
+| <br/>
 |}
 
-= Appendix: Test Env Setup Tips =
+
+
+= HAM Jar Update History Log =
+
+{| cellpadding="1" cellspacing="1" border="1" width="863"
+|-
+| style="text-align: center; background-color: rgb(153, 204, 255); height: 10px" | '''Date'''<br/>
+| style="text-align: center; background-color: rgb(153, 204, 255); height: 10px" | '''Status'''<br/>
+| style="text-align: center; background-color: rgb(153, 204, 255); height: 10px" | '''Comment'''<br/>
+|-
+| style="text-align: center" | 2014-08-11<br/>
+| style="text-align: center" | Initial<br/>
+| style="text-align: center" | HAM Jar First Release<br/>
+|-
+| style="text-align: center" | 2014-08-20<br/>
+| style="text-align: center" | Updated<br/>
+| style="text-align: center" | Fixed issues<br/>
+|}
+
+
+
+= Appendix I: How to check fine-grained resource allocation from HAM POV =
+
+We take YARN Distributeshell as example and assuming that App Master resource pre-allocation and allowed miximum resource allocation in yarn-site.xml like above setting.
+
+3 Nodes, each node take 16 CPUs and 32GB Memory
+
+1)&nbsp; Run test case
+
+yarn org.apache.hadoop.yarn.applications.distributedshell.Client -jar /usr/lib/hadoop-yarn/hadoop-yarn-applications-distributedshell-2.3.0-cdh5.1.0.jar -shell_command '''sleep''' -shell_args '''70''' -num_containers '''12''' -container_memory '''8192''' -container_vcores '''8'''
+
+2) From outout of 'squeue', we can get AppMaster slurm job ID(eg, 332115 )<br/>&nbsp; JOBID PARTITION&nbsp;&nbsp;&nbsp;&nbsp; NAME&nbsp;&nbsp;&nbsp;&nbsp; USER&nbsp; ST&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; TIME&nbsp; NODES NODELIST(REASON)<br/>&nbsp;332121&nbsp;&nbsp;&nbsp;&nbsp; debug YarnTask&nbsp;&nbsp;&nbsp;&nbsp; root&nbsp; PD&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0:00&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 1 (Resources)<br/>&nbsp;332122&nbsp;&nbsp;&nbsp;&nbsp; debug YarnTask&nbsp;&nbsp;&nbsp;&nbsp; root&nbsp; PD&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0:00&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 1 (Priority)<br/>&nbsp;332123&nbsp;&nbsp;&nbsp;&nbsp; debug YarnTask&nbsp;&nbsp;&nbsp;&nbsp; root&nbsp; PD&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0:00&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 1 (Priority)<br/>&nbsp;332124&nbsp;&nbsp;&nbsp;&nbsp; debug YarnTask&nbsp;&nbsp;&nbsp;&nbsp; root&nbsp; PD&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0:00&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 1 (Priority)<br/>&nbsp;332125&nbsp;&nbsp;&nbsp;&nbsp; debug YarnTask&nbsp;&nbsp;&nbsp;&nbsp; root&nbsp; PD&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0:00&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 1 (Priority)<br/>&nbsp;332126&nbsp;&nbsp;&nbsp;&nbsp; debug YarnTask&nbsp;&nbsp;&nbsp;&nbsp; root&nbsp; PD&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0:00&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 1 (Priority)<br/>&nbsp;332127&nbsp;&nbsp;&nbsp;&nbsp; debug YarnTask&nbsp;&nbsp;&nbsp;&nbsp; root&nbsp; PD&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0:00&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 1 (Priority)<br/>&nbsp;332115&nbsp;&nbsp;&nbsp;&nbsp; debug YarnMast&nbsp;&nbsp;&nbsp;&nbsp; root&nbsp;&nbsp; R&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0:14&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 1 ham2<br/>&nbsp;332116&nbsp;&nbsp;&nbsp;&nbsp; debug YarnTask&nbsp;&nbsp;&nbsp;&nbsp; root&nbsp;&nbsp; R&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0:03&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 1 ham2<br/>&nbsp;332117&nbsp;&nbsp;&nbsp;&nbsp; debug YarnTask&nbsp;&nbsp;&nbsp;&nbsp; root&nbsp;&nbsp; R&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0:03&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 1 ham3<br/>&nbsp;332118&nbsp;&nbsp;&nbsp;&nbsp; debug YarnTask&nbsp;&nbsp;&nbsp;&nbsp; root&nbsp;&nbsp; R&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0:03&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 1 ham3<br/>&nbsp;332119&nbsp;&nbsp;&nbsp;&nbsp; debug YarnTask&nbsp;&nbsp;&nbsp;&nbsp; root&nbsp;&nbsp; R&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0:03&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 1 ham4<br/>&nbsp;332120&nbsp;&nbsp;&nbsp;&nbsp; debug YarnTask&nbsp;&nbsp;&nbsp;&nbsp; root&nbsp;&nbsp; R&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0:03&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 1 ham4
+
+3) We can 'scontrol show job 332115'&nbsp; to show AppMaster running in a container with 1 CPUs and 2GB memory allocation resources as same as configured in yarn-site.xml<br/>JobId=332115 '''Name=YarnMaster'''<br/>&nbsp;&nbsp; UserId=root(0) GroupId=root(0)<br/>&nbsp;&nbsp; Priority=4294580689 Account=(null) QOS=(null)<br/>&nbsp;&nbsp; JobState=RUNNING Reason=None Dependency=(null)<br/>&nbsp;&nbsp; Requeue=1 Restarts=0 BatchFlag=1 ExitCode=0:0<br/>&nbsp;&nbsp; RunTime=00:01:27 TimeLimit=UNLIMITED TimeMin=N/A<br/>&nbsp;&nbsp; SubmitTime=2014-08-20T12:07:54 EligibleTime=2014-08-20T12:07:54<br/>&nbsp;&nbsp; StartTime=2014-08-20T12:07:54 EndTime=Unknown<br/>&nbsp;&nbsp; PreemptTime=None SuspendTime=None SecsPreSuspend=0<br/>&nbsp;&nbsp; Partition=debug AllocNode:Sid=ham3:77646<br/>&nbsp;&nbsp; ReqNodeList=(null) ExcNodeList=(null)<br/>&nbsp;&nbsp; NodeList=ham2<br/>&nbsp;&nbsp; BatchHost=ham2<br/>&nbsp;&nbsp; NumNodes=1 '''NumCPUs=1''' CPUs/Task=1 ReqS:C:T=*:*:*<br/>&nbsp;&nbsp; MinCPUsNode=1 '''MinMemoryNode=2G''' MinTmpDiskNode=0<br/>&nbsp;&nbsp; Features=(null) Gres=(null) Reservation=(null)<br/>&nbsp;&nbsp; Shared=OK Contiguous=0 Licenses=(null) Network=(null)<br/>&nbsp;&nbsp; Command=(null)<br/>&nbsp;&nbsp; WorkDir=/home/hamhpc/dirs/work<br/>&nbsp;&nbsp; Comment=running:ham2/192.168.10.28:-1
+
+4)&nbsp; Also can 'scontrol show job 332117' to show task running in a container with 8 CPUs and 8GB memory allocation resources<br/>JobId=332117 '''Name=YarnTask-332115'''<br/>&nbsp;&nbsp; UserId=root(0) GroupId=root(0)<br/>&nbsp;&nbsp; Priority=4294580687 Account=(null) QOS=(null)<br/>&nbsp;&nbsp; JobState=COMPLETED Reason=None Dependency=(null)<br/>&nbsp;&nbsp; Requeue=1 Restarts=0 BatchFlag=1 ExitCode=0:0<br/>&nbsp;&nbsp; RunTime=00:01:10 TimeLimit=UNLIMITED TimeMin=N/A<br/>&nbsp;&nbsp; SubmitTime=2014-08-20T12:08:05 EligibleTime=2014-08-20T12:08:05<br/>&nbsp;&nbsp; StartTime=2014-08-20T12:08:05 EndTime=2014-08-20T12:09:15<br/>&nbsp;&nbsp; PreemptTime=None SuspendTime=None SecsPreSuspend=0<br/>&nbsp;&nbsp; Partition=debug AllocNode:Sid=ham2:2925<br/>&nbsp;&nbsp; ReqNodeList=(null) ExcNodeList=(null)<br/>&nbsp;&nbsp; NodeList=ham3<br/>&nbsp;&nbsp; BatchHost=ham3<br/>&nbsp;&nbsp; NumNodes=1 '''NumCPUs=8''' CPUs/Task=8 ReqS:C:T=*:*:*<br/>&nbsp;&nbsp; MinCPUsNode=8'''MinMemoryNode=8G''' MinTmpDiskNode=0<br/>&nbsp;&nbsp; Features=(null) Gres=(null) Reservation=(null)<br/>&nbsp;&nbsp; Shared=OK Contiguous=0 Licenses=(null) Network=(null)<br/>&nbsp;&nbsp; Command=(null)<br/>&nbsp;&nbsp; WorkDir=/home/hamhpc/dirs/work<br/>&nbsp;&nbsp; Comment=assigned
+
+5) From requested resource allocation, we can observe resource allocation for each container in parallel across nodes<br/>[root@ham2 application_1234567890_332115]# ll<br/>total 12<br/><span style="color:#ff0000">drwxr-xr-x 2 root root 4096 Aug 20 12:08 container_1234567890_332115_01_000001 (AppMaster, CPU=1, MEM=2GB)<br/>drwxr-xr-x 2 root root 4096 Aug 20 12:08 container_1234567890_332115_01_000002 (Task, <span style="color:#ff0000">CPU=1, MEM=2GB</span>)</span><br/><span style="color:#0000ff">drwxr-xr-x 2 root root 4096 Aug 20 12:09 container_1234567890_332115_01_000010</span>
+
+[root@ham3 application_1234567890_332115]# ll<br/>total 16<br/><span style="color:#ff0000">drwxr-xr-x 2 root root 4096 Aug 20 12:08 container_1234567890_332115_01_000003 (Task<span style="color:#ff0000">, CPU=8, MEM=8GB</span>)<br/>drwxr-xr-x 2 root root 4096 Aug 20 12:08 container_1234567890_332115_01_000004 </span><span style="color:#ff0000">(Task, <span style="color:#ff0000">CPU=8, MEM=8GB</span>)</span><br/><span style="color:#0000ff">drwxr-xr-x 2 root root 4096 Aug 20 12:09 container_1234567890_332115_01_000009<br/>drwxr-xr-x 2 root root 4096 Aug 20 12:09 container_1234567890_332115_01_000011</span>
+
+[root@ham4 application_1234567890_332115]# ll<br/>total 24<br/><span style="color:#ff0000">drwxr-xr-x 2 root root 4096 Aug 20 12:08 container_1234567890_332115_01_000005 <span style="color:#ff0000">(Task, <span style="color:#ff0000">CPU=8, MEM=8GB</span>)</span><br/>drwxr-xr-x 2 root root 4096 Aug 20 12:08 container_1234567890_332115_01_000006</span> <span style="color:#ff0000">(Task, <span style="color:#ff0000">CPU=8, MEM=8GB</span>)</span><br/><span style="color:#0000ff">drwxr-xr-x 2 root root 4096 Aug 20 12:09 container_1234567890_332115_01_000007<br/>drwxr-xr-x 2 root root 4096 Aug 20 12:09 container_1234567890_332115_01_000008</span><br/>drwxr-xr-x 2 root root 4096 Aug 20 12:10 container_1234567890_332115_01_000012<br/>drwxr-xr-x 2 root root 4096 Aug 20 12:10 container_1234567890_332115_01_000013
+
+= Appendix II: Test Env Setup Tips =
 
 == Hardware/Software requirement ==
 
