@@ -93,41 +93,41 @@ Performance test design
 | Develop standalone test tool to construct a HTable for MOB data insert, according to performance test requirement
 | Xin/Yi/Yuyun
 | WW34.2
-| In progress
+| Done
 |-
 | Performance test driver/case dev 1 (data insert)
 | Develop soak plugin for MOB data write (for data insert case)
 | YaoYi
 | WW34.2
-| In progress
+| Done
 |-
 | Performance test driver/case dev 2(random get)
 | Develop soak plugin for MOB data read (for data random get case)
 | Xin
 | WW34.2
-| In progress
+| Done
 |-
 | Performance test driver/case dev 3(Table scan)
 | Develop soak plugin for MOB data read (for table scan case)
 | Yuyun
 | WW34.2
-| In progress
+| Done
 |-
 | Performance test execution (data write)
 | Performance data collection for data write
 | Xin/YaoYi/Yuyun
 | WW34.3
-| Not start
+| Done
 |-
 | Performance test execution (data read)
 | Performance data collection for data read(random get, scan)
 | Xin/YaoYi/Yuyun
 | WW34.4
-| Not start
+| In progress
 |-
 | Performance test implmentation + execution + report
 | Performance test driver/case development, test execution, test report generation.
 | Xin/YaoYi/Yuyun
 | WW34.5
-| Not start
+| In progress
 |}
