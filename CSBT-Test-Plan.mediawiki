@@ -18,10 +18,10 @@ Currently our testing is based on OpenSource version (Bigtop-0.8.0, Apache HBase
 
 *Test driver/case development have been completed.
 *Formal VM test env in PRC lab has also been setup yet.
-*Test execution is in progress and almost finished (except CSBT HBase Shell testing due to new design change, no impact to other parts).
-*Totally 8 issues are reported and 4 is still open.
+*Test execution have been completed.
+*Totally 10 issues are reported and 9 are fixed and verified.
 
-Next we can do CDH package testing based on a stable version's package. A new test env setup is needed. And test driver/case also need to be updated.
+Test driver/case for CSBT_CDH has been updated. Basic test env based on CDH packager is ready, and testing is in progress.
 <div><br/></div>
 {| style="width: 1000px" border="1" cellpadding="1" cellspacing="1" width="857"
 |-
