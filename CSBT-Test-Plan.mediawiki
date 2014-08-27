@@ -121,7 +121,7 @@ Port MapReduce over HBase example cases into current test driver. Add more test 
 *MapReduce Over HBase API cases.
 
 | WW31.1<br/>
-| 90%(need further bug verify.)<br/>
+| 100%<br/>
 |-
 ! scope="row" | <br/>
 | CSBT API Test 2 (SNAPPY compression)<br/>
@@ -133,7 +133,7 @@ Port MapReduce over HBase example cases into current test driver. Add more test 
 *MapReduce Over HBase API cases.
 
 | WW31.2<br/>
-| 90%(need further bug verify.)<br/>
+| 100%<br/>
 |-
 ! scope="row" | <br/>
 | CSBT HBase Shell Test<br/>
@@ -143,7 +143,7 @@ Port MapReduce over HBase example cases into current test driver. Add more test 
 Validate the CSBT basic functionality via HBase Shell
 
 | WW31.3<br/>
-| 90% (Need further bug verify)<br/>
+| 100%<br/>
 |-
 ! scope="row" | <br/>
 | Zookeeper HA Test<br/>
