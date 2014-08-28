@@ -1,10 +1,10 @@
 = Introduction =
 
-HAM (HPC Adapter for MapReduce/YARN) enables Hadoop to use SLURM&nbsp; scheduler as an alternative to YARN and runs based on Lustre not HDFS.
+Apache Hadoop is architected for storage and large scale processing of data-sets on clusters of commodity hardware. Hadoop daemons should be up and running if users want to get any service from Hadoop. If users want to run Mapreduce (M/R) Jobs/Yarn applications then they should have running Job Tracker (in Hadoop1) or Resource Manager (in Hadoop 2). Apache Hadoop doesn’t provide support to run M/R Jobs and Yarn applications in existing HPC Job scheduling frameworks like Slurm, Moab, etc. HPC Adapter for Mapreduce/YARN (HAM) will allow running M/R Jobs and YARN applications in HPC scheduler (Slurm) without having Hadoop daemons up and running in the cluster. HAM (HPC Adapter for MapReduce/YARN) enables Hadoop to use SLURM&nbsp; scheduler as an alternative to YARN and runs based on Lustre not HDFS.
 
 = Feature Supported Scope =
 
-{| style="width: 800px" cellpadding="1" cellspacing="1" border="1"
+{| style="width: 800px" border="1" cellpadding="1" cellspacing="1"
 |-
 ! style="background-color: rgb(153, 204, 255)" scope="col" | Feature
 ! style="background-color: rgb(153, 204, 255)" scope="col" | Description
@@ -63,13 +63,15 @@ Running Accumulo/HBase daemons in Slurm using Slider
 
 == Integration Test ==
 
-{| style="width: 800px" cellpadding="1" cellspacing="1" border="1"
+{| style="width: 800px" border="1" cellpadding="1" cellspacing="1"
 |-
 ! scope="col" style="background-color: rgb(153, 204, 255)" | Test Category
 ! scope="col" style="background-color: rgb(153, 204, 255)" | Test Group
 ! scope="col" style="background-color: rgb(153, 204, 255)" | Test Suite<br/>
 ! scope="col" style="background-color: rgb(153, 204, 255)" | Comments
 ! scope="col" style="background-color: rgb(153, 204, 255)" | QA ETA
+! scope="col" style="background-color: rgb(153, 204, 255)" | Planed Finish Date
+! scope="col" style="background-color: rgb(153, 204, 255)" | Test Status
 |-
 | rowspan="3" colspan="1" | Yarn/MapReduce Integration Test<br/>
 | YARN/MapReduce Benchmark Test<br/>
@@ -82,6 +84,8 @@ Running Accumulo/HBase daemons in Slurm using Slider
 | 
 1 week
 
+| WW33.5
+| Finished. No new issue found.
 |-
 | Job Submission Test via SLURM system
 | 
@@ -95,6 +99,8 @@ Running Accumulo/HBase daemons in Slurm using Slider
 
 | N/A<br/>
 | 1 week
+| WW34.5
+| Finished. No new issue found.
 |-
 | Fine grained resource control Feature Test<br/>
 | 
@@ -104,6 +110,14 @@ Running Accumulo/HBase daemons in Slurm using Slider
 <div>Running Yarn Applications by specifying different memory & CPU's for Application Master and child containers</div>
 | Only '''CR_CPU_MEMORY '''mode is supported by HAM here, because YARN only support this too
 | 1 week<br/>
+| WW35.5
+| 
+1st round testing finished.
+
+6 P1 issues were reported(3 fixed/verified).
+
+Working with Devaraj/Omkar to analyze the left issues.
+
 |-
 | rowspan="3" colspan="1" | Hive/Pig/HBase M/R Integration Test<br/>
 | 
@@ -115,6 +129,8 @@ Hive M/R Integration Test
 
 | Test env configuration effort &nbsp;-- &nbsp;Need to '''integrate Hive with Lustre + HAM'''
 | 1 week
+| WW36.5
+| Not started
 |-
 | Pig M/R Integration Test<br/>
 | 
@@ -123,6 +139,8 @@ Hive M/R Integration Test
 
 | Test env configuration effort &nbsp;-- &nbsp;Need to '''integrate Pig with Lustre + HAM'''
 | 1 week
+| WW37.5
+| Not started
 |-
 | HBase M/R Integration Test<br/>
 | 
@@ -132,6 +150,8 @@ Hive M/R Integration Test
 
 | Test env configuration effort &nbsp;-- &nbsp;Need to '''integrate HBase with Lustre + HAM'''
 | 1 week
+| WW38.5
+| Not started
 |-
 | rowspan="2" colspan="1" | <div>YARN Based Project Special Test&nbsp;</div><div><span style="background-color:#ffff00">NOTE: we will NOT include it if there is only 12 weeks’ time buffer from now (till WW42.5)</span></div><br/>
 | <div>Apache Tez Integration Test<br/></div><div><br/></div>
@@ -141,6 +161,8 @@ Hive M/R Integration Test
 
 | Test env configuration effort&nbsp; --&nbsp; CDH package doesn’t include Tez. So need effort to integrate Tez with CDH package
 | 2 weeks
+| N/A
+| N/A
 |-
 | Slider Integration Test
 | <div>Slider Integration Smoke Test:</div>
@@ -149,11 +171,13 @@ Hive M/R Integration Test
 
 | Test env configuration effort&nbsp; --&nbsp; CDH package doesn’t include Slider and Accumulo. So need effort to integrate them with CDH package
 | 2 weeks
+| N/A
+| N/A
 |}
 
 == Performance Test ==
 
-{| style="width: 800px" cellpadding="1" cellspacing="1" border="1"
+{| style="width: 800px" border="1" cellpadding="1" cellspacing="1"
 |-
 ! scope="col" style="background-color: rgb(153, 204, 255)" | Test Category
 ! scope="col" style="background-color: rgb(153, 204, 255)" | Test Suite
@@ -176,7 +200,7 @@ Test driver & case development – Depends on the benchmark provided by IEEL tea
 
 == Scale Test ==
 
-{| style="width: 800px" cellpadding="1" cellspacing="1" border="1"
+{| style="width: 800px" border="1" cellpadding="1" cellspacing="1"
 |-
 ! scope="col" style="background-color: rgb(153, 204, 255)" | Test Category<br/>
 ! scope="col" style="background-color: rgb(153, 204, 255)" | Test Suite
@@ -203,10 +227,10 @@ Test driver & case development – Depends on the benchmark provided by IEEL tea
 
 == YARN/MapReduce Benchmark Test ==
 
-{| cellpadding="1" cellspacing="1" border="1" width="1023"
+{| border="1" cellpadding="1" cellspacing="1" width="1023"
 |-
 ! scope="col" style="background-color: rgb(153, 204, 255)" | #<br/>
-! scope="col" style="background-color: rgb(153, 204, 255); width: 150px" | Test Suite<br/>
+! scope="col" style="background-color: rgb(153, 204, 255);  width: 150px" | Test Suite<br/>
 ! scope="col" style="background-color: rgb(153, 204, 255)" | Test Case<br/>
 ! scope="col" style="background-color: rgb(153, 204, 255)" | 
 Description
@@ -274,10 +298,10 @@ Test HAM 1TB dataset integrated with SLURM + Lustre for Hadoop cluster
 
 == Job Submission Test via SLURM system ==
 
-{| cellpadding="1" cellspacing="1" border="1" width="1023"
+{| border="1" cellpadding="1" cellspacing="1" width="1023"
 |-
 ! scope="col" style="background-color: rgb(153, 204, 255)" | #<br/>
-! scope="col" style="background-color: rgb(153, 204, 255); width: 150px" | Test Suite<br/>
+! scope="col" style="background-color: rgb(153, 204, 255);  width: 150px" | Test Suite<br/>
 ! scope="col" style="background-color: rgb(153, 204, 255)" | Test Case<br/>
 ! scope="col" style="background-color: rgb(153, 204, 255)" | 
 Description
@@ -346,10 +370,10 @@ Cancel M/R job when M/R job is in progress
 
 HPC adapter launches an Application Master process for each MR Job or Yarn application like Yarn does. These below are the resource configurations for Application Master. These can be changed for each application. These resources will be deducted from the available resources in the HPC cluster ( 'sinfo -lNe' command result) when the application master starts running
 
-<span style="font-family:verdana,geneva,sans-serif">yarn-site.xml</span>:
-<div dir="ltr" style="color: rgb(0, 0, 0); font-family: sans-serif; font-size: 13px; line-height: 19.049999237060547px"><div class="xml source-xml" style="padding: 1em; border: 1px dashed rgb(47, 111, 171); line-height: 1.1em; font-family: monospace; background-color: rgb(249, 249, 249)">&lt;property&gt;<br/>&nbsp;&nbsp;&nbsp; &lt;description&gt;The amount of memory the app master needs.&lt;/description&gt;<br/>&nbsp;&nbsp;&nbsp; &lt;name&gt;'''yarn.application.hpc.am.resource.mb'''&lt;/name&gt;<br/>&nbsp;&nbsp;&nbsp; &lt;value&gt;'''2048'''&lt;/value&gt;<br/>&lt;/property&gt;<br/>&lt;property&gt;<br/>&nbsp;&nbsp;&nbsp; &lt;description&gt;The number of virtual cores the app master needs.&lt;/description&gt;<br/>&nbsp;&nbsp;&nbsp; &lt;name&gt;'''yarn.application.hpc.am.resource.cpu-vcores'''&lt;/name&gt;<br/>&nbsp;&nbsp;&nbsp; &lt;value&gt;'''1'''&lt;/value&gt;<br/>&lt;/property&gt;<br/></div><div class="xml source-xml" style="padding: 1em; border: 1px dashed rgb(47, 111, 171); line-height: 1.1em; font-family: monospace; background-color: rgb(249, 249, 249)">&lt;property&gt;<br/>&nbsp;&nbsp;&nbsp; &lt;description&gt;The maximum allocation for every container request at the HPC scheduler,in MBs.&lt;/description&gt;<br/>&nbsp;&nbsp;&nbsp; &lt;name&gt;'''yarn.application.hpc.scheduler.maximum-allocation-mb'''&lt;/name&gt;<br/>&nbsp;&nbsp;&nbsp; &lt;value&gt;'''32768'''&lt;/value&gt;<br/>&lt;/property&gt;<br/><br/>&lt;property&gt;<br/>&nbsp;&nbsp;&nbsp; &lt;description&gt;The maximum allocation for every container request at the HPC scheduler,in terms of virtual CPU cores.&lt;/description&gt;<br/>&nbsp;&nbsp;&nbsp; &lt;name&gt;'''yarn.application.hpc.scheduler.maximum-allocation-vcores'''&lt;/name&gt;<br/>&nbsp;&nbsp;&nbsp; &lt;value&gt;'''16'''&lt;/value&gt;<br/>&lt;/property&gt;<br/><br/></div></div>
-M/R Job settings like below:
-<div dir="ltr" style="color: rgb(0, 0, 0); font-family: sans-serif; font-size: 13px; line-height: 19.049999237060547px"><div class="xml source-xml" style="padding: 1em; border: 1px dashed rgb(47, 111, 171); line-height: 1.1em; font-family: monospace; background-color: rgb(249, 249, 249)">
+<span style="font-family:verdana,geneva,sans-serif">For example, yarn-site.xml</span>:
+<div dir="ltr" style="color: rgb(0, 0, 0);  font-family: sans-serif;  font-size: 13px;  line-height: 19.049999237060547px"><div class="xml source-xml" style="padding: 1em;  border: 1px dashed rgb(47, 111, 171);  line-height: 1.1em;  font-family: monospace;  background-color: rgb(249, 249, 249)">&lt;property&gt;<br/>&nbsp;&nbsp;&nbsp; &lt;description&gt;The amount of memory the app master needs.&lt;/description&gt;<br/>&nbsp;&nbsp;&nbsp; &lt;name&gt;'''yarn.application.hpc.am.resource.mb'''&lt;/name&gt;<br/>&nbsp;&nbsp;&nbsp; &lt;value&gt;'''2048'''&lt;/value&gt;<br/>&lt;/property&gt;<br/>&lt;property&gt;<br/>&nbsp;&nbsp;&nbsp; &lt;description&gt;The number of virtual cores the app master needs.&lt;/description&gt;<br/>&nbsp;&nbsp;&nbsp; &lt;name&gt;'''yarn.application.hpc.am.resource.cpu-vcores'''&lt;/name&gt;<br/>&nbsp;&nbsp;&nbsp; &lt;value&gt;'''1'''&lt;/value&gt;<br/>&lt;/property&gt;<br/></div><div class="xml source-xml" style="padding: 1em;  border: 1px dashed rgb(47, 111, 171);  line-height: 1.1em;  font-family: monospace;  background-color: rgb(249, 249, 249)">&lt;property&gt;<br/>&nbsp;&nbsp;&nbsp; &lt;description&gt;The maximum allocation for every container request at the HPC scheduler,in MBs.&lt;/description&gt;<br/>&nbsp;&nbsp;&nbsp; &lt;name&gt;'''yarn.application.hpc.scheduler.maximum-allocation-mb'''&lt;/name&gt;<br/>&nbsp;&nbsp;&nbsp; &lt;value&gt;'''32768'''&lt;/value&gt;<br/>&lt;/property&gt;<br/><br/>&lt;property&gt;<br/>&nbsp;&nbsp;&nbsp; &lt;description&gt;The maximum allocation for every container request at the HPC scheduler,in terms of virtual CPU cores.&lt;/description&gt;<br/>&nbsp;&nbsp;&nbsp; &lt;name&gt;'''yarn.application.hpc.scheduler.maximum-allocation-vcores'''&lt;/name&gt;<br/>&nbsp;&nbsp;&nbsp; &lt;value&gt;'''16'''&lt;/value&gt;<br/>&lt;/property&gt;<br/><br/></div></div>
+M/R Job settings:
+<div dir="ltr" style="color: rgb(0, 0, 0);  font-family: sans-serif;  font-size: 13px;  line-height: 19.049999237060547px"><div class="xml source-xml" style="padding: 1em;  border: 1px dashed rgb(47, 111, 171);  line-height: 1.1em;  font-family: monospace;  background-color: rgb(249, 249, 249)">
 mapreduce.map.memory.mb &nbsp;- Memory required to run map task
 
 mapreduce.map.cpu.vcores – CPU’s required to run map task
@@ -358,10 +382,10 @@ mapreduce.reduce.memory.mb – Memory required to run reduce task
 
 mapreduce.reduce.cpu.vcores – CPU’s required to run reduce task
 </div></div>
-The total avaiable resources from output of 'sinfo -lNe' like below:
-<div dir="ltr" style="color: rgb(0, 0, 0); font-family: sans-serif; font-size: 13px; line-height: 19.049999237060547px"><div class="xml source-xml" style="padding: 1em; border: 1px dashed rgb(47, 111, 171); line-height: 1.1em; font-family: monospace; background-color: rgb(249, 249, 249)">NODELIST&nbsp;&nbsp; NODES PARTITION&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; STATE CPUS&nbsp;&nbsp;&nbsp; S:C:T MEMORY TMP_DISK WEIGHT FEATURES REASON<br/>ham[2-4]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 3&nbsp;&nbsp;&nbsp; debug*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; idle&nbsp;&nbsp; 16&nbsp;&nbsp; 16:1:1&nbsp; 32768&nbsp;&nbsp;&nbsp; 32768&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 1&nbsp;&nbsp; (null) none<br/></div></div>
-As per current HPC resouce, we recommand below M/R Job setting:
-<div dir="ltr" style="color: rgb(0, 0, 0); font-family: sans-serif; font-size: 13px; line-height: 19.049999237060547px"><div class="xml source-xml" style="padding: 1em; border: 1px dashed rgb(47, 111, 171); line-height: 1.1em; font-family: monospace; background-color: rgb(249, 249, 249)">
+The total avaiable resources from output of 'sinfo -lNe' like below example:
+<div dir="ltr" style="color: rgb(0, 0, 0);  font-family: sans-serif;  font-size: 13px;  line-height: 19.049999237060547px"><div class="xml source-xml" style="padding: 1em;  border: 1px dashed rgb(47, 111, 171);  line-height: 1.1em;  font-family: monospace;  background-color: rgb(249, 249, 249)">NODELIST&nbsp;&nbsp; NODES PARTITION&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; STATE CPUS&nbsp;&nbsp;&nbsp; S:C:T MEMORY TMP_DISK WEIGHT FEATURES REASON<br/>ham[2-4]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 3&nbsp;&nbsp;&nbsp; debug*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; idle&nbsp;&nbsp; 16&nbsp;&nbsp; 16:1:1&nbsp; 32768&nbsp;&nbsp;&nbsp; 32768&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 1&nbsp;&nbsp; (null) none<br/></div></div>
+<span style="font-family:verdana,geneva,sans-serif">For example, M/R Job setting:</span>
+<div dir="ltr" style="color: rgb(0, 0, 0);  font-family: sans-serif;  font-size: 13px;  line-height: 19.049999237060547px"><div class="xml source-xml" style="padding: 1em;  border: 1px dashed rgb(47, 111, 171);  line-height: 1.1em;  font-family: monospace;  background-color: rgb(249, 249, 249)">
 mapreduce.map.memory.mb = 2048
 
 mapreduce.map.cpu.vcores = 1
@@ -380,10 +404,10 @@ mapreduce.reduce.memory.mb = 4096
 mapreduce.reduce.cpu.vcores = 2<br/></div></div>
 
 
-{| cellpadding="1" cellspacing="1" border="1" width="1023"
+{| border="1" cellpadding="1" cellspacing="1" width="1023"
 |-
 ! scope="col" style="background-color: rgb(153, 204, 255)" | #<br/>
-! scope="col" style="background-color: rgb(153, 204, 255); width: 150px" | Test Suite<br/>
+! scope="col" style="background-color: rgb(153, 204, 255);  width: 150px" | Test Suite<br/>
 ! scope="col" style="background-color: rgb(153, 204, 255)" | Test Case<br/>
 ! scope="col" style="background-color: rgb(153, 204, 255)" | 
 Description
@@ -508,123 +532,148 @@ Lanuch 400 M/R Jobs and 2000 DistributedShell tasks
 
 == Hive M/R Integration Test ==
 
-{| cellpadding="1" cellspacing="1" border="1" width="693"
+{| border="1" cellpadding="1" cellspacing="1" width="818"
 |-
 ! scope="col" style="background-color: rgb(153, 204, 255)" | #<br/>
-! scope="col" style="background-color: rgb(153, 204, 255); width: 150px" | Test Suite<br/>
+! scope="col" style="background-color: rgb(153, 204, 255);  width: 150px" | Test Suite<br/>
 ! scope="col" style="background-color: rgb(153, 204, 255)" | Test Case<br/>
 ! scope="col" style="background-color: rgb(153, 204, 255)" | 
 Description
 
 |-
 | 1<br/>
+| Basic Hive Functionality Test<br/>
+| create hive tables & data import<br/>
+| <br/>
+|-
+| 2<br/>
+| <br/>
+| count operation<br/>
+| <br/>
+|-
+| 3<br/>
+| <br/>
+| mixed load<br/>
+| <br/>
+|-
+| 4<br/>
+| <br/>
+| table copy operation<br/>
+| <br/>
+|-
+| 5<br/>
+| <br/>
+| DDL (Add partition,Drop partition,Update column name,Add column,Update table name)<br/>
+| <br/>
+|-
+| 6<br/>
 | TPC-H Hive benchmark Test (22 cases)<br/>
 | 
 HQL: q1_pricing_summary_report
 
 | <br/>
 |-
-| 2<br/>
+| 7<br/>
 | <br/>
 | HQL: q2_minimum_cost_supplier<br/>
 | <br/>
 |-
-| 3<br/>
+| 8<br/>
 | <br/>
 | HQL: q3_shipping_priority<br/>
 | <br/>
 |-
-| 4<br/>
+| 9<br/>
 | <br/>
 | HQL: q4_order_priority<br/>
 | <br/>
 |-
-| 5<br/>
+| 10<br/>
 | <br/>
 | HQL: q5_local_supplier_volume<br/>
 | <br/>
 |-
-| 6<br/>
+| 11<br/>
 | <br/>
 | HQL: q6_forecast_revenue_change<br/>
 | <br/>
 |-
-| 7<br/>
+| 12<br/>
 | <br/>
 | HQL: q7_volume_shipping<br/>
 | <br/>
 |-
-| 8<br/>
+| 13<br/>
 | <br/>
 | HQL: q8_national_market_share<br/>
 | <br/>
 |-
-| 9<br/>
+| 14<br/>
 | <br/>
 | HQL: q9_product_type_profit<br/>
 | <br/>
 |-
-| 10<br/>
+| 15<br/>
 | <br/>
 | HQL: q10_returned_item<br/>
 | <br/>
 |-
-| 11<br/>
+| 16<br/>
 | <br/>
 | HQL: q11_important_stock<br/>
 | <br/>
 |-
-| 12<br/>
+| 17<br/>
 | <br/>
 | HQL: q12_shipping<br/>
 | <br/>
 |-
-| 13<br/>
+| 18<br/>
 | <br/>
 | HQL: q13_customer_distribution<br/>
 | <br/>
 |-
-| 14<br/>
+| 19<br/>
 | <br/>
 | HQL: q14_promotion_effect<br/>
 | <br/>
 |-
-| 15<br/>
+| 20<br/>
 | <br/>
 | HQL: q15_top_supplier<br/>
 | <br/>
 |-
-| 16<br/>
+| 21<br/>
 | <br/>
 | HQL: q16_parts_supplier_relationship<br/>
 | <br/>
 |-
-| 17<br/>
+| 22<br/>
 | <br/>
 | HQL: q17_small_quantity_order_revenue<br/>
 | <br/>
 |-
-| 18<br/>
+| 23<br/>
 | <br/>
 | HQL: q18_large_volume_customer<br/>
 | <br/>
 |-
-| 19<br/>
+| 24<br/>
 | <br/>
 | HQL: q19_discounted_revenue<br/>
 | <br/>
 |-
-| 20<br/>
+| 25<br/>
 | <br/>
 | HQL: q20_potential_part_promotion<br/>
 | <br/>
 |-
-| 21<br/>
+| 26<br/>
 | <br/>
 | HQL: q21_suppliers_who_kept_orders_waiting<br/>
 | <br/>
 |-
-| 22<br/>
+| 27<br/>
 | <br/>
 | HQL: q22_global_sales_opportunity<br/>
 | <br/>
@@ -632,10 +681,10 @@ HQL: q1_pricing_summary_report
 
 == Pig M/R Integration Test ==
 
-{| cellpadding="1" cellspacing="1" border="1" width="694"
+{| border="1" cellpadding="1" cellspacing="1" width="819"
 |-
 ! scope="col" style="background-color: rgb(153, 204, 255)" | #<br/>
-! scope="col" style="background-color: rgb(153, 204, 255); width: 150px" | Test Suite<br/>
+! scope="col" style="background-color: rgb(153, 204, 255);  width: 150px" | Test Suite<br/>
 ! scope="col" style="background-color: rgb(153, 204, 255)" | Test Case<br/>
 ! scope="col" style="background-color: rgb(153, 204, 255)" | 
 Description
@@ -756,10 +805,10 @@ Pig Latin: q1_pricing_summary_report
 
 == HBase M/R integration Test ==
 
-{| cellpadding="1" cellspacing="1" border="1" width="1023"
+{| border="1" cellpadding="1" cellspacing="1" width="1023"
 |-
 ! scope="col" style="background-color: rgb(153, 204, 255)" | #<br/>
-! scope="col" style="background-color: rgb(153, 204, 255); width: 150px" | Test Suite<br/>
+! scope="col" style="background-color: rgb(153, 204, 255);  width: 150px" | Test Suite<br/>
 ! scope="col" style="background-color: rgb(153, 204, 255)" | Test Case<br/>
 ! scope="col" style="background-color: rgb(153, 204, 255)" | 
 Test Result
@@ -819,7 +868,7 @@ HBase Bulk Load Test
 
 = Issue Tracking =
 
-{| cellpadding="1" cellspacing="1" border="1" width="1021"
+{| border="1" cellpadding="1" cellspacing="1" width="1021"
 |-
 | style="background-color: rgb(153, 204, 255)" | 
 '''&nbsp;ID'''
@@ -843,7 +892,7 @@ HBase Bulk Load Test
 | Bug<br/>
 | P1<br/>
 | Fixed<br/>
-| Fail to get available CPU/Memory resouces at maximum<br/>
+| Fail to get available CPU/Memory resources at maximum<br/>
 | Devaraj<br/>
 | Zhou Yi<br/>
 |-
@@ -851,7 +900,7 @@ HBase Bulk Load Test
 | Bug<br/>
 | P1<br/>
 | Fixed<br/>
-| Fail to allocate Memory resource even if there is still available Memory resouce in resource pool<br/>
+| Fail to allocate Memory resource even if there is still available Memory resource in resource pool<br/>
 | Devaraj<br/>
 | Zhou Yi<br/>
 |-
@@ -859,7 +908,7 @@ HBase Bulk Load Test
 | Bug<br/>
 | P1<br/>
 | Open<br/>
-| Throws out 'Checksum Error'/ 'Error while doing final merge'/ 'No map outputs found. At least one is expected!' in Reduce phase when runing '1TB' Terasort benchmark testing<br/>
+| Throws out 'Checksum Error'/ 'Error while doing final merge'/ 'No map outputs found. At least one is expected!' in Reduce phase when running '1TB' Terasort benchmark testing<br/>
 | Omkar<br/>
 | Zhou Yi<br/>
 |-
@@ -867,7 +916,7 @@ HBase Bulk Load Test
 | Bug<br/>
 | P1<br/>
 | Fixed<br/>
-| Client gets stuck when run DistributedShell YARN aplication<br/>
+| Client gets stuck when run Distributed-Shell YARN application<br/>
 | Devaraj<br/>
 | Zhou Yi<br/>
 |-
@@ -875,45 +924,41 @@ HBase Bulk Load Test
 | Bug<br/>
 | P1<br/>
 | Open<br/>
-| When requested CPU allocation excess allowed maximum allocation,M/R job get stuck<br/>
+| When requested CPU allocation excess allowed maximum allocation M/R job get stuck<br/>
 | Devaraj<br/>
 | Zhou Yi<br/>
 |-
-| <br/>
-| <br/>
-| <br/>
-| <br/>
-| <br/>
-| <br/>
-| <br/>
+| 7<br/>
+| Bug<br/>
+| P1<br/>
+| Open<br/>
+| &nbsp;M/R job got failure due to Hive Map Jion operation<br/>
+| Devaraj<br/>
+| Zhou Yi<br/>
 |}
-
-
 
 = HAM Jar Update History Log =
 
-{| cellpadding="1" cellspacing="1" border="1" width="863"
+{| border="1" cellpadding="1" cellspacing="1" width="863"
 |-
-| style="text-align: center; background-color: rgb(153, 204, 255); height: 10px" | '''Date'''<br/>
-| style="text-align: center; background-color: rgb(153, 204, 255); height: 10px" | '''Status'''<br/>
-| style="text-align: center; background-color: rgb(153, 204, 255); height: 10px" | '''Comment'''<br/>
+| style="text-align: center;  background-color: rgb(153, 204, 255);  height: 10px" | '''Date'''<br/>
+| style="text-align: center;  background-color: rgb(153, 204, 255);  height: 10px" | '''Status'''<br/>
+| style="text-align: center;  background-color: rgb(153, 204, 255);  height: 10px" | '''Comment'''<br/>
 |-
 | style="text-align: center" | 2014-08-11<br/>
 | style="text-align: center" | Initial<br/>
-| style="text-align: center" | HAM Jar First Release<br/>
+| style="text-align: center" | First Release<br/>
 |-
 | style="text-align: center" | 2014-08-20<br/>
 | style="text-align: center" | Updated<br/>
 | style="text-align: center" | Fixed issues<br/>
 |}
 
-
-
 = Appendix I: How to check fine-grained resource allocation from HAM POV =
 
 We take YARN Distributeshell as example and assuming that App Master resource pre-allocation and allowed miximum resource allocation in yarn-site.xml like above setting.
 
-3 Nodes, each node take 16 CPUs and 32GB Memory
+3 Nodes, each node takes 16 CPUs and 32GB Memory
 
 1)&nbsp; Run test case
 
@@ -925,23 +970,23 @@ yarn org.apache.hadoop.yarn.applications.distributedshell.Client -jar /usr/lib/h
 
 4)&nbsp; Also can 'scontrol show job 332117' to show task running in a container with 8 CPUs and 8GB memory allocation resources<br/>JobId=332117 '''Name=YarnTask-332115'''<br/>&nbsp;&nbsp; UserId=root(0) GroupId=root(0)<br/>&nbsp;&nbsp; Priority=4294580687 Account=(null) QOS=(null)<br/>&nbsp;&nbsp; JobState=COMPLETED Reason=None Dependency=(null)<br/>&nbsp;&nbsp; Requeue=1 Restarts=0 BatchFlag=1 ExitCode=0:0<br/>&nbsp;&nbsp; RunTime=00:01:10 TimeLimit=UNLIMITED TimeMin=N/A<br/>&nbsp;&nbsp; SubmitTime=2014-08-20T12:08:05 EligibleTime=2014-08-20T12:08:05<br/>&nbsp;&nbsp; StartTime=2014-08-20T12:08:05 EndTime=2014-08-20T12:09:15<br/>&nbsp;&nbsp; PreemptTime=None SuspendTime=None SecsPreSuspend=0<br/>&nbsp;&nbsp; Partition=debug AllocNode:Sid=ham2:2925<br/>&nbsp;&nbsp; ReqNodeList=(null) ExcNodeList=(null)<br/>&nbsp;&nbsp; NodeList=ham3<br/>&nbsp;&nbsp; BatchHost=ham3<br/>&nbsp;&nbsp; NumNodes=1 '''NumCPUs=8''' CPUs/Task=8 ReqS:C:T=*:*:*<br/>&nbsp;&nbsp; MinCPUsNode=8'''MinMemoryNode=8G''' MinTmpDiskNode=0<br/>&nbsp;&nbsp; Features=(null) Gres=(null) Reservation=(null)<br/>&nbsp;&nbsp; Shared=OK Contiguous=0 Licenses=(null) Network=(null)<br/>&nbsp;&nbsp; Command=(null)<br/>&nbsp;&nbsp; WorkDir=/home/hamhpc/dirs/work<br/>&nbsp;&nbsp; Comment=assigned
 
-5) From requested resource allocation, we can observe resource allocation for each container in parallel across nodes<br/>[root@ham2 application_1234567890_332115]# ll<br/>total 12<br/><span style="color:#ff0000">drwxr-xr-x 2 root root 4096 Aug 20 12:08 container_1234567890_332115_01_000001 (AppMaster, CPU=1, MEM=2GB)<br/>drwxr-xr-x 2 root root 4096 Aug 20 12:08 container_1234567890_332115_01_000002 (Task, <span style="color:#ff0000">CPU=1, MEM=2GB</span>)</span><br/><span style="color:#0000ff">drwxr-xr-x 2 root root 4096 Aug 20 12:09 container_1234567890_332115_01_000010</span>
+5) From requested resource allocation, we can observe resource allocation for each container in parallel across nodes<br/>[root@ham2 application_1234567890_332115]# ll<br/>total 12<br/><span style="color:#ff0000">drwxr-xr-x 2 root root 4096 Aug 20 12:08 container_1234567890_332115_01_000001 (AppMaster, CPU=1, MEM=2GB)<br/>drwxr-xr-x 2 root root 4096 Aug 20 12:08 container_1234567890_332115_01_000002 (Task, <span style="color:#ff0000">CPU=8, MEM=2GB</span>)</span><br/><span style="color:#0000ff">drwxr-xr-x 2 root root 4096 Aug 20 12:09 container_1234567890_332115_01_000010 (Waiting for resource allocation )</span>
 
-[root@ham3 application_1234567890_332115]# ll<br/>total 16<br/><span style="color:#ff0000">drwxr-xr-x 2 root root 4096 Aug 20 12:08 container_1234567890_332115_01_000003 (Task<span style="color:#ff0000">, CPU=8, MEM=8GB</span>)<br/>drwxr-xr-x 2 root root 4096 Aug 20 12:08 container_1234567890_332115_01_000004 </span><span style="color:#ff0000">(Task, <span style="color:#ff0000">CPU=8, MEM=8GB</span>)</span><br/><span style="color:#0000ff">drwxr-xr-x 2 root root 4096 Aug 20 12:09 container_1234567890_332115_01_000009<br/>drwxr-xr-x 2 root root 4096 Aug 20 12:09 container_1234567890_332115_01_000011</span>
+[root@ham3 application_1234567890_332115]# ll<br/>total 16<br/><span style="color:#ff0000">drwxr-xr-x 2 root root 4096 Aug 20 12:08 container_1234567890_332115_01_000003 (Task<span style="color:#ff0000">, CPU=8, MEM=8GB</span>)<br/>drwxr-xr-x 2 root root 4096 Aug 20 12:08 container_1234567890_332115_01_000004 </span><span style="color:#ff0000">(Task, <span style="color:#ff0000">CPU=8, MEM=8GB</span>)</span><br/><span style="color:#0000ff">drwxr-xr-x 2 root root 4096 Aug 20 12:09 container_1234567890_332115_01_000009 <span style="color:#0000ff">(Waiting for resource allocation )</span><br/>drwxr-xr-x 2 root root 4096 Aug 20 12:09 container_1234567890_332115_01_000011</span> <span style="color:#0000ff">(Waiting for resource allocation )</span>
 
-[root@ham4 application_1234567890_332115]# ll<br/>total 24<br/><span style="color:#ff0000">drwxr-xr-x 2 root root 4096 Aug 20 12:08 container_1234567890_332115_01_000005 <span style="color:#ff0000">(Task, <span style="color:#ff0000">CPU=8, MEM=8GB</span>)</span><br/>drwxr-xr-x 2 root root 4096 Aug 20 12:08 container_1234567890_332115_01_000006</span> <span style="color:#ff0000">(Task, <span style="color:#ff0000">CPU=8, MEM=8GB</span>)</span><br/><span style="color:#0000ff">drwxr-xr-x 2 root root 4096 Aug 20 12:09 container_1234567890_332115_01_000007<br/>drwxr-xr-x 2 root root 4096 Aug 20 12:09 container_1234567890_332115_01_000008</span><br/>drwxr-xr-x 2 root root 4096 Aug 20 12:10 container_1234567890_332115_01_000012<br/>drwxr-xr-x 2 root root 4096 Aug 20 12:10 container_1234567890_332115_01_000013
+[root@ham4 application_1234567890_332115]# ll<br/>total 24<br/><span style="color:#ff0000">drwxr-xr-x 2 root root 4096 Aug 20 12:08 container_1234567890_332115_01_000005 <span style="color:#ff0000">(Task, <span style="color:#ff0000">CPU=8, MEM=8GB</span>)</span><br/>drwxr-xr-x 2 root root 4096 Aug 20 12:08 container_1234567890_332115_01_000006</span> <span style="color:#ff0000">(Task, <span style="color:#ff0000">CPU=8, MEM=8GB</span>)</span><br/><span style="color:#0000ff">drwxr-xr-x 2 root root 4096 Aug 20 12:09 container_1234567890_332115_01_000007 <span style="color:#0000ff">(Waiting for resource allocation )</span><br/>drwxr-xr-x 2 root root 4096 Aug 20 12:09 container_1234567890_332115_01_000008</span> <span style="color:#0000ff">(Waiting for resource allocation )</span><br/>drwxr-xr-x 2 root root 4096 Aug 20 12:10 container_1234567890_332115_01_000012 (Waiting for resource allocation )<br/>drwxr-xr-x 2 root root 4096 Aug 20 12:10 container_1234567890_332115_01_000013 (Waiting for resource allocation )
 
 = Appendix II: Test Env Setup Tips =
 
 == Hardware/Software requirement ==
 
-{| cellpadding="1" cellspacing="1" border="1" width="863"
+{| border="1" cellpadding="1" cellspacing="1" width="863"
 |-
-| style="text-align: center; background-color: rgb(153, 204, 255); height: 10px" | '''OS'''<br/>
-| style="text-align: center; background-color: rgb(153, 204, 255); height: 10px" | '''Job Scheduler'''<br/>
-| style="text-align: center; background-color: rgb(153, 204, 255); height: 10px" | '''Hadoop'''<br/>
-| style="text-align: center; background-color: rgb(153, 204, 255); height: 10px" | '''HAM'''<br/>
-| style="text-align: center; background-color: rgb(153, 204, 255); height: 10px" | '''Lustre File System'''<br/>
+| style="text-align: center;  background-color: rgb(153, 204, 255);  height: 10px" | '''OS'''<br/>
+| style="text-align: center;  background-color: rgb(153, 204, 255);  height: 10px" | '''Job Scheduler'''<br/>
+| style="text-align: center;  background-color: rgb(153, 204, 255);  height: 10px" | '''Hadoop'''<br/>
+| style="text-align: center;  background-color: rgb(153, 204, 255);  height: 10px" | '''HAM'''<br/>
+| style="text-align: center;  background-color: rgb(153, 204, 255);  height: 10px" | '''Lustre File System'''<br/>
 |-
 | style="text-align: center" | CentOS 6.5(Minimal)<br/>
 | style="text-align: center" | SLRUM 2.5.6<br/>
@@ -950,4 +995,33 @@ yarn org.apache.hadoop.yarn.applications.distributedshell.Client -jar /usr/lib/h
 | style="text-align: center" | 
 &nbsp;IEEL 2.0.1( including hadoop-lustre-plugin-2.3.0.jar)
 
+|}
+
+== Hive/Pig/HBase Deploy Topology(No Cloudera Manager Support) ==
+
+{| border="1" cellpadding="1" cellspacing="1" width="865"
+|-
+| style="text-align: center;  background-color: rgb(153, 204, 255);  height: 10px;  width: 20px" | '''Component'''<br/>
+| style="text-align: center;  background-color: rgb(153, 204, 255);  height: 10px;  width: 20px" | '''ham1'''<br/>
+| style="text-align: center;  background-color: rgb(153, 204, 255);  height: 10px;  width: 20px" | '''ham2'''<br/>
+| style="text-align: center;  background-color: rgb(153, 204, 255);  height: 10px;  width: 20px" | '''ham3'''<br/>
+| style="text-align: center;  background-color: rgb(153, 204, 255);  height: 10px;  width: 20px" | '''ham4'''<br/>
+|-
+| style="text-align: center;  width: 20px;  height: 10px" | CDH Hive 0.12.0<br/>
+| style="text-align: center;  width: 20px;  height: 10px" | MySQL as Metastore DB<br/>
+| style="text-align: center;  width: 20px;  height: 10px" | Hive(CLI)<br/>
+| style="text-align: center;  width: 20px;  height: 10px" | Hive(CLI)<br/>
+| style="text-align: center;  width: 20px;  height: 10px" | Hive Metastore<br/>
+|-
+| style="text-align: center;  width: 20px;  height: 10px" | CDH Pig 0.12.0<br/>
+| style="text-align: center;  width: 20px;  height: 10px" | <br/>
+| style="text-align: center;  width: 20px;  height: 10px" | Pig(CLI)<br/>
+| style="text-align: center;  width: 20px;  height: 10px" | Pig(CLI)<br/>
+| style="text-align: center;  width: 20px;  height: 10px" | <br/>
+|-
+| style="text-align: center;  width: 20px;  height: 10px" | CDH HBase<br/>
+| style="text-align: center;  width: 20px;  height: 10px" | <br/>
+| style="text-align: center;  width: 20px;  height: 10px" | <br/>
+| style="text-align: center;  width: 20px;  height: 10px" | <br/>
+| style="text-align: center;  width: 20px;  height: 10px" | <br/>
 |}
