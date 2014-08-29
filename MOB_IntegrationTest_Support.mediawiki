@@ -117,17 +117,17 @@ Performance test design
 | Performance data collection for data write
 | Xin/YaoYi/Yuyun
 | WW34.3
-| In progress
+| Done
 |-
 | Performance test execution (data read)
 | Performance data collection for data read(random get, scan)
 | Xin/YaoYi/Yuyun
 | WW34.4
-| In progress
+| Done
 |-
 | Performance test implmentation + execution + report
 | Performance test driver/case development, test execution, test report generation.
 | Xin/YaoYi/Yuyun
 | WW34.5
-| In progress
+| Done
 |}
