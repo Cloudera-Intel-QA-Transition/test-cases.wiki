@@ -257,6 +257,14 @@ Validate the correctness of all the functionality test cases, when there are 1~2
 | -
 |}
 
+= Integration Test =
+
+This is to use HBase IntegrationTest framework/driver to test the functionality of MOB data read & write, along with Sweep Tool enabled.&nbsp;
+
+Command:
+<div>&nbsp; &nbsp; &nbsp; &nbsp; '''sudo -u hbase hbase org.apache.hadoop.hbase.IntegrationTestIngestMOB'''<br/></div>
+<<br/>&lt;/div&gt;<<br/>&lt;/div&gt;<divPlease refer to&nbsp;[[MOB IntegrationTest Support|here]]&nbsp;for see detail task assignment plan.&lt;/div&gt;&lt;div</div&gt;
+<div><br/></div>
 = Functionality Test =
 
 == HTable API Test ==
