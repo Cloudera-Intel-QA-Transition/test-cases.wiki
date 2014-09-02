@@ -64,9 +64,9 @@ DEV status:
 QA status:
 
 *Test plan is completed according to latest feature design change. &nbsp;Test case development is in progress while depends on feature complete.
-*For unit test and integration test, test has been conducted continuously and 15 issues have been reported/fixed/verified.
-*For functionality test, now 30+ functionality test cases have been developed, and more test cases will be added along with dev progress.
-*For performance test, it's mainly focused on MOB data insertion and random read. The test drivers/cases have been ready, and 1st round performance data has been collected and the result is basically expected.
+*For unit test and integration test, test has been conducted continuously and 10+ issues have been reported/fixed/verified.
+*For functionality test, now 30+ functionality test cases have been developed, and more test cases will be added along with dev progress. 2 issues have been reported/fixed/verified so far.
+*For performance test, it's mainly focused on MOB data insertion and random read. The test drivers/cases have been ready, and 1st round performance data has been collected and the result is good and expected.
 *For failure test, basic test with ChaosMonkey has been conducted and no obvious issue is found. Will conduct full test after feature complete and functionality test fully passed.
 
 = Test Category/Scenario Summary =
