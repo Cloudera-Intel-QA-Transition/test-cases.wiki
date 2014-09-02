@@ -43,39 +43,31 @@ JIRA entry for MOB feature in Apache HBase project
 |-
 | design doc
 | 
-Currently the latest version is the attachment &nbsp;'HBase MOB Design-v2.pdf' on JIRA entry&nbsp;[https://issues.apache.org/jira/i#browse/HBASE-11339 HBASE-11339]
+Currently the latest version is the attachment &nbsp;'HBase MOB Design-v4.pdf' on JIRA entry&nbsp;[https://issues.apache.org/jira/i#browse/HBASE-11339 HBASE-11339]
 
 |-
 | [https://github.com/intel-hadoop/HBase-LOB Current Dev Branch]
 | <div id="imcontent" dir="ltr"><br/></div><div dir="ltr"><span dir="ltr" style="font-family:'Segoe UI';word-wrap:break-word;color:#000000;font-size:10pt;direction:ltr">Dev Branch on GitHub (intel-hadoop account):&nbsp;</span>[https://github.com/JingchengDu/hbase/tree/hbase-11339 https://github.com/JingchengDu/hbase/tree/hbase-11339]</div><div dir="ltr"><br/></div>
 |-
 | user level document
-| Currently the latest version is the attachment &nbsp;'MOB user guide.docx' on JIRA entry&nbsp;[https://issues.apache.org/jira/i#browse/HBASE-11339 HBASE-11339]
+| Currently the latest version is the attachment &nbsp;'MOB user guide_v2.docx' on JIRA entry&nbsp;[https://issues.apache.org/jira/i#browse/HBASE-11339 HBASE-11339]
 |}
 
-== Schedule/Status ==
+== Status Tracking ==
 
-*MOB feature design is under review and not finalized (e.g.&nbsp;Adding a threshold in column family description, In-process sweep tool)
-*Feature development is in progress (e.g. HBase Snapshot Support, metrics etc.)&nbsp;
-*Test plan is drafted, &nbsp;while needs to be updated along with latest feature design change.&nbsp;
-*Test case development is in progress while depends on design finalization and feature complete. Now 20+ functionality test cases have been developed.
+DEV status:
 
-{| border="1" cellspacing="1" cellpadding="1" style="width: 500px;"
-|-
-! scope="col" style="background-color: rgb(153, 204, 255);" | QA Start Date
-! scope="col" style="background-color: rgb(153, 204, 255);" | QA Plan Ready
-! scope="col" style="background-color: rgb(153, 204, 255);" | Functionality Test Case Ready
-! scope="col" style="background-color: rgb(153, 204, 255);" | Performance Test Case Ready
-! scope="col" style="background-color: rgb(153, 204, 255);" | Failure Test Case Ready
-! scope="col" style="background-color: rgb(153, 204, 255);" | QA End Date
-|-
-| <br/>
-| <br/>
-| <br/>
-| <br/>
-| <br/>
-| <br/>
-|}
+*MOB feature has been divided into several sub-features, which are indicated by several sub JIRA entries under HBASE-11339.
+*Currently the HBASE-11643(Read and write MOB in HBase) and HBASE-11647(MOB integration testing) have been patch available. The open source code review is in progress.
+*For other sub features, &nbsp;the development is in progress (e.g. Snapshot for MOB, Metrics for MOB etc.)
+
+QA status:
+
+*Test plan is completed according to latest feature design change. &nbsp;Test case development is in progress while depends on feature complete.
+*For unit test and integration test, test has been conducted continuously and 15 issues have been reported/fixed/verified.
+*For functionality test, now 30+ functionality test cases have been developed, and more test cases will be added along with dev progress.
+*For performance test, it's mainly focused on MOB data insertion and random read. The test drivers/cases have been ready, and 1st round performance data has been collected and the result is basically expected.
+*For failure test, basic test with ChaosMonkey has been conducted and no obvious issue is found. Will conduct full test after feature complete and functionality test fully passed.
 
 = Test Category/Scenario Summary =
 
@@ -87,6 +79,35 @@ Currently the latest version is the attachment &nbsp;'HBase MOB Design-v2.pdf' o
 ! scope="col" style="background-color: rgb(153, 204, 255);" | Planed Test Case No.
 ! scope="col" style="background-color: rgb(153, 204, 255);" | Test &nbsp;Case Dev Status
 ! scope="col" style="background-color: rgb(153, 204, 255);" | Test Result
+|-
+! scope="row" | Integration Test
+| MOB integration test
+| 
+Use HBase IntegrationTest framework/driver to test MOB data read & write, along with Sweep Tool enabled.
+
+*IntegrationTestIngestMOB
+
+| 1
+| 100%
+| 
+[https://github.com/intel-hadoop/HBase-LOB/issues/2 Issue 2]
+
+[https://github.com/intel-hadoop/HBase-LOB/issues/7 Issue 7]
+
+[https://github.com/intel-hadoop/HBase-LOB/issues/8 Issue 8]
+
+[https://github.com/intel-hadoop/HBase-LOB/issues/9 Issue 9]
+
+[https://github.com/intel-hadoop/HBase-LOB/issues/10 Issue 10]
+
+[https://github.com/intel-hadoop/HBase-LOB/issues/11 Issue 11]
+
+[https://github.com/intel-hadoop/HBase-LOB/issues/12 Issue 12]
+
+[https://github.com/intel-hadoop/HBase-LOB/issues/13 Issue 13]
+
+
+
 |-
 ! scope="row" | '''Functionality Test'''
 | 
@@ -102,8 +123,12 @@ Test MOB functionality via HTable API:
 , to validate whether there is any conformance issue when MOB is used.
 
 | &nbsp;14
-| -
-| -
+| 100%
+| 
+[https://github.com/intel-hadoop/HBase-LOB/issues/1 Issue 1]
+
+[https://github.com/intel-hadoop/HBase-LOB/issues/3 Issue 3]
+
 |-
 ! scope="row" | <br/>
 | HBase Administration Operation Test
@@ -118,7 +143,7 @@ Test MOB functionality via HBase Administration operations:
 , to validate whether there is any conformance issue when MOB is used.
 
 | &nbsp;10
-| -
+| 20%
 | -
 |-
 ! scope="row" | <br/>
@@ -146,43 +171,70 @@ Validate whether hbase snapshot feature could be well supported when MOB is enab
 *exporting a snapshot to another cluster
 
 | 12
-| <br/>
-| <br/>
+| 80%
+| -
 |-
 ! scope="row" | '''Performance Test'''
-| MOB data write performance
+| MOB data write performance (No WAL)
 | 
-Collect the performance data of MOB table data write, for different MOB data sizes (e.g. 100K, 3M, 5M)
+When WAL is disabled:
+
+Collect the performance data of MOB table&nbsp;data write, for specific MOB data size (e.g. 5M)
 
 Compare it with non-MOB table data write.
 
-| &nbsp;4
-| -
-| -
-|-
-! scope="row" | <br/>
-| MOB data random read performance
-| 
-Collect the performance data of MOB table data random read, for different MOB data sizes (e.g. 100K, 3M, 5M)
-
-Compare it with non-MOB table data random read.
-
-| &nbsp;4
-| -
+| &nbsp;2
+| 100%
 | -
 |-
 ! scope="row" | <br/>
-| Metadata data scan
+| MOB data write performance (With WAL)
 | 
-Collect the performance data of metadata data scan, for different corresponding MOB data sizes (e.g. 100K, 3M, 5M)
+When WAL is enabled:
 
-Compare it with non-MOB table data scan.
+Collect the performance data of MOB table&nbsp;data write, for specific MOB data size (e.g. 5M)
 
-| 4
+Compare it with non-MOB table data write.
+
+| 2
+| 100%
+| <br/>
+|-
+! scope="row" | <br/>
+| MOB data random get performance
+| 
+Collect the performance data of MOB table&nbsp;data random get, for specific MOB data size (e.g. 5M)
+
+Compare it with non-MOB table&nbsp;data random get.
+
+| 2
+| 100%
 | -
+|-
+! scope="row" | <br/>
+| MOB data sequential scan performance
+| 
+Collect the performance data of MOB table&nbsp;data sequential scan, for specific MOB data size (e.g. 5M)
+
+Compare it with non-MOB table&nbsp;data sequential&nbsp;scan.
+
+| 2
+| 100%
 | -
 |-
 ! scope="row" | '''Failure Test'''
+| Basic failure test with Chaos Monkey mechanism
+| 
+This test is based on MOB integration test, and could be considered an enhancement for it. &nbsp;We can use '-m XXXX' input param to specify a failure mode and trigger&nbsp;Chaos Monkey:
+
+*IntegrationTestIngestMOB&nbsp;-m serverKilling
+*IntegrationTestIngestMOB -m slowDeterministic
+
+| 2
+| 100%
+| No issue found so far.
+|-
+! scope="row" | <br/>
 | HBase Region Server Down
 | 
 Validate the correctness of all the functionality test cases, when there are 1~2 HBase region servers down.
@@ -685,108 +737,42 @@ Start the same scan again, and the scan result will be impacted since the archiv
 
 = Performance Test =
 
-'''Methodology''': &nbsp;Develop test plugins and add them into SOAK reliability/performance test framework.
+'''Methodology''': &nbsp;Develop plugins (test driver and cases) and add them into SOAK reliability/performance test framework.
 
 The following test scenarios will be covered:
 
-== MOB Data Write ==
-
-{| border="1" cellspacing="1" cellpadding="1" style="width: 500px;"
+{| border="1" cellspacing="1" cellpadding="1" style="width: 800px;"
 |-
-! style="background-color: rgb(153, 204, 255);" scope="col" | #
-! style="background-color: rgb(153, 204, 255);" scope="col" | Test Case
-! style="background-color: rgb(153, 204, 255);" scope="col" | Throughput
+! scope="col" style="background-color: rgb(153, 204, 255);" | Test Scenarios
+! scope="col" style="background-color: rgb(153, 204, 255);" | MOB disabled
+! scope="col" style="background-color: rgb(153, 204, 255);" | MOB enabled
 |-
-| 1
 | 
-MOB (Data Size: 100K)
+'''Data Insertion (No WAL) - &nbsp;1TB data'''
 
 | -
-|-
-| 2
-| 
-MOB (Data Size: 3M)
-
 | -
 |-
-| 3
 | 
-MOB (Data Size: 5M)
+'''Data Insertion (With WAL) - &nbsp;500GB data'''
 
 | -
+| -
 |-
-| 4
 | 
-non-MOB
+'''Data Random Get - 4clients * 16 threads, &nbsp;run 20 minutes'''
 
+| -
+| -
+|-
+| 
+'''Data Sequential Scan - 1 client * 1 thread, 10000 records'''
+
+| -
 | -
 |}
 
-== MOB Data Random Read ==
-
-{| border="1" cellspacing="1" cellpadding="1" style="width: 500px;"
-|-
-! scope="col" style="background-color: rgb(153, 204, 255);" | #
-! scope="col" style="background-color: rgb(153, 204, 255);" | Test Case
-! scope="col" style="background-color: rgb(153, 204, 255);" | Latency &nbsp; &nbsp; &nbsp;&nbsp;
-|-
-| 1
-| 
-MOB (Data Size: 100K)
-
-| -
-|-
-| 2
-| 
-MOB (Data Size: 3M)
-
-| -
-|-
-| 3
-| 
-MOB (Data Size: 5M)
-
-| -
-|-
-| 4
-| 
-non-MOB
-
-| -
-|}
-
-== Metadata Data Scan ==
-
-{| border="1" cellspacing="1" cellpadding="1" style="width: 500px;"
-|-
-! scope="col" style="background-color: rgb(153, 204, 255);" | #
-! scope="col" style="background-color: rgb(153, 204, 255);" | Test Case
-! scope="col" style="background-color: rgb(153, 204, 255);" | Latency &nbsp; &nbsp; &nbsp;&nbsp;
-|-
-| 1
-| 
-MOB (Data Size: 100K)
-
-| -
-|-
-| 2
-| 
-MOB (Data Size: 3M)
-
-| -
-|-
-| 3
-| 
-MOB (Data Size: 5M)
-
-| -
-|-
-| 4
-| 
-non-MOB
-
-| -<br/><br/>
-|}
+Please refer to [[QA MOB Perf Test Result|here]] for detail performance test result.
 
 = Failure Test =
 
@@ -800,55 +786,71 @@ Failure test will validate the correctness of all the MOB functionality test cas
 ! scope="col" style="background-color: rgb(153, 204, 255);" | Test Result
 |-
 | 1
-| colspan="1" | HBase Region Server Down<br/>
+| colspan="1" | Basic failure test with Chaos Monkey mechanism
 | 
-&nbsp;HTable APITest
+Run MOB integration test with Chaos Monkey enabled -- 'serverKilling' failure mode&nbsp;
 
-| -
+&nbsp;(IntegrationTestIngestMOB -m serverKilling)
+
+| No issue found so far
 |-
 | 2
 | colspan="1" | <br/>
 | 
-HBase Administration Operation Test
+Run MOB integration test with Chaos Monkey enabled -- 'slowDeterministic' failure mode&nbsp; &nbsp;(IntegrationTestIngestMOB -m slowDeterministic)
 
-| -
+| No issue found so far
 |-
 | 3
-| colspan="1" | <br/>
+| colspan="1" | HBase Region Server Down<br/>
 | 
-&nbsp;MOB Housekeeping Test
+HTable APITest
 
 | -
 |-
 | 4
 | colspan="1" | <br/>
 | 
-MOB HBase Snapshot Support Testing
-
-| -
-|-
-| 5
-| colspan="1" | HDFS Datanode Server Down<br/>
-| 
-HTable APITest
-
-| -
-|-
-| 6
-| colspan="1" | <br/>
-| 
 HBase Administration Operation Test
 
 | -
 |-
-| 7
+| 5
 | colspan="1" | <br/>
 | 
 &nbsp;MOB Housekeeping Test
 
 | -
 |-
+| 6
+| colspan="1" | <br/>
+| 
+MOB HBase Snapshot Support Testing
+
+| -
+|-
+| 7
+| colspan="1" | HDFS Datanode Server Down<br/>
+| 
+HTable APITest
+
+| -
+|-
 | 8
+| colspan="1" | <br/>
+| 
+HBase Administration Operation Test
+
+| -
+|-
+| 9
+| colspan="1" | <br/>
+| 
+&nbsp;MOB Housekeeping Test
+
+| -
+|-
+| 10
 | colspan="1" | <br/>
 | 
 MOB HBase Snapshot Support Testing
@@ -857,3 +859,5 @@ MOB HBase Snapshot Support Testing
 |}
 
 = Issue Tracking =
+
+Please refer to [https://github.com/intel-hadoop/HBase-LOB/issues/ here] for MOB issue tracking.
