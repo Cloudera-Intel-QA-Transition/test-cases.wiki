@@ -263,7 +263,7 @@ This is to use HBase IntegrationTest framework/driver to test the functionality 
 
 Command:
 <div>&nbsp; &nbsp; &nbsp; &nbsp; '''sudo -u hbase hbase org.apache.hadoop.hbase.IntegrationTestIngestMOB'''</div>
-Please refer to&nbsp;[[MOB IntegrationTest Support|here]]&nbsp;for see detail task assignment plan.
+Please refer to&nbsp;[[MOB_IntegrationTest_Support|here]]&nbsp;for see detail task assignment plan.
 <div><br/></div>
 = Functionality Test =
 
