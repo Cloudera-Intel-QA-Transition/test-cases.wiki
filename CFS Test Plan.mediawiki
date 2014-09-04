@@ -1,0 +1,50 @@
+= Overview&nbsp; =
+<div>&nbsp;</div><div>This test plan focuses on testing data at rest encryption (HDFS­6134) with the Hadoop Key&nbsp;</div><div>Management Server (HADOOP­10433).&nbsp;</div><div>&nbsp;</div>
+= Platforms&nbsp; =
+<div>&nbsp;</div><div>We will test using the following HDFS configurations&nbsp;</div><div>● Vanilla&nbsp;</div><div>● Secure&nbsp;</div><div>● HA (QJM)&nbsp;</div><div>● HA (QJM) & secure&nbsp;</div><div>● Federation&nbsp;</div><div><br/></div><div><br/></div>
+= Tests =
+
+== Basic Functionality&nbsp; ==
+<div>&nbsp;</div><div>Most of these cases will already exist in unit tests as part of feature development. We should&nbsp;</div><div>look into increasing coverage where appropriate. &nbsp;</div><div>&nbsp;</div><div>● Create encrypted zones and read/write data within the encrypted zones.&nbsp;</div><div>● Remove the encrypted zones (remove the dir).&nbsp;</div><div>● Verify that encrypted data adheres to the usual HDFS permissions, including ACLs.&nbsp;</div><div>● Verify that key rotation within a Key Store functions properly.&nbsp;</div><div>● Verify moving and copying data within the same encryption zone is possible, and that we&nbsp;</div><div>cannot rename data to different encrypted zones.&nbsp;</div><div>● Run the basic tests using the KMS and KeyStores provided by Hadoop. &nbsp;</div><div>&nbsp;</div><div><br/></div>
+== Configuration&nbsp; ==
+<div><br/></div><div>● Specify both valid and invalid values and verify behavior.&nbsp;</div><div>○ Invalid values should be correctly error logged and perhaps fail­fast in some&nbsp;</div><div>cases&nbsp;</div><div>● Set different ACLs in the KMS configuration and verify that they are adhered to&nbsp;</div><div>&nbsp;</div><div><br/></div>
+== High Availability&nbsp; ==
+<div>&nbsp;</div><div>● Create encryption zones and encrypted files, and then failover to the Standby NameNode&nbsp;</div><div>and verify that the encryption zones exist and the files are encrypted&nbsp;</div><div>● Verify that checkpointing is successful after failing over to the Standby NameNode&nbsp;</div><div>● Loop failing over back and forth in between encryption zone/file modifications and verify&nbsp;</div><div>that the changes persist&nbsp;</div><div>● Create encryption zones and encrypted files and then kill the Active NameNode to trigger&nbsp;</div><div>automatic failover and verify that the encryption zones / files are consistent&nbsp;</div><div>● Restart entire HDFS and verify that encryption modifications persist and checkpointing&nbsp;</div><div>works&nbsp;</div><div><br/></div>
+== Admin Commands and Tools&nbsp; ==
+<div>&nbsp;</div><div>Verify that we can perform the following functions on a system with multiple encryption zones&nbsp;</div><div>and encrypted files:&nbsp;</div><div>&nbsp;</div><div>● Save the namespace&nbsp;</div><div>● Roll edits&nbsp;</div><div>● Run the OfflineEditsViewer&nbsp;</div><div>● Run the OfflineImageViewer&nbsp;</div><div>● Run Fsck specifying the path of an encryption zone and again with the root&nbsp;</div><div>&nbsp;</div><div><br/></div>
+== Backup with DistCp and Snapshots&nbsp; ==
+
+=== DistCp&nbsp; ===
+<div>● DistCp within the same encryption zone should succeed&nbsp;</div><div>● DistCp of encrypted data from one server to another server that has encryption enabled&nbsp;</div><div>should succeed, as long as the target is not inside an encryption zone different from the&nbsp;</div><div>source&nbsp;</div><div>● Users should not be able to DistCp data between different encryption zones&nbsp;</div><div>● Older clients trying to DistCp encrypted data from an encryption­enabled server should&nbsp;</div><div>fail fast and throw an exception&nbsp;</div><div>● Older clients should be able to DistCp non­encrypted data from an encryption­enabled&nbsp;</div><div>server&nbsp;</div><div><br/></div>
+=== Snapshots ===
+<div>● Verify that users can not modify encryption properties of snapshots&nbsp;</div><div>● Verify that users can take snapshots of encrypted data&nbsp;</div><div>○ Read the contents of the encrypted snapshotted data and copy the data back into&nbsp;</div><div>the encryption zone&nbsp;</div><div>● Verify that users can take snapshot diffs of snapshots of encrypted data. Note that users&nbsp;</div><div>cannot enable encryption on a non­empty dir, so we don’t have to worry about taking&nbsp;</div><div>snapshot diffs of an empty dir before and after encryption is enabled.&nbsp;</div><div>&nbsp;</div><div><br/></div>
+== WebHDFS and HTTPFS&nbsp; ==
+<div>● Verify that encryption­related commands can be performed using WebHDFS and&nbsp;</div><div>HTTPFS&nbsp;</div><div>● Verify that encryption­available WebHDFS clients can work with older servers where&nbsp;</div><div>encryption is not available&nbsp;</div><div>● Verify that older WebHDFS clients can work with encryption­enabled servers when not&nbsp;</div><div>accessing files inside an encryption zone.&nbsp;</div><div>&nbsp;</div><div><br/></div>
+== NFSv3&nbsp; ==
+<div>● Verify reading and writing successfully to encrypted zones through the NFS mount. &nbsp;</div><div>Fuse­DFS&nbsp;</div><div>&nbsp;</div><div>● Verify reading and writing successfully to encrypted zones through the Fuse­DFS mount.&nbsp;</div><div>HFTP&nbsp;</div><div>&nbsp;</div><div>● Verify reading encrypted data successfully using the Hftp filesystem. Note that Hftp is&nbsp;</div><div>read­only.&nbsp;</div><div><br/></div><div>&nbsp;</div>
+== Compatibility&nbsp; ==
+<div>&nbsp;</div><div>● Verify rolling upgrade works properly&nbsp;</div><div>○ Read/write to HDFS during the rolling upgrade&nbsp;</div><div>● Older Hadoop clients in the same major version should be able to read/write to&nbsp;</div><div>encryption­enabled servers as long as the data accessed is not within an encryption&nbsp;</div><div>zone&nbsp;</div><div>○ Accessing encrypted data from an old client should fail fast and throw a&nbsp;</div><div>reasonable exception and not return encrypted data&nbsp;</div><div>● Encryption­enabled clients should be able to read/write to older servers&nbsp;</div><div>● WebHDFS and DistCp compatibility tests are mentioned earlier in this document.&nbsp;</div><div>&nbsp;</div><div><br/></div>
+== Hadoop Archives&nbsp; ==
+<div>&nbsp;</div><div>● Create a hadoop archive that includes encrypted contents&nbsp;</div><div>● Access the encrypted content using the har filesystem&nbsp;</div><div>&nbsp;</div>
+== Short Circuit Reads&nbsp; ==
+<div>&nbsp;</div><div>● Enable short circuit reads and read encrypted data successfully.&nbsp;</div><div>&nbsp;</div>
+== Error Testing&nbsp; ==
+<div>&nbsp;</div><div>● Kill the KMS server and then try to R/W encrypted files and create encryption zones. &nbsp;</div><div>○ Are the errors descriptive enough for debugging failures?&nbsp;</div><div>○ Are the logs descriptive enough?&nbsp;</div><div>● Give some invalid values to CLI commands and check that they return a reasonable error&nbsp;</div><div>○ e.g. Give too many arguments and check we don’t get an&nbsp;</div><div>ArrayIndexOutOfBoundsException, invalid path on deletion/creation&nbsp;</div><div>&nbsp;</div>
+== ViewFs&nbsp; ==
+<div>&nbsp;</div><div>● Run the Encryption related Java APIs and FsShell commands using a ViewFs&nbsp;</div><div>configuration&nbsp;</div><div>● Verify that the encryption commands are routed to the correct NameNode&nbsp;</div><div>&nbsp;</div>
+== S3&nbsp; ==
+<div>&nbsp;</div><div>Using both FsShell ­cp and DistCp: &nbsp;</div><div>&nbsp;</div><div>● Attempt to copy encrypted data in HDFS to S3&nbsp;</div><div>● Copy data from S3 to an encrypted zone&nbsp;</div><div>&nbsp;</div>
+== Quotas&nbsp; ==
+<div>&nbsp;</div><div>● Verify that quotas are enforced within encryption zones&nbsp;</div><div>○ The encryption XAttrs do not count against diskspace quota usage&nbsp;</div><div>○ Run the count quota commands encrypted dir/files and verify numbers are&nbsp;</div><div>correct&nbsp;</div><div>&nbsp;</div>
+== Trash&nbsp; ==
+<div>&nbsp;</div><div>● Remove encrypted data into the trash successfully or give an appropriate error message&nbsp;</div><div>○ Copy that data back to the encryption zone&nbsp;</div><div>○ Expunge that data from the trash&nbsp;</div><div>&nbsp;</div>
+== Web UI&nbsp; ==
+<div>● Verify the new web UIs for correctness and completeness (KMS server has a new web&nbsp;</div><div>UI)&nbsp;</div><div>● Verify HDFS web UI shows encrypted zones and data properly (use the file browser)&nbsp;</div><div>&nbsp;</div><div>&nbsp;</div>
+== Memory Caching&nbsp; ==
+<div>&nbsp;</div><div>Operation with HDFS caching is not a required exit criteria for the first release. However, we&nbsp;</div><div>should still try to enable/disable caching on data within encrypted zones to see what happens.&nbsp;</div><div>&nbsp;</div>
+== Downstream projects&nbsp; ==
+<div>&nbsp;</div><div>● Run MapReduce R/W jobs on encrypted data.&nbsp;</div><div>○ For example, TeraGen data within an encryption zone, and then run TeraSort and&nbsp;</div><div>TeraValidate.&nbsp;</div><div>&nbsp;</div><div>Other downstream projects such as Hive and Pig will need to test integration with Data at Rest&nbsp;</div><div>Encryption, similar to how they tested integration with ACLs. &nbsp;</div><div>&nbsp;</div>
+== Review documentation&nbsp; ==
+<div>&nbsp;</div><div>● Review the upstream Hadoop documentation for correctness and completeness&nbsp;</div><div>&nbsp;</div>
+== Stress/Performance&nbsp; ==
+<div>&nbsp;</div><div>● Proper operation of the system with multiple zones at scale. This should include stress&nbsp;</div><div>testing of (e.g.) K’s of zones.&nbsp;</div>
