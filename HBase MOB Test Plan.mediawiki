@@ -1,0 +1,875 @@
+= Introduction =
+
+This is an optimized solution for storing records with MOB(Medium Object) files into HBase
+
+== MOB Definition ==
+
+MOB: &nbsp;Medium&nbsp;object. &nbsp;It usually refers to BMOB(binary medium&nbsp;object) and CMOB (character medium&nbsp;object). It can be a PDF document, Word document, image, multimedia object, etc. Unlike typical records, MOB can typically be several hundred KB to several MB in size. (100KB ~ 10MB).
+
+== MOB Characteristics ==
+
+MOB data is typically stored together with its metadata. For example, in ITS(Intelligent Transportation System) field, the metadata (car speed, color, direction, plate number, etc.) of the picture taken by lane camera is extracted before storing MOB (pictures). And the metadata are stored together with MOB.
+
+Write characteristics:
+
+*Write performance is quite critical. MOBs and their metadata need to be stored efficiently.
+*The total data size is quite big.
+*MOBs are seldom updated.
+
+Read characteristics:
+
+*The MOBs are accessed much less than their corresponding metadata. Typically their metadata is accessed for analysis; MOBs are used as archives, and accessed only when user explicitly request them.
+*MOBs are typically accessed in a random way. User typically doesn't scan all MOBs at one batch.
+
+== MOB Design Goals ==
+
+*High performance: (1) Write: Stable low latency and high throughput. Minimize the MOB impact to the HBase when split, compaction etc. (2) Read: Low read latency and good concurrent read performance. Fast scan on the metadata, and fast random read on the MOB data.
+*Consistency for&nbsp;MOB data read/write.
+*Transparency during reading and writing against the MOB data.
+
+== Related Document ==
+
+{| style="width: 500px" border="1" cellspacing="1" cellpadding="1"
+|-
+! style="background-color: rgb(153,204,255)" scope="col" | Name
+! style="background-color: rgb(153,204,255)" scope="col" | Description
+|-
+| 
+[https://issues.apache.org/jira/i#browse/HBASE-11339 HBASE-11339]
+
+| 
+JIRA entry for MOB feature in Apache HBase project
+
+|-
+| design doc
+| 
+Currently the latest version is the attachment &nbsp;'HBase MOB Design-v4.pdf' on JIRA entry&nbsp;[https://issues.apache.org/jira/i#browse/HBASE-11339 HBASE-11339]
+
+|-
+| [https://github.com/intel-hadoop/HBase-LOB Current Dev Branch]
+| <div id="imcontent" dir="ltr"><br/></div><div dir="ltr"><span dir="ltr" style="font-family:'Segoe UI';word-wrap:break-word;color:#000000;font-size:10pt;direction:ltr">Dev Branch on GitHub (intel-hadoop account):&nbsp;</span>[https://github.com/JingchengDu/hbase/tree/hbase-11339 https://github.com/JingchengDu/hbase/tree/hbase-11339]</div><div dir="ltr"><br/></div>
+|-
+| user level document
+| Currently the latest version is the attachment &nbsp;'MOB user guide_v2.docx' on JIRA entry&nbsp;[https://issues.apache.org/jira/i#browse/HBASE-11339 HBASE-11339]
+|}
+
+== Status Tracking ==
+
+DEV status:
+
+*MOB feature has been divided into several sub-features, which are indicated by several sub JIRA entries under HBASE-11339.
+*Currently the HBASE-11643(Read and write MOB in HBase) , HBASE-11647(MOB integration testing) and HBASE-11901(Improve the value size of the reference cell in mob column) have been committed to Apache hbase-11339 branch. This branch will be merged back to Apache HBase trunk after all sub-features are completed in future.
+*For other sub features, &nbsp;the development and code review is in progress (e.g. Snapshot for MOB, Metrics for MOB etc.)
+
+QA status:
+
+*Test plan is completed according to latest feature design change. &nbsp;Test case development is in progress while depends on feature complete.
+*For unit test and integration test, test has been conducted continuously and 10+ issues have been reported/fixed/verified.
+*For functionality test, now 30+ functionality test cases have been developed, and more test cases will be added along with dev progress. 2 issues have been reported/fixed/verified so far.
+*For performance test, it's mainly focused on MOB data insertion and random read. The test drivers/cases have been ready, and 1st round performance data has been collected and the result is good and expected.
+*For failure test, basic test with ChaosMonkey has been conducted and no obvious issue is found. Will conduct full test after feature complete and functionality test fully passed.
+
+= Test Category/Scenario Summary =
+
+{| border="1" cellspacing="1" cellpadding="1" style="width: 800px;"
+|-
+! scope="row" style="background-color: rgb(153, 204, 255);" | Test Category
+! scope="col" style="background-color: rgb(153, 204, 255);" | Test Scenario
+! scope="col" style="background-color: rgb(153, 204, 255);" | Description
+! scope="col" style="background-color: rgb(153, 204, 255);" | Planed Test Case No.
+! scope="col" style="background-color: rgb(153, 204, 255);" | Test &nbsp;Case Dev Status
+! scope="col" style="background-color: rgb(153, 204, 255);" | Test Result
+|-
+! scope="row" | Integration Test
+| MOB integration test
+| 
+Use HBase IntegrationTest framework/driver to test MOB data read & write, along with Sweep Tool enabled.
+
+*IntegrationTestIngestMOB
+
+| 1
+| 100%
+| 
+[https://github.com/intel-hadoop/HBase-LOB/issues/2 Issue 2]
+
+[https://github.com/intel-hadoop/HBase-LOB/issues/7 Issue 7]
+
+[https://github.com/intel-hadoop/HBase-LOB/issues/8 Issue 8]
+
+[https://github.com/intel-hadoop/HBase-LOB/issues/9 Issue 9]
+
+[https://github.com/intel-hadoop/HBase-LOB/issues/10 Issue 10]
+
+[https://github.com/intel-hadoop/HBase-LOB/issues/11 Issue 11]
+
+[https://github.com/intel-hadoop/HBase-LOB/issues/12 Issue 12]
+
+[https://github.com/intel-hadoop/HBase-LOB/issues/13 Issue 13]
+
+
+
+|-
+! scope="row" | '''Functionality Test'''
+| 
+HTable APITest (CRUD, Batch, Scan etc.)
+
+| 
+Test MOB functionality via HTable API:
+
+*CRUD (Put, Get, Delete, Append, Increment etc.)
+*Batch
+*Scan (Scan, Scan With Filter)
+
+, to validate whether there is any conformance issue when MOB is used.
+
+| &nbsp;14
+| 100%
+| 
+[https://github.com/intel-hadoop/HBase-LOB/issues/1 Issue 1]
+
+[https://github.com/intel-hadoop/HBase-LOB/issues/3 Issue 3]
+
+|-
+! scope="row" | <br/>
+| HBase Administration Operation Test
+| 
+Test MOB functionality via HBase Administration operations:
+
+*Table Create/Drop/Enable/Disable
+*Alter Table Schema
+*Compaction
+*Split
+
+, to validate whether there is any conformance issue when MOB is used.
+
+| &nbsp;10
+| 20%
+| -
+|-
+! scope="row" | <br/>
+| MOB Housekeeping Test
+| 
+Validate the correctness of the following 2 housekeeping ways which MOB supports:
+
+*Delete expired MOB files according to the TTL in the column family (triggered by compaction)
+*Use sweeper tool to clean the unused and expired MOB data (triggered by user)
+
+| &nbsp;18
+| -
+| -
+|-
+! scope="row" | <br/>
+| MOB HBase Snapshot Support Testing
+| 
+Validate whether hbase snapshot feature could be well supported when MOB is enabled. The following test points need to be covered:
+
+*take a snapshot
+*clone asnapshot
+*restore a snapshot
+*list snapshot
+*remove snapshot
+*exporting a snapshot to another cluster
+
+| 12
+| 80%
+| -
+|-
+! scope="row" | '''Performance Test'''
+| MOB data insertion performance (No WAL)
+| 
+When WAL is disabled:
+
+Collect the performance data of MOB table&nbsp;data write, for specific MOB data size (e.g. 5M)
+
+Compare it with non-MOB table data write.
+
+| &nbsp;2
+| 100%
+| -
+|-
+! scope="row" | <br/>
+| MOB data insertion performance (With WAL)
+| 
+When WAL is enabled:
+
+Collect the performance data of MOB table&nbsp;data write, for specific MOB data size (e.g. 5M)
+
+Compare it with non-MOB table data write.
+
+| 2
+| 100%
+| <br/>
+|-
+! scope="row" | <br/>
+| MOB data random get performance
+| 
+Collect the performance data of MOB table&nbsp;data random get, for specific MOB data size (e.g. 5M)
+
+Compare it with non-MOB table&nbsp;data random get.
+
+| 2
+| 100%
+| -
+|-
+! scope="row" | <br/>
+| MOB data sequential scan performance
+| 
+Collect the performance data of MOB table&nbsp;data sequential scan, for specific MOB data size (e.g. 5M)
+
+Compare it with non-MOB table&nbsp;data sequential&nbsp;scan.
+
+| 2
+| 100%
+| -
+|-
+! scope="row" | '''Failure Test'''
+| Basic failure test with Chaos Monkey mechanism
+| 
+This test is based on MOB integration test, and could be considered an enhancement for it. &nbsp;We can use '-m XXXX' input param to specify a failure mode and trigger&nbsp;Chaos Monkey:
+
+*IntegrationTestIngestMOB&nbsp;-m serverKilling
+*IntegrationTestIngestMOB -m slowDeterministic
+
+| 2
+| 100%
+| No issue found so far.
+|-
+! scope="row" | <br/>
+| HBase Region Server Down
+| 
+Validate the correctness of all the functionality test cases, when there are 1~2 HBase region servers down.
+
+(Suppose data replication is 3)
+
+| &nbsp;54
+| -
+| -
+|-
+! scope="row" | <br/>
+| HDFS Datanode Down
+| 
+Validate the correctness of all the functionality test cases, when there are 1~2 HDFS datanode servers down.
+
+(Suppose data replication is 3)
+
+| &nbsp;54
+| -
+| -
+|}
+
+= Integration Test =
+
+This is to use HBase IntegrationTest framework/driver to test the functionality of MOB data read & write, along with Sweep Tool enabled.&nbsp;
+
+Command:
+<div>&nbsp; &nbsp; &nbsp; &nbsp; '''sudo -u hbase hbase org.apache.hadoop.hbase.IntegrationTestIngestMOB'''</div>
+Please refer to&nbsp;[[MOB IntegrationTest Support|here]]&nbsp;for see detail task assignment plan.
+<div><br/></div>
+= Functionality Test =
+
+== HTable API Test ==
+
+{| border="1" cellspacing="1" cellpadding="1" style="width: 800px;"
+|-
+! scope="col" style="background-color: rgb(153, 204, 255);" | #
+! scope="col" style="background-color: rgb(153, 204, 255); width: 150px;" | Test Suite
+! scope="col" style="background-color: rgb(153, 204, 255);" | Test Case
+! scope="col" style="background-color: rgb(153, 204, 255);" | 
+Description
+
+! scope="col" style="background-color: rgb(153, 204, 255);" | &nbsp;Covered HTable Operation
+! scope="col" style="background-color: rgb(153, 204, 255);" | Test Result
+|-
+| 1
+| 
+CRUD Test
+
+| 
+testPutDataBasic
+
+| Validate the basic functionality for MOB Put/Get
+| Put, Get
+| -
+|-
+| 2
+| <br/>
+| 
+testPutDataTwice
+
+| Validate the functionality for MOB Put/Get, &nbsp;by put on one row twice
+| Put, Get
+| -
+|-
+| 3
+| <br/>
+| 
+testCheckAndPut
+
+| 
+Validate the functionality for MOB CheckAndPut: &nbsp;Put one row first, use checkAndPut to update it, and then check the updated result.
+
+| CheckAntPut, Get
+| -
+|-
+| 4
+| <br/>
+| 
+testCheckAndDelete
+
+| Validate the functionality for MOB CheckAndDelete: &nbsp;Put one row first, use checkAndDelete to delete it, and then check the result.
+| CheckAndDelete, Get
+| -
+|-
+| 5
+| <br/>
+| 
+testAppend
+
+| Validate the functionality for MOB Append: &nbsp;Put one row first, use Append to update it, and then check the updated result.
+| Append, Get
+| -
+|-
+| 6
+| <br/>
+| 
+testMutateRowPut
+
+| Validate the functionality for MOB MutateRow(Put): &nbsp;
+| MutateRowAdd, Get
+| -
+|-
+| 7
+| <br/>
+| 
+testMutateRowDelete
+
+| Validate the functionality for MOB MutateRow(Delete):
+| MutateRowDelete,&nbsp;Get
+| -
+|-
+| 8
+| <br/>
+| 
+testIncrement
+
+| 
+This is just a compatibility test, to see whether Increment will be impacted when some column family enabled MOB
+
+| Increment,&nbsp;Get
+| -
+|-
+| 9
+| <br/>
+| 
+testIncrementColumnValueWithLog
+
+| 
+This is just a compatibility test, to see whether IncrementColumnValue&nbsp;will be impacted when some column family enabled MOB
+
+| incrementColumnValue,&nbsp;Get
+| -
+|-
+| 10
+| <br/>
+| 
+testIncrementColumnValueOverflow
+
+| 
+This is just a compatibility test, to see whether IncrementColumnValue&nbsp;will be impacted when some column family enabled MOB
+
+| incrementColumnValue,&nbsp;Get
+| -
+|-
+| 11
+| Batch Test
+| 
+testBatch
+
+| Validate the functionality for MOB Put/Get/Append/Increment etc. by calling HTable batch api
+| Batch (Put, Append, Increment, Get etc.)
+| -
+|-
+| 12
+| Scan Test
+| 
+testScanByQualifier
+
+| Validate the functionality for MOB Scan, by Column Qualifier
+| Put, Scan
+| -
+|-
+| 13
+| <br/>
+| 
+testScanWithFilter
+
+| Validate the functionality for MOB Scan, by setting a specific filter for scan
+| Put, Scan
+| -
+|-
+| 14
+| <br/>
+| 
+testPutAndScanForMultipleMOBs
+
+| Perform multiple put operations to insert multiple MOBs to different rows, and then use scan to query the result.
+| Put, Scan
+| -
+|}
+
+== HBase Administration Operation Test ==
+
+{| border="1" cellspacing="1" cellpadding="1" style="width: 500px;"
+|-
+! scope="col" style="background-color: rgb(153, 204, 255);" | #
+! scope="col" style="background-color: rgb(153, 204, 255);" | Test Suite&nbsp;
+! scope="col" style="background-color: rgb(153, 204, 255);" | Test Case
+! scope="col" style="background-color: rgb(153, 204, 255);" | Test Result
+|-
+| 1
+| Table Create/Drop/Enable/Disable
+| Create&nbsp;Table Normally
+| -
+|-
+| 2
+| <br/>
+| Drop Table Normally
+| -
+|-
+| 3
+| <br/>
+| Create&nbsp;Table Twice
+| -
+|-
+| 4
+| <br/>
+| Drop Table Twice
+| -
+|-
+| 5
+| <br/>
+| Re-create Table (Create -> Drop -> Create)
+| -
+|-
+| 6
+| <br/>
+| Enable/Disable Table Normally
+| -
+|-
+| 7
+| Alter Table Schema
+| 
+Column Family Modification
+
+| -
+|-
+| 8
+| colspan="1" | Compaction<br/>
+| 
+Major Compaction
+
+| -
+|-
+| 9
+| colspan="1" | <br/>
+| 
+Minor Compaction
+
+| -
+|-
+| 10
+| Split
+| 
+Table Split
+
+| -
+|}
+
+== Housekeeping Test ==
+
+{| border="1" cellspacing="1" cellpadding="1" style="width: 500px;"
+|-
+! scope="col" style="background-color: rgb(153, 204, 255);" | #
+! scope="col" style="background-color: rgb(153, 204, 255);" | Test Suite
+! scope="col" style="background-color: rgb(153, 204, 255);" | Test Case
+! scope="col" style="background-color: rgb(153, 204, 255);" | Test Result
+|-
+| 1
+| colspan="1" | 
+ExpiredMobFileCleaner Test
+
+| 
+Positive Case:
+
+*MOB file expired
+*minVersion==0
+
+| -
+|-
+| 2
+| colspan="1" | <br/>
+| 
+Negative Case:
+
+*MOB file expired
+*minVersion!=0
+
+| -
+|-
+| 3
+| colspan="1" | <br/>
+| 
+Negative Case
+
+*MOB file NOT expired
+*minVersion!=0
+
+| -
+|-
+| 4
+| colspan="1" | <br/>
+| 
+Negative Case
+
+*MOB file NOT expired
+*minVersion!=0
+
+| -
+|-
+| 5
+| colspan="1" | Sweep Tool Standalone Test
+| 
+Positive Case:
+
+*MOB file expired
+*minVersion==0
+
+| -
+|-
+| 6
+| colspan="1" | <br/>
+| 
+Positive Case:
+
+*MOB file expired
+*minVersion!=0
+
+| -
+|-
+| 7
+| colspan="1" | <br/>
+| 
+Positive Case:
+
+*MOB file NOT expired
+*MOB file too small (size < configured bytes)
+*Too many records are deleted in MOB file
+
+| -
+|-
+| 8
+| colspan="1" | <br/>
+| 
+Positive Case:
+
+*MOB file NOT expired
+*MOB file too small (size < configured bytes)
+*No record are deleted in MOB file
+
+| -
+|-
+| 9
+| colspan="1" | <br/>
+| 
+Positive Case:
+
+*MOB file NOT expired
+*MOB file NOT small (size >= configured bytes)
+*Too many records are deleted in MOB file
+
+| -
+|-
+| 10
+| colspan="1" | <br/>
+| 
+Negative Case:
+
+*MOB file NOT expired
+*MOB file NOT small (size >= configured bytes)
+*No record are deleted in MOB file
+*minVersion==0
+
+| -
+|-
+| 11
+| colspan="1" | <br/>
+| 
+Negative Case:
+
+*MOB file NOT expired
+*MOB file NOT small (size >= configured bytes)
+*No record are deleted in MOB file
+*minVersion!=0
+
+| -
+|-
+| 12
+| colspan="1" | Sweep Tool Integration Test
+| 
+Start Sweep Tool when there is already a running sweep process. It should quit directly.
+
+| -
+|-
+| 13
+| colspan="1" | <br/>
+| 
+Start Sweep Tool when there is already a major compaction started. It should quit directly.
+
+| -
+|-
+| 14
+| colspan="1" | <br/>
+| 
+Start Major Compaction when there is already a running sweep process. The major compaction should be changed to a minor one.
+
+| -
+|-
+| 15
+| colspan="1" | <br/>
+| 
+Start Major Compaction when there is already a major compaction started.
+
+| -
+|-
+| 16
+| colspan="1" | <br/>
+| 
+Perform&nbsp;'''update&nbsp;'''operation during Sweep Tool&nbsp;running
+
+| -
+|-
+| 17
+| colspan="1" | <br/>
+| 
+Perform '''delete '''operation during Sweep Tool&nbsp;running
+
+| -
+|-
+| 18
+| colspan="1" | HileCleaner Test
+| 
+Create a HBase table with MOB enabled, insert data, take snapshot.
+
+Start a long time scan
+
+Start Sweep Tool to trigger compaction (it will generate archived MOB file, which has a TTL)
+
+Suppose the archived MOB file will NOT be expired according its TTL during the whole scan, then the scan result should NOT be impacted by the Sweep Tool operation.
+
+After a long time, the archived MOB file will be expired.
+
+Start the same scan again, and the scan result will be impacted since the archived MOB file will be invalid(or deleted).
+
+| -
+|}
+
+== HBase Snapshot Support Test ==
+
+{| border="1" cellspacing="1" cellpadding="1" style="width: 500px;"
+|-
+! scope="col" style="background-color: rgb(153, 204, 255);" | #
+! scope="col" style="background-color: rgb(153, 204, 255);" | Test Suite
+! scope="col" style="background-color: rgb(153, 204, 255);" | Test Case
+! scope="col" style="background-color: rgb(153, 204, 255);" | Test Result
+|-
+| 1
+| &nbsp;HBase Snapshot Test
+| take a snapshot (offline)
+| -
+|-
+| 2
+| <br/>
+| take a snapshot (online)
+| -
+|-
+| 3
+| <br/>
+| clone a snapshot
+| -
+|-
+| 4
+| <br/>
+| clone a snapshot (with archived MOB files)
+| <br/>
+|-
+| 5
+| <br/>
+| restore a snapshot
+| -
+|-
+| 6
+| <br/>
+| restore&nbsp;a snapshot (with archived MOB files)
+| <br/>
+|-
+| 7
+| <br/>
+| export a snapshot to another cluster
+| <br/>
+|-
+| 8
+| <br/>
+| export a snapshot to another cluster&nbsp;(with&nbsp;archived MOB files)
+| <br/>
+|-
+| 9
+| <br/>
+| list snapshot (no parameter)
+| -
+|-
+| 10
+| <br/>
+| list snapshot (by regular expression)
+| -
+|-
+| 11
+| <br/>
+| remove snapshot
+| -
+|-
+| 12
+| <br/>
+| snapshot info
+| -
+|}
+
+= Performance Test =
+
+'''Methodology''': &nbsp;Develop plugins (test driver and cases) and add them into SOAK reliability/performance test framework.
+
+The following test scenarios will be covered:
+
+{| style="width: 800px" border="1" cellspacing="1" cellpadding="1"
+|-
+! style="background-color: rgb(153,204,255)" scope="col" | Test Scenario ID
+! style="background-color: rgb(153,204,255)" scope="col" | Test Scenario Name/Description
+! style="background-color: rgb(153,204,255)" scope="col" | Comments
+|-
+| 
+Test Scenario 1
+
+| 
+Data Insertion (With WAL)
+
+| 4clients * 16 threads, Data Size: 500GB
+|-
+| Test Scenario 2
+| 
+Data Insertion (No WAL)
+
+| 4clients * 16 threads, Data Size: 500GB, 1TB
+|-
+| Test Scenario 3
+| 
+Data Random Get
+
+| 4clients * 16 threads,&nbsp; run 20 minutes
+|-
+| Test Scenario 4
+| 
+Data Sequential Scan
+
+| 
+1 client * 1 thread, 10000 records
+
+|}
+
+Please refer to [https://bigdata-wiki.ic.intel.com:8444/wiki/QA%20MOB%20Perf%20Test%20Result here] for detail performance test result.
+
+= Failure Test =
+
+Failure test will validate the correctness of all the MOB functionality test cases, when some non-critical service is down on cluster node. (e.g. )
+
+{| border="1" cellspacing="1" cellpadding="1" style="width: 500px;"
+|-
+! scope="col" style="background-color: rgb(153, 204, 255);" | #
+! scope="col" style="background-color: rgb(153, 204, 255);" | Test Scenario
+! scope="col" style="background-color: rgb(153, 204, 255);" | Functionality Test Cases to Validate
+! scope="col" style="background-color: rgb(153, 204, 255);" | Test Result
+|-
+| 1
+| colspan="1" | Basic failure test with Chaos Monkey mechanism
+| 
+Run MOB integration test with Chaos Monkey enabled -- 'serverKilling' failure mode&nbsp;
+
+&nbsp;(IntegrationTestIngestMOB -m serverKilling)
+
+| No issue found so far
+|-
+| 2
+| colspan="1" | <br/>
+| 
+Run MOB integration test with Chaos Monkey enabled -- 'slowDeterministic' failure mode&nbsp; &nbsp;(IntegrationTestIngestMOB -m slowDeterministic)
+
+| No issue found so far
+|-
+| 3
+| colspan="1" | HBase Region Server Down<br/>
+| 
+HTable APITest
+
+| -
+|-
+| 4
+| colspan="1" | <br/>
+| 
+HBase Administration Operation Test
+
+| -
+|-
+| 5
+| colspan="1" | <br/>
+| 
+&nbsp;MOB Housekeeping Test
+
+| -
+|-
+| 6
+| colspan="1" | <br/>
+| 
+MOB HBase Snapshot Support Testing
+
+| -
+|-
+| 7
+| colspan="1" | HDFS Datanode Server Down<br/>
+| 
+HTable APITest
+
+| -
+|-
+| 8
+| colspan="1" | <br/>
+| 
+HBase Administration Operation Test
+
+| -
+|-
+| 9
+| colspan="1" | <br/>
+| 
+&nbsp;MOB Housekeeping Test
+
+| -
+|-
+| 10
+| colspan="1" | <br/>
+| 
+MOB HBase Snapshot Support Testing
+
+| -
+|}
+
+= Issue Tracking =
+
+Please refer to [https://github.com/intel-hadoop/HBase-LOB/issues/ here] for MOB issue tracking.
