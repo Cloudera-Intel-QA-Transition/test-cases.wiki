@@ -561,7 +561,7 @@ Positive Case:
 | 
 Positive Case:
 
-*MOB file NOT expired
+*MOB file expired
 *MOB file too small (size < configured bytes)
 *Too many records are deleted in MOB file
 
@@ -572,7 +572,7 @@ Positive Case:
 | 
 Positive Case:
 
-*MOB file NOT expired
+*MOB file expired
 *MOB file too small (size < configured bytes)
 *No record are deleted in MOB file
 
@@ -583,7 +583,7 @@ Positive Case:
 | 
 Positive Case:
 
-*MOB file NOT expired
+*MOB file expired
 *MOB file NOT small (size >= configured bytes)
 *Too many records are deleted in MOB file
 
@@ -594,7 +594,7 @@ Positive Case:
 | 
 Negative Case:
 
-*MOB file NOT expired
+*MOB file expired
 *MOB file NOT small (size >= configured bytes)
 *No record are deleted in MOB file
 *minVersion==0
@@ -606,7 +606,7 @@ Negative Case:
 | 
 Negative Case:
 
-*MOB file NOT expired
+*MOB file expired
 *MOB file NOT small (size >= configured bytes)
 *No record are deleted in MOB file
 *minVersion!=0
