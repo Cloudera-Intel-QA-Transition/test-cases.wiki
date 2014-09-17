@@ -57,16 +57,21 @@ Currently the latest version is the attachment &nbsp;'HBase MOB Design-v4.pdf' o
 
 DEV status:
 
-*MOB feature has been divided into several sub-features, which are indicated by several sub JIRA entries under HBASE-11339.
-*Currently the HBASE-11643(Read and write MOB in HBase) , HBASE-11647(MOB integration testing) and HBASE-11901(Improve the value size of the reference cell in mob column) have been committed to Apache hbase-11339 branch. This branch will be merged back to Apache HBase trunk after all sub-features are completed in future.
-*For other sub features, &nbsp;the development and code review is in progress (e.g. Snapshot for MOB, Metrics for MOB etc.)
+*HBASE-11339(MOB feature) has been divided into 8 sub-tasks. 4 sub-tasks as below are planned to committed to Apache & CDH5.2
+*&nbsp; (1) &nbsp;HBASE-11643(Read and write MOB in HBase) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; -- &nbsp; &nbsp;Resolved on Apache hbase-11339 branch
+*<div>&nbsp; (2) &nbsp;HBASE-11647(MOB integration testing) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; -- &nbsp; &nbsp;Resolved on Apache hbase-11339 branch<br/></div>
+*<div>&nbsp; (3) &nbsp;HBASE-11901(Improve the value size of the reference cell in mob column) &nbsp; -- &nbsp; &nbsp;Resolved on Apache hbase-11339 branch</div>
+*<div>&nbsp; (4) &nbsp;HBASE-11644(External MOB compaction tools) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;-- &nbsp; &nbsp;Dev is in progress and plan to commit the patch next week</div>
+*Currently the patches of 3 sub-tasks HBASE-11643, HBASE-11647 and HBASE-11901 have passed the code review and committed to Apache hbase-11339 branch. (this branch will be merged back to Apache HBase trunk in future.)
+*Intel DEV team is still working on the patch for sub-task HBASE-11644 and plan to commit it to &nbsp;Apache hbase-11339 branch next week.
+*According to Intel DEV team, Cloudera DEV team has known this Apache hbase-11339 branch and plan to pick up these patches from it to CDH 5.2.
 
 QA status:
 
-*Test plan is completed according to latest feature design change. &nbsp;Test case development is in progress while depends on feature complete.
-*For unit test and integration test, test has been conducted continuously and 10+ issues have been reported/fixed/verified.
-*For functionality test, now 30+ functionality test cases have been developed, and more test cases will be added along with dev progress. 2 issues have been reported/fixed/verified so far.
-*For performance test, it's mainly focused on MOB data insertion and random read. The test drivers/cases have been ready, and 1st round performance data has been collected and the result is good and expected.
+*Test plan is completed according to latest feature design change. &nbsp;Test case development is in progress and depends on feature complete.
+*For unit test and integration test, test has been conducted continuously and 16 issues have been reported/fixed/verified.
+*For functionality test, now 45+ functionality test cases have been developed, and more test cases will be added along with dev progress. 2 issues have been reported/fixed/verified so far.
+*For performance test, it's mainly focused on MOB data insertion and random read. The test drivers/cases have been ready, and 2 rounds' performance data has been collected and the result is good and expected.
 *For failure test, basic test with ChaosMonkey has been conducted and no obvious issue is found. Will conduct full test after feature complete and functionality test fully passed.
 
 = Test Category/Scenario Summary =
@@ -122,7 +127,7 @@ Test MOB functionality via HTable API:
 
 , to validate whether there is any conformance issue when MOB is used.
 
-| &nbsp;14
+| &nbsp;15
 | 100%
 | 
 [https://github.com/intel-hadoop/HBase-LOB/issues/1 Issue 1]
@@ -138,13 +143,12 @@ Test MOB functionality via HBase Administration operations:
 *Table Create/Drop/Enable/Disable
 *Alter Table Schema
 *Compaction
-*Split
 
 , to validate whether there is any conformance issue when MOB is used.
 
-| &nbsp;10
-| 20%
-| -
+| &nbsp;11
+| 100%
+| PASS
 |-
 ! scope="row" | <br/>
 | MOB Housekeeping Test
@@ -155,8 +159,8 @@ Validate the correctness of the following 2 housekeeping ways which MOB supports
 *Use sweeper tool to clean the unused and expired MOB data (triggered by user)
 
 | &nbsp;18
-| -
-| -
+| 80%
+| In progress. No issue found so far.
 |-
 ! scope="row" | <br/>
 | MOB HBase Snapshot Support Testing
@@ -170,9 +174,11 @@ Validate whether hbase snapshot feature could be well supported when MOB is enab
 *remove snapshot
 *exporting a snapshot to another cluster
 
-| 12
+| 
+12
+
 | 80%
-| -
+| DEV still in progress
 |-
 ! scope="row" | '''Performance Test'''
 | MOB data insertion performance (No WAL)
@@ -183,9 +189,9 @@ Collect the performance data of MOB table&nbsp;data write, for specific MOB data
 
 Compare it with non-MOB table data write.
 
-| &nbsp;2
+| 2
 | 100%
-| -
+| PASS
 |-
 ! scope="row" | <br/>
 | MOB data insertion performance (With WAL)
@@ -198,7 +204,7 @@ Compare it with non-MOB table data write.
 
 | 2
 | 100%
-| <br/>
+| PASS
 |-
 ! scope="row" | <br/>
 | MOB data random get performance
@@ -209,7 +215,7 @@ Compare it with non-MOB table&nbsp;data random get.
 
 | 2
 | 100%
-| -
+| PASS
 |-
 ! scope="row" | <br/>
 | MOB data sequential scan performance
@@ -220,7 +226,7 @@ Compare it with non-MOB table&nbsp;data sequential&nbsp;scan.
 
 | 2
 | 100%
-| -
+| PASS
 |-
 ! scope="row" | '''Failure Test'''
 | Basic failure test with Chaos Monkey mechanism
@@ -232,7 +238,7 @@ This test is based on MOB integration test, and could be considered an enhanceme
 
 | 2
 | 100%
-| No issue found so far.
+| Tested. No issue found so far.
 |-
 ! scope="row" | <br/>
 | HBase Region Server Down
@@ -241,9 +247,9 @@ Validate the correctness of all the functionality test cases, when there are 1~2
 
 (Suppose data replication is 3)
 
-| &nbsp;54
-| -
-| -
+| 56
+| N/A
+| Will do test after all functionality test done
 |-
 ! scope="row" | <br/>
 | HDFS Datanode Down
@@ -252,9 +258,9 @@ Validate the correctness of all the functionality test cases, when there are 1~2
 
 (Suppose data replication is 3)
 
-| &nbsp;54
-| -
-| -
+| 56
+| N/A
+| Will do test after all functionality test done
 |}
 
 = Integration Test =
@@ -289,7 +295,7 @@ testPutDataBasic
 
 | Validate the basic functionality for MOB Put/Get
 | Put, Get
-| -
+| PASS
 |-
 | 2
 | <br/>
@@ -298,7 +304,7 @@ testPutDataTwice
 
 | Validate the functionality for MOB Put/Get, &nbsp;by put on one row twice
 | Put, Get
-| -
+| PASS
 |-
 | 3
 | <br/>
@@ -309,7 +315,7 @@ testCheckAndPut
 Validate the functionality for MOB CheckAndPut: &nbsp;Put one row first, use checkAndPut to update it, and then check the updated result.
 
 | CheckAntPut, Get
-| -
+| PASS
 |-
 | 4
 | <br/>
@@ -318,7 +324,7 @@ testCheckAndDelete
 
 | Validate the functionality for MOB CheckAndDelete: &nbsp;Put one row first, use checkAndDelete to delete it, and then check the result.
 | CheckAndDelete, Get
-| -
+| PASS
 |-
 | 5
 | <br/>
@@ -327,7 +333,7 @@ testAppend
 
 | Validate the functionality for MOB Append: &nbsp;Put one row first, use Append to update it, and then check the updated result.
 | Append, Get
-| -
+| PASS
 |-
 | 6
 | <br/>
@@ -336,7 +342,7 @@ testMutateRowPut
 
 | Validate the functionality for MOB MutateRow(Put): &nbsp;
 | MutateRowAdd, Get
-| -
+| PASS
 |-
 | 7
 | <br/>
@@ -345,7 +351,7 @@ testMutateRowDelete
 
 | Validate the functionality for MOB MutateRow(Delete):
 | MutateRowDelete,&nbsp;Get
-| -
+| PASS
 |-
 | 8
 | <br/>
@@ -356,7 +362,7 @@ testIncrement
 This is just a compatibility test, to see whether Increment will be impacted when some column family enabled MOB
 
 | Increment,&nbsp;Get
-| -
+| PASS
 |-
 | 9
 | <br/>
@@ -367,7 +373,7 @@ testIncrementColumnValueWithLog
 This is just a compatibility test, to see whether IncrementColumnValue&nbsp;will be impacted when some column family enabled MOB
 
 | incrementColumnValue,&nbsp;Get
-| -
+| PASS
 |-
 | 10
 | <br/>
@@ -378,7 +384,7 @@ testIncrementColumnValueOverflow
 This is just a compatibility test, to see whether IncrementColumnValue&nbsp;will be impacted when some column family enabled MOB
 
 | incrementColumnValue,&nbsp;Get
-| -
+| PASS
 |-
 | 11
 | Batch Test
@@ -387,7 +393,7 @@ testBatch
 
 | Validate the functionality for MOB Put/Get/Append/Increment etc. by calling HTable batch api
 | Batch (Put, Append, Increment, Get etc.)
-| -
+| PASS
 |-
 | 12
 | Scan Test
@@ -396,25 +402,34 @@ testScanByQualifier
 
 | Validate the functionality for MOB Scan, by Column Qualifier
 | Put, Scan
-| -
+| PASS
 |-
 | 13
 | <br/>
 | 
-testScanWithFilter
+testScanWithSingleColumnValueFilter
 
-| Validate the functionality for MOB Scan, by setting a specific filter for scan
+| Validate the functionality for MOB Scan, by setting a specific&nbsp;SingleColumnValueFilter&nbsp;for scan
 | Put, Scan
-| -
+| PASS
 |-
 | 14
+| <br/>
+| 
+testScanWithPrefixFilter
+
+| Validate the functionality for MOB Scan, by setting a specific PrefixFilter&nbsp;for scan
+| Put, Scan
+| PASS
+|-
+| 15
 | <br/>
 | 
 testPutAndScanForMultipleMOBs
 
 | Perform multiple put operations to insert multiple MOBs to different rows, and then use scan to query the result.
 | Put, Scan
-| -
+| PASS
 |}
 
 == HBase Administration Operation Test ==
@@ -429,60 +444,63 @@ testPutAndScanForMultipleMOBs
 | 1
 | Table Create/Drop/Enable/Disable
 | Create&nbsp;Table Normally
-| -
+| PASS
 |-
 | 2
 | <br/>
 | Drop Table Normally
-| -
+| PASS
 |-
 | 3
 | <br/>
 | Create&nbsp;Table Twice
-| -
+| PASS
 |-
 | 4
 | <br/>
 | Drop Table Twice
-| -
+| PASS
 |-
 | 5
 | <br/>
 | Re-create Table (Create -> Drop -> Create)
-| -
+| PASS
 |-
 | 6
 | <br/>
 | Enable/Disable Table Normally
-| -
+| PASS
 |-
 | 7
 | Alter Table Schema
 | 
-Column Family Modification
+Modify Column Test (add column, delete column, re-add column, modify column)
 
-| -
+| PASS
 |-
 | 8
+| <br/>
+| Modify Table Test (modify column family for which MOB is enabled)
+| PASS
+|-
+| 9
+| <br/>
+| Modify Table Test (modify column family for which MOB is not enabled)
+| PASS
+|-
+| 10
 | colspan="1" | Compaction<br/>
 | 
 Major Compaction
 
-| -
+| PASS
 |-
-| 9
+| 11
 | colspan="1" | <br/>
 | 
 Minor Compaction
 
-| -
-|-
-| 10
-| Split
-| 
-Table Split
-
-| -
+| PASS
 |}
 
 == Housekeeping Test ==
@@ -614,7 +632,7 @@ Negative Case:
 | -
 |-
 | 12
-| colspan="1" | Sweep Tool Integration Test
+| colspan="1" | Sweep Tool Integration Test (Manual)
 | 
 Start Sweep Tool when there is already a running sweep process. It should quit directly.
 
