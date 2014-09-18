@@ -181,19 +181,6 @@ Validate whether hbase snapshot feature could be well supported when MOB is enab
 | DEV still in progress
 |-
 ! scope="row" | '''Performance Test'''
-| MOB data insertion performance (No WAL)
-| 
-When WAL is disabled:
-
-Collect the performance data of MOB table&nbsp;data write, for specific MOB data size (e.g. 5M)
-
-Compare it with non-MOB table data write.
-
-| 2
-| 100%
-| PASS
-|-
-! scope="row" | <br/>
 | MOB data insertion performance (With WAL)
 | 
 When WAL is enabled:
@@ -779,30 +766,24 @@ Test Scenario 1
 | 
 Data Insertion (With WAL)
 
-| 4clients * 16 threads, Data Size: 500GB
+| 64 threads on 4clients, to insert 500GB data (5M per record)
 |-
 | Test Scenario 2
 | 
-Data Insertion (No WAL)
-
-| 4clients * 16 threads, Data Size: 500GB, 1TB
-|-
-| Test Scenario 3
-| 
 Data Random Get
 
-| 4clients * 16 threads,&nbsp; run 20 minutes
+| 64 threads on 4clients, &nbsp;to random get for 20 minutes
 |-
-| Test Scenario 4
+| Test Scenario 3
 | 
 Data Sequential Scan
 
 | 
-1 client * 1 thread, 10000 records
+1 thread on single client, to scan 10000 records
 
 |}
 
-Please refer to [https://bigdata-wiki.ic.intel.com:8444/wiki/QA%20MOB%20Perf%20Test%20Result here] for detail performance test result.
+Please refer to [[QA MOB Perf Test Result 2nd|here]] for detail performance test result.
 
 = Failure Test =
 
