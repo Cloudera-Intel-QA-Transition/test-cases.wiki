@@ -57,20 +57,20 @@ Currently the latest version is the attachment &nbsp;'HBase MOB Design-v4.pdf' o
 
 DEV status:
 
-*HBASE-11339(MOB feature) has been divided into 8 sub-tasks. 4 sub-tasks as below are planned to committed to Apache & CDH5.2
+*HBASE-11339(MOB feature) has been divided into serveral sub-tasks. 4 sub-tasks as below are planned to committed to Apache & CDH5.2
 *&nbsp; (1) &nbsp;HBASE-11643(Read and write MOB in HBase) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; -- &nbsp; &nbsp;Resolved on Apache hbase-11339 branch
 *<div>&nbsp; (2) &nbsp;HBASE-11647(MOB integration testing) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; -- &nbsp; &nbsp;Resolved on Apache hbase-11339 branch<br/></div>
 *<div>&nbsp; (3) &nbsp;HBASE-11901(Improve the value size of the reference cell in mob column) &nbsp; -- &nbsp; &nbsp;Resolved on Apache hbase-11339 branch</div>
-*<div>&nbsp; (4) &nbsp;HBASE-11644(External MOB compaction tools) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;-- &nbsp; &nbsp;Dev is in progress and plan to commit the patch next week</div>
+*<div>&nbsp; (4) &nbsp;HBASE-11644(External MOB compaction tools) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;-- &nbsp; &nbsp;Patch available and plan to commit the patch next week</div>
 *Currently the patches of 3 sub-tasks HBASE-11643, HBASE-11647 and HBASE-11901 have passed the code review and committed to Apache hbase-11339 branch. (this branch will be merged back to Apache HBase trunk in future.)
-*Intel DEV team is still working on the patch for sub-task HBASE-11644 and plan to commit it to &nbsp;Apache hbase-11339 branch next week.
-*According to Intel DEV team, Cloudera DEV team has known this Apache hbase-11339 branch and plan to pick up these patches from it to CDH 5.2.
+*Intel DEV team has generated the patch for sub-task HBASE-11644 and now it's under review. Plan to commit it to &nbsp;Apache hbase-11339 branch next week.
+*According to Intel DEV team, Cloudera DEV team has known this Apache hbase-11339 branch and has started to pick up these patches to CDH 5.2.
 
 QA status:
 
 *Test plan is completed according to latest feature design change. &nbsp;Test case development is in progress and depends on feature complete.
 *For unit test and integration test, test has been conducted continuously and 16 issues have been reported/fixed/verified.
-*For functionality test, now 45+ functionality test cases have been developed, and more test cases will be added along with dev progress. 2 issues have been reported/fixed/verified so far.
+*For functionality test, now 45+ functionality test cases have been developed, and more test cases will be added along with dev progress. 1st round functionality test for current completed sub-features has been done. 2 issues have been reported/fixed/verified so far.&nbsp;
 *For performance test, it's mainly focused on MOB data insertion and random read. The test drivers/cases have been ready, and 2 rounds' performance data has been collected and the result is good and expected.
 *For failure test, basic test with ChaosMonkey has been conducted and no obvious issue is found. Will conduct full test after feature complete and functionality test fully passed.
 
