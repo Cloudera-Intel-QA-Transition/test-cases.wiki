@@ -64,7 +64,7 @@ DEV status:
 *<div>&nbsp; (4) &nbsp;HBASE-11644(External MOB compaction tools) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;-- &nbsp; &nbsp;Patch available and plan to commit the patch next week</div>
 *Currently the patches of 3 sub-tasks HBASE-11643, HBASE-11647 and HBASE-11901 have passed the code review and committed to Apache hbase-11339 branch. (this branch will be merged back to Apache HBase trunk in future.)
 *Intel DEV team has generated the patch for sub-task HBASE-11644 and now it's under review. Plan to commit it to &nbsp;Apache hbase-11339 branch next week.
-*According to Intel DEV team, Cloudera DEV team has known this Apache hbase-11339 branch and has started to pick up these patches to CDH 5.2.
+*According to Intel DEV team, Cloudera DEV team has known this Apache hbase-11339 branch, and Jon from Cloudera is working on back-porting it to CDH 5.2.&nbsp;
 
 QA status:
 
