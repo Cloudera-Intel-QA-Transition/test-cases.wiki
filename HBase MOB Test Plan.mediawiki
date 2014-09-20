@@ -57,21 +57,16 @@ Currently the latest version is the attachment &nbsp;'HBase MOB Design-v4.pdf' o
 
 DEV status:
 
-*HBASE-11339(MOB feature) has been divided into serveral sub-tasks. 4 sub-tasks as below are planned to committed to Apache & CDH5.2
-*&nbsp; (1) &nbsp;HBASE-11643(Read and write MOB in HBase) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; -- &nbsp; &nbsp;Resolved on Apache hbase-11339 branch
-*<div>&nbsp; (2) &nbsp;HBASE-11647(MOB integration testing) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; -- &nbsp; &nbsp;Resolved on Apache hbase-11339 branch<br/></div>
-*<div>&nbsp; (3) &nbsp;HBASE-11901(Improve the value size of the reference cell in mob column) &nbsp; -- &nbsp; &nbsp;Resolved on Apache hbase-11339 branch</div>
-*<div>&nbsp; (4) &nbsp;HBASE-11644(External MOB compaction tools) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;-- &nbsp; &nbsp;Patch available and plan to commit the patch next week</div>
-*Currently the patches of 3 sub-tasks HBASE-11643, HBASE-11647 and HBASE-11901 have passed the code review and committed to Apache hbase-11339 branch. (this branch will be merged back to Apache HBase trunk in future.)
-*Intel DEV team has generated the patch for sub-task HBASE-11644 and now it's under review. Plan to commit it to &nbsp;Apache hbase-11339 branch next week.
-*According to Intel DEV team, Cloudera DEV team has known this Apache hbase-11339 branch, and Jon from Cloudera is working on back-porting it to CDH 5.2.&nbsp;
+*HBASE-11339(MOB feature) has been divided into 10 sub-tasks.
+*7 of 10 sub-tasks have been resolved and the patches have been committed to Apache hbase-11339 branch. (this branch will be merged back to Apache HBase trunk in future.). Jon from Cloudera is working on back-porting them to CDH 5.2.
+*The left 3 sub-tasks will NOT target CDH5.2, and the development work is in progress.
 
 QA status:
 
-*Test plan is completed according to latest feature design change. &nbsp;Test case development is in progress and depends on feature complete.
+*Test plan is completed according to latest feature design change. &nbsp;Test case dev for CDH5.2 target sub-tasks has almost been completed. Test case dev for other sub-tasks is in progress and depends on feature complete.
 *For unit test and integration test, test has been conducted continuously and 16 issues have been reported/fixed/verified.
-*For functionality test, now 45+ functionality test cases have been developed, and more test cases will be added along with dev progress. 1st round functionality test for current completed sub-features has been done. 2 issues have been reported/fixed/verified so far.&nbsp;
-*For performance test, it's mainly focused on MOB data insertion and random read. The test drivers/cases have been ready, and 2 rounds' performance data has been collected and the result is good and expected.
+*For functionality test, now 45+ functionality test cases have been developed. 1st round functionality test for current completed sub-features has been done. 2 issues have been reported/fixed/verified so far.&nbsp;
+*For performance test, it's mainly focused on MOB data insertion, data random read and data sequential scan. The test drivers/cases have been ready. Performance data collection and analysis have been completed after 3 rounds' testing and the result is good as expected.
 *For failure test, basic test with ChaosMonkey has been conducted and no obvious issue is found. Will conduct full test after feature complete and functionality test fully passed.
 
 = Test Category/Scenario Summary =
@@ -158,8 +153,8 @@ Validate the correctness of the following 2 housekeeping ways which MOB supports
 *Delete expired MOB files according to the TTL in the column family (triggered by compaction)
 *Use sweeper tool to clean the unused and expired MOB data (triggered by user)
 
-| &nbsp;18
-| 80%
+| &nbsp;17
+| 90%
 | In progress. No issue found so far.
 |-
 ! scope="row" | <br/>
@@ -177,8 +172,8 @@ Validate whether hbase snapshot feature could be well supported when MOB is enab
 | 
 12
 
-| 80%
-| DEV still in progress
+| 70%
+| NOT target CDH5.2 now. DEV in progress.
 |-
 ! scope="row" | '''Performance Test'''
 | MOB data insertion performance (With WAL)
@@ -225,7 +220,7 @@ This test is based on MOB integration test, and could be considered an enhanceme
 
 | 2
 | 100%
-| Tested. No issue found so far.
+| PASS
 |-
 ! scope="row" | <br/>
 | HBase Region Server Down
@@ -234,7 +229,7 @@ Validate the correctness of all the functionality test cases, when there are 1~2
 
 (Suppose data replication is 3)
 
-| 56
+| 55
 | N/A
 | Will do test after all functionality test done
 |-
@@ -245,7 +240,7 @@ Validate the correctness of all the functionality test cases, when there are 1~2
 
 (Suppose data replication is 3)
 
-| 56
+| 55
 | N/A
 | Will do test after all functionality test done
 |}
@@ -509,7 +504,7 @@ Positive Case:
 *MOB file expired
 *minVersion==0
 
-| -
+| PASS
 |-
 | 2
 | colspan="1" | <br/>
@@ -519,7 +514,7 @@ Negative Case:
 *MOB file expired
 *minVersion!=0
 
-| -
+| PASS
 |-
 | 3
 | colspan="1" | <br/>
@@ -529,7 +524,7 @@ Negative Case
 *MOB file NOT expired
 *minVersion!=0
 
-| -
+| PASS
 |-
 | 4
 | colspan="1" | <br/>
@@ -539,7 +534,7 @@ Negative Case
 *MOB file NOT expired
 *minVersion!=0
 
-| -
+| PASS
 |-
 | 5
 | colspan="1" | Sweep Tool Standalone Test
@@ -549,7 +544,7 @@ Positive Case:
 *MOB file expired
 *minVersion==0
 
-| -
+| PASS
 |-
 | 6
 | colspan="1" | <br/>
@@ -559,7 +554,7 @@ Positive Case:
 *MOB file expired
 *minVersion!=0
 
-| -
+| PASS
 |-
 | 7
 | colspan="1" | <br/>
@@ -570,7 +565,7 @@ Positive Case:
 *MOB file too small (size < configured bytes)
 *Too many records are deleted in MOB file
 
-| -
+| PASS
 |-
 | 8
 | colspan="1" | <br/>
@@ -581,7 +576,7 @@ Positive Case:
 *MOB file too small (size < configured bytes)
 *No record are deleted in MOB file
 
-| -
+| PASS
 |-
 | 9
 | colspan="1" | <br/>
@@ -592,7 +587,7 @@ Positive Case:
 *MOB file NOT small (size >= configured bytes)
 *Too many records are deleted in MOB file
 
-| -
+| PASS
 |-
 | 10
 | colspan="1" | <br/>
@@ -604,7 +599,7 @@ Negative Case:
 *No record are deleted in MOB file
 *minVersion==0
 
-| -
+| PASS
 |-
 | 11
 | colspan="1" | <br/>
@@ -616,7 +611,7 @@ Negative Case:
 *No record are deleted in MOB file
 *minVersion!=0
 
-| -
+| PASS
 |-
 | 12
 | colspan="1" | Sweep Tool Integration Test (Manual)
@@ -657,23 +652,6 @@ Perform&nbsp;'''update&nbsp;'''operation during Sweep Tool&nbsp;running
 | colspan="1" | <br/>
 | 
 Perform '''delete '''operation during Sweep Tool&nbsp;running
-
-| -
-|-
-| 18
-| colspan="1" | HileCleaner Test
-| 
-Create a HBase table with MOB enabled, insert data, take snapshot.
-
-Start a long time scan
-
-Start Sweep Tool to trigger compaction (it will generate archived MOB file, which has a TTL)
-
-Suppose the archived MOB file will NOT be expired according its TTL during the whole scan, then the scan result should NOT be impacted by the Sweep Tool operation.
-
-After a long time, the archived MOB file will be expired.
-
-Start the same scan again, and the scan result will be impacted since the archived MOB file will be invalid(or deleted).
 
 | -
 |}
@@ -803,14 +781,14 @@ Run MOB integration test with Chaos Monkey enabled -- 'serverKilling' failure mo
 
 &nbsp;(IntegrationTestIngestMOB -m serverKilling)
 
-| No issue found so far
+| PASS
 |-
 | 2
 | colspan="1" | <br/>
 | 
 Run MOB integration test with Chaos Monkey enabled -- 'slowDeterministic' failure mode&nbsp; &nbsp;(IntegrationTestIngestMOB -m slowDeterministic)
 
-| No issue found so far
+| PASS
 |-
 | 3
 | colspan="1" | HBase Region Server Down<br/>
