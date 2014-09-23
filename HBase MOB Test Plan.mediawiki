@@ -153,7 +153,7 @@ Validate the correctness of the following 2 housekeeping ways which MOB supports
 *Delete expired MOB files according to the TTL in the column family (triggered by compaction)
 *Use sweeper tool to clean the unused and expired MOB data (triggered by user)
 
-| &nbsp;17
+| &nbsp;16
 | 90%
 | In progress. No issue found so far.
 |-
@@ -229,7 +229,7 @@ Validate the correctness of all the functionality test cases, when there are 1~2
 
 (Suppose data replication is 3)
 
-| 55
+| 54
 | N/A
 | Will do test after all functionality test done
 |-
@@ -240,7 +240,7 @@ Validate the correctness of all the functionality test cases, when there are 1~2
 
 (Suppose data replication is 3)
 
-| 55
+| 54
 | N/A
 | Will do test after all functionality test done
 |}
@@ -618,42 +618,35 @@ Negative Case:
 | 
 Start Sweep Tool when there is already a running sweep process. It should quit directly.
 
-| -
+| PASS
 |-
 | 13
 | colspan="1" | <br/>
 | 
 Start Sweep Tool when there is already a major compaction started. It should quit directly.
 
-| -
+| PASS
 |-
 | 14
 | colspan="1" | <br/>
 | 
 Start Major Compaction when there is already a running sweep process. The major compaction should be changed to a minor one.
 
-| -
+| PASS
 |-
 | 15
 | colspan="1" | <br/>
 | 
-Start Major Compaction when there is already a major compaction started.
+Perform&nbsp;'''update&nbsp;'''operation during Sweep Tool&nbsp;running, and then read the updated data. Sweep tool should NOT impact the data consistency.
 
-| -
+| PASS
 |-
 | 16
 | colspan="1" | <br/>
 | 
-Perform&nbsp;'''update&nbsp;'''operation during Sweep Tool&nbsp;running
+Perform '''delete '''operation during Sweep Tool&nbsp;running, and then read the deleted data. Sweep tool should NOT impact the data consistency.
 
-| -
-|-
-| 17
-| colspan="1" | <br/>
-| 
-Perform '''delete '''operation during Sweep Tool&nbsp;running
-
-| -
+| PASS
 |}
 
 == HBase Snapshot Support Test ==
