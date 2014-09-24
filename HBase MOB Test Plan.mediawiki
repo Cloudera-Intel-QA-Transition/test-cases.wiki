@@ -1,483 +1,845 @@
-Introduction
+= Introduction =
 
 This is an optimized solution for storing records with MOB(Medium Object) files into HBase
 
-MOB Definition
+== MOB Definition ==
 
-MOB:  Medium object.  It usually refers to BMOB(binary medium object) and CMOB (character medium object). It can be a PDF document, Word document, image, multimedia object, etc. Unlike typical records, MOB can typically be several hundred KB to several MB in size. (100KB ~ 10MB).
+MOB: &nbsp;Medium&nbsp;object. &nbsp;It usually refers to BMOB(binary medium&nbsp;object) and CMOB (character medium&nbsp;object). It can be a PDF document, Word document, image, multimedia object, etc. Unlike typical records, MOB can typically be several hundred KB to several MB in size. (100KB ~ 10MB).
 
-MOB Characteristics
+== MOB Characteristics ==
 
 MOB data is typically stored together with its metadata. For example, in ITS(Intelligent Transportation System) field, the metadata (car speed, color, direction, plate number, etc.) of the picture taken by lane camera is extracted before storing MOB (pictures). And the metadata are stored together with MOB.
 
 Write characteristics:
 
-Write performance is quite critical. MOBs and their metadata need to be stored efficiently.
-The total data size is quite big.
-MOBs are seldom updated.
+*Write performance is quite critical. MOBs and their metadata need to be stored efficiently.
+*The total data size is quite big.
+*MOBs are seldom updated.
+
 Read characteristics:
 
-The MOBs are accessed much less than their corresponding metadata. Typically their metadata is accessed for analysis; MOBs are used as archives, and accessed only when user explicitly request them.
-MOBs are typically accessed in a random way. User typically doesn't scan all MOBs at one batch.
-MOB Design Goals
+*The MOBs are accessed much less than their corresponding metadata. Typically their metadata is accessed for analysis; MOBs are used as archives, and accessed only when user explicitly request them.
+*MOBs are typically accessed in a random way. User typically doesn't scan all MOBs at one batch.
 
-High performance: (1) Write: Stable low latency and high throughput. Minimize the MOB impact to the HBase when split, compaction etc. (2) Read: Low read latency and good concurrent read performance. Fast scan on the metadata, and fast random read on the MOB data.
-Consistency for MOB data read/write.
-Transparency during reading and writing against the MOB data.
-Related Document
+== MOB Design Goals ==
 
-Name	Description
-HBASE-11339
+*High performance: (1) Write: Stable low latency and high throughput. Minimize the MOB impact to the HBase when split, compaction etc. (2) Read: Low read latency and good concurrent read performance. Fast scan on the metadata, and fast random read on the MOB data.
+*Consistency for&nbsp;MOB data read/write.
+*Transparency during reading and writing against the MOB data.
 
+== Related Document ==
+
+{| style="width: 500px" border="1" cellspacing="1" cellpadding="1"
+|-
+! style="background-color: rgb(153,204,255)" scope="col" | Name
+! style="background-color: rgb(153,204,255)" scope="col" | Description
+|-
+| 
+[https://issues.apache.org/jira/i#browse/HBASE-11339 HBASE-11339]
+
+| 
 JIRA entry for MOB feature in Apache HBase project
 
-design doc	
-Currently the latest version is the attachment  'HBase MOB Design-v4.pdf' on JIRA entry HBASE-11339
+|-
+| design doc
+| 
+Currently the latest version is the attachment &nbsp;'HBase MOB Design-v4.pdf' on JIRA entry&nbsp;[https://issues.apache.org/jira/i#browse/HBASE-11339 HBASE-11339]
 
-Current Dev Branch	
+|-
+| [https://github.com/intel-hadoop/HBase-LOB Current Dev Branch]
+| <div id="imcontent" dir="ltr"><br/></div><div dir="ltr"><span dir="ltr" style="font-family:'Segoe UI';word-wrap:break-word;color:#000000;font-size:10pt;direction:ltr">Dev Branch on GitHub (intel-hadoop account):&nbsp;</span>[https://github.com/JingchengDu/hbase/tree/hbase-11339 https://github.com/JingchengDu/hbase/tree/hbase-11339]</div><div dir="ltr"><br/></div>
+|-
+| user level document
+| Currently the latest version is the attachment &nbsp;'MOB user guide_v4.docx' on JIRA entry&nbsp;[https://issues.apache.org/jira/i#browse/HBASE-11339 HBASE-11339]
+|}
 
-Dev Branch on GitHub (intel-hadoop account): https://github.com/JingchengDu/hbase/tree/hbase-11339
-
-user level document	Currently the latest version is the attachment  'MOB user guide_v4.docx' on JIRA entry HBASE-11339
-Status Tracking
+== Status Tracking ==
 
 DEV status:
 
-HBASE-11339(MOB feature) has been divided into 10 sub-tasks.
-7 of 10 sub-tasks have been resolved and the patches have been committed to Apache hbase-11339 branch. (this branch will be merged back to Apache HBase trunk in future.). Jon from Cloudera is working on back-porting them to CDH 5.2.
-The left 3 sub-tasks will NOT target CDH5.2, and the development work is in progress.
+*HBASE-11339(MOB feature) has been divided into 10 sub-tasks.
+*7 of 10 sub-tasks have been resolved and the patches have been committed to Apache hbase-11339 branch. (this branch will be merged back to Apache HBase trunk in future.). Jon from Cloudera is working on back-porting them to CDH 5.2.
+*The left 3 sub-tasks will NOT target CDH5.2, and the development work is in progress.
+
 QA status:
 
-Test plan is completed according to latest feature design change.  Test case dev for CDH5.2 target sub-tasks has almost been completed. Test case dev for other sub-tasks is in progress and depends on feature complete.
-For unit test and integration test, test has been conducted continuously and 16 issues have been reported/fixed/verified.
-For functionality test, now 45+ functionality test cases have been developed. 1st round functionality test for current completed sub-features has been done. 2 issues have been reported/fixed/verified so far. 
-For performance test, it's mainly focused on MOB data insertion, data random read and data sequential scan. The test drivers/cases have been ready. Performance data collection and analysis have been completed after 3 rounds' testing and the result is good as expected.
-For failure test, basic test with ChaosMonkey has been conducted and no obvious issue is found. Will conduct full test after feature complete and functionality test fully passed.
-Test Category/Scenario Summary
+*Test plan is completed according to latest feature design change. &nbsp;Test case dev for CDH5.2 target sub-tasks has almost been completed. Test case dev for other sub-tasks is in progress and depends on feature complete.
+*For unit test and integration test, test has been conducted continuously and 16 issues have been reported/fixed/verified.
+*For functionality test, now 45+ functionality test cases have been developed. 1st round functionality test for current completed sub-features has been done. 2 issues have been reported/fixed/verified so far.&nbsp;
+*For performance test, it's mainly focused on MOB data insertion, data random read and data sequential scan. The test drivers/cases have been ready. Performance data collection and analysis have been completed after 3 rounds' testing and the result is good as expected.
+*For failure test, basic test with ChaosMonkey has been conducted and no obvious issue is found. Will conduct full test after feature complete and functionality test fully passed.
 
-Test Category	Test Scenario	Description	Planed Test Case No.	Test  Case Dev Status	Test Result
-Integration Test	MOB integration test	
+= Test Category/Scenario Summary =
+
+{| border="1" cellspacing="1" cellpadding="1" style="width: 800px;"
+|-
+! scope="row" style="background-color: rgb(153, 204, 255);" | Test Category
+! scope="col" style="background-color: rgb(153, 204, 255);" | Test Scenario
+! scope="col" style="background-color: rgb(153, 204, 255);" | Description
+! scope="col" style="background-color: rgb(153, 204, 255);" | Planed Test Case No.
+! scope="col" style="background-color: rgb(153, 204, 255);" | Test &nbsp;Case Dev Status
+! scope="col" style="background-color: rgb(153, 204, 255);" | Test Result
+|-
+! scope="row" | Integration Test
+| MOB integration test
+| 
 Use HBase IntegrationTest framework/driver to test MOB data read & write, along with Sweep Tool enabled.
 
-IntegrationTestIngestMOB
-1	100%	
-Issue 2
+*IntegrationTestIngestMOB
 
-Issue 7
+| 1
+| 100%
+| 
+[https://github.com/intel-hadoop/HBase-LOB/issues/2 Issue 2]
 
-Issue 8
+[https://github.com/intel-hadoop/HBase-LOB/issues/7 Issue 7]
 
-Issue 9
+[https://github.com/intel-hadoop/HBase-LOB/issues/8 Issue 8]
 
-Issue 10
+[https://github.com/intel-hadoop/HBase-LOB/issues/9 Issue 9]
 
-Issue 11
+[https://github.com/intel-hadoop/HBase-LOB/issues/10 Issue 10]
 
-Issue 12
+[https://github.com/intel-hadoop/HBase-LOB/issues/11 Issue 11]
 
-Issue 13
+[https://github.com/intel-hadoop/HBase-LOB/issues/12 Issue 12]
+
+[https://github.com/intel-hadoop/HBase-LOB/issues/13 Issue 13]
 
 
 
-Functionality Test	
+|-
+! scope="row" | '''Functionality Test'''
+| 
 HTable APITest (CRUD, Batch, Scan etc.)
 
+| 
 Test MOB functionality via HTable API:
 
-CRUD (Put, Get, Delete, Append, Increment etc.)
-Batch
-Scan (Scan, Scan With Filter)
+*CRUD (Put, Get, Delete, Append, Increment etc.)
+*Batch
+*Scan (Scan, Scan With Filter)
+
 , to validate whether there is any conformance issue when MOB is used.
 
- 15	100%	
-Issue 1
+| &nbsp;15
+| 100%
+| 
+[https://github.com/intel-hadoop/HBase-LOB/issues/1 Issue 1]
 
-Issue 3
+[https://github.com/intel-hadoop/HBase-LOB/issues/3 Issue 3]
 
-
-HBase Administration Operation Test	
+|-
+! scope="row" | <br/>
+| HBase Administration Operation Test
+| 
 Test MOB functionality via HBase Administration operations:
 
-Table Create/Drop/Enable/Disable
-Alter Table Schema
-Compaction
+*Table Create/Drop/Enable/Disable
+*Alter Table Schema
+*Compaction
+
 , to validate whether there is any conformance issue when MOB is used.
 
- 11	100%	PASS
-
-MOB Housekeeping Test	
+| &nbsp;11
+| 100%
+| PASS
+|-
+! scope="row" | <br/>
+| MOB Housekeeping Test
+| 
 Validate the correctness of the following 2 housekeeping ways which MOB supports:
 
-Delete expired MOB files according to the TTL in the column family (triggered by compaction)
-Use sweeper tool to clean the unused and expired MOB data (triggered by user)
- 16	100%	PASS
+*Delete expired MOB files according to the TTL in the column family (triggered by compaction)
+*Use sweeper tool to clean the unused and expired MOB data (triggered by user)
 
-MOB HBase Snapshot Support Testing	
+| &nbsp;16
+| 100%
+| PASS
+|-
+! scope="row" | <br/>
+| MOB HBase Snapshot Support Testing
+| 
 Validate whether hbase snapshot feature could be well supported when MOB is enabled. The following test points need to be covered:
 
-take a snapshot
-clone asnapshot
-restore a snapshot
-list snapshot
-remove snapshot
-exporting a snapshot to another cluster
+*take a snapshot
+*clone asnapshot
+*restore a snapshot
+*list snapshot
+*remove snapshot
+*exporting a snapshot to another cluster
+
+| 
 12
 
-70%	NOT target CDH5.2 now. DEV in progress.
-Performance Test	MOB data insertion performance (With WAL)	
+| 70%
+| NOT target CDH5.2 now. DEV in progress.
+|-
+! scope="row" | '''Performance Test'''
+| MOB data insertion performance (With WAL)
+| 
 When WAL is enabled:
 
-Collect the performance data of MOB table data write, for specific MOB data size (e.g. 5M)
+Collect the performance data of MOB table&nbsp;data write, for specific MOB data size (e.g. 5M)
 
 Compare it with non-MOB table data write.
 
-2	100%	PASS
+| 2
+| 100%
+| PASS
+|-
+! scope="row" | <br/>
+| MOB data random get performance
+| 
+Collect the performance data of MOB table&nbsp;data random get, for specific MOB data size (e.g. 5M)
 
-MOB data random get performance	
-Collect the performance data of MOB table data random get, for specific MOB data size (e.g. 5M)
+Compare it with non-MOB table&nbsp;data random get.
 
-Compare it with non-MOB table data random get.
+| 2
+| 100%
+| PASS
+|-
+! scope="row" | <br/>
+| MOB data sequential scan performance
+| 
+Collect the performance data of MOB table&nbsp;data sequential scan, for specific MOB data size (e.g. 5M)
 
-2	100%	PASS
+Compare it with non-MOB table&nbsp;data sequential&nbsp;scan.
 
-MOB data sequential scan performance	
-Collect the performance data of MOB table data sequential scan, for specific MOB data size (e.g. 5M)
+| 2
+| 100%
+| PASS
+|-
+! scope="row" | '''Failure Test'''
+| Basic failure test with Chaos Monkey mechanism
+| 
+This test is based on MOB integration test, and could be considered an enhancement for it. &nbsp;We can use '-m XXXX' input param to specify a failure mode and trigger&nbsp;Chaos Monkey:
 
-Compare it with non-MOB table data sequential scan.
+*IntegrationTestIngestMOB&nbsp;-m serverKilling
+*IntegrationTestIngestMOB -m slowDeterministic
 
-2	100%	PASS
-Failure Test	Basic failure test with Chaos Monkey mechanism	
-This test is based on MOB integration test, and could be considered an enhancement for it.  We can use '-m XXXX' input param to specify a failure mode and trigger Chaos Monkey:
-
-IntegrationTestIngestMOB -m serverKilling
-IntegrationTestIngestMOB -m slowDeterministic
-2	100%	PASS
-
-HBase Region Server Down	
+| 2
+| 100%
+| PASS
+|-
+! scope="row" | <br/>
+| HBase Region Server Down
+| 
 Validate the correctness of all the functionality test cases, when there are 1~2 HBase region servers down.
 
 (Suppose data replication is 3)
 
-54	N/A	Will do test after all functionality test done
-
-HDFS Datanode Down	
+| 54
+| N/A
+| Will do test after all functionality test done
+|-
+! scope="row" | <br/>
+| HDFS Datanode Down
+| 
 Validate the correctness of all the functionality test cases, when there are 1~2 HDFS datanode servers down.
 
 (Suppose data replication is 3)
 
-54	N/A	Will do test after all functionality test done
-Integration Test
+| 54
+| N/A
+| Will do test after all functionality test done
+|}
 
-This is to use HBase IntegrationTest framework/driver to test the functionality of MOB data read & write, along with Sweep Tool enabled. 
+= Integration Test =
+
+This is to use HBase IntegrationTest framework/driver to test the functionality of MOB data read & write, along with Sweep Tool enabled.&nbsp;
 
 Command:
+<div>&nbsp; &nbsp; &nbsp; &nbsp; '''sudo -u hbase hbase org.apache.hadoop.hbase.IntegrationTestIngestMOB'''</div>
+Please refer to&nbsp;[[MOB IntegrationTest Support|here]]&nbsp;for see detail task assignment plan.
+<div><br/></div>
+= Functionality Test =
 
-        sudo -u hbase hbase org.apache.hadoop.hbase.IntegrationTestIngestMOB
-Please refer to here for see detail task assignment plan.
+== HTable API Test ==
 
-
-Functionality Test
-
-HTable API Test
-
-#	Test Suite	Test Case	
+{| border="1" cellspacing="1" cellpadding="1" style="width: 800px;"
+|-
+! scope="col" style="background-color: rgb(153, 204, 255);" | #
+! scope="col" style="background-color: rgb(153, 204, 255); width: 150px;" | Test Suite
+! scope="col" style="background-color: rgb(153, 204, 255);" | Test Case
+! scope="col" style="background-color: rgb(153, 204, 255);" | 
 Description
 
- Covered HTable Operation	Test Result
-1	
+! scope="col" style="background-color: rgb(153, 204, 255);" | &nbsp;Covered HTable Operation
+! scope="col" style="background-color: rgb(153, 204, 255);" | Test Result
+|-
+| 1
+| 
 CRUD Test
 
+| 
 testPutDataBasic
 
-Validate the basic functionality for MOB Put/Get	Put, Get	PASS
-2	
+| Validate the basic functionality for MOB Put/Get
+| Put, Get
+| PASS
+|-
+| 2
+| <br/>
+| 
 testPutDataTwice
 
-Validate the functionality for MOB Put/Get,  by put on one row twice	Put, Get	PASS
-3	
+| Validate the functionality for MOB Put/Get, &nbsp;by put on one row twice
+| Put, Get
+| PASS
+|-
+| 3
+| <br/>
+| 
 testCheckAndPut
 
-Validate the functionality for MOB CheckAndPut:  Put one row first, use checkAndPut to update it, and then check the updated result.
+| 
+Validate the functionality for MOB CheckAndPut: &nbsp;Put one row first, use checkAndPut to update it, and then check the updated result.
 
-CheckAntPut, Get	PASS
-4	
+| CheckAntPut, Get
+| PASS
+|-
+| 4
+| <br/>
+| 
 testCheckAndDelete
 
-Validate the functionality for MOB CheckAndDelete:  Put one row first, use checkAndDelete to delete it, and then check the result.	CheckAndDelete, Get	PASS
-5	
+| Validate the functionality for MOB CheckAndDelete: &nbsp;Put one row first, use checkAndDelete to delete it, and then check the result.
+| CheckAndDelete, Get
+| PASS
+|-
+| 5
+| <br/>
+| 
 testAppend
 
-Validate the functionality for MOB Append:  Put one row first, use Append to update it, and then check the updated result.	Append, Get	PASS
-6	
+| Validate the functionality for MOB Append: &nbsp;Put one row first, use Append to update it, and then check the updated result.
+| Append, Get
+| PASS
+|-
+| 6
+| <br/>
+| 
 testMutateRowPut
 
-Validate the functionality for MOB MutateRow(Put):  	MutateRowAdd, Get	PASS
-7	
+| Validate the functionality for MOB MutateRow(Put): &nbsp;
+| MutateRowAdd, Get
+| PASS
+|-
+| 7
+| <br/>
+| 
 testMutateRowDelete
 
-Validate the functionality for MOB MutateRow(Delete):	MutateRowDelete, Get	PASS
-8	
+| Validate the functionality for MOB MutateRow(Delete):
+| MutateRowDelete,&nbsp;Get
+| PASS
+|-
+| 8
+| <br/>
+| 
 testIncrement
 
+| 
 This is just a compatibility test, to see whether Increment will be impacted when some column family enabled MOB
 
-Increment, Get	PASS
-9	
+| Increment,&nbsp;Get
+| PASS
+|-
+| 9
+| <br/>
+| 
 testIncrementColumnValueWithLog
 
-This is just a compatibility test, to see whether IncrementColumnValue will be impacted when some column family enabled MOB
+| 
+This is just a compatibility test, to see whether IncrementColumnValue&nbsp;will be impacted when some column family enabled MOB
 
-incrementColumnValue, Get	PASS
-10	
+| incrementColumnValue,&nbsp;Get
+| PASS
+|-
+| 10
+| <br/>
+| 
 testIncrementColumnValueOverflow
 
-This is just a compatibility test, to see whether IncrementColumnValue will be impacted when some column family enabled MOB
+| 
+This is just a compatibility test, to see whether IncrementColumnValue&nbsp;will be impacted when some column family enabled MOB
 
-incrementColumnValue, Get	PASS
-11	Batch Test	
+| incrementColumnValue,&nbsp;Get
+| PASS
+|-
+| 11
+| Batch Test
+| 
 testBatch
 
-Validate the functionality for MOB Put/Get/Append/Increment etc. by calling HTable batch api	Batch (Put, Append, Increment, Get etc.)	PASS
-12	Scan Test	
+| Validate the functionality for MOB Put/Get/Append/Increment etc. by calling HTable batch api
+| Batch (Put, Append, Increment, Get etc.)
+| PASS
+|-
+| 12
+| Scan Test
+| 
 testScanByQualifier
 
-Validate the functionality for MOB Scan, by Column Qualifier	Put, Scan	PASS
-13	
+| Validate the functionality for MOB Scan, by Column Qualifier
+| Put, Scan
+| PASS
+|-
+| 13
+| <br/>
+| 
 testScanWithSingleColumnValueFilter
 
-Validate the functionality for MOB Scan, by setting a specific SingleColumnValueFilter for scan	Put, Scan	PASS
-14	
+| Validate the functionality for MOB Scan, by setting a specific&nbsp;SingleColumnValueFilter&nbsp;for scan
+| Put, Scan
+| PASS
+|-
+| 14
+| <br/>
+| 
 testScanWithPrefixFilter
 
-Validate the functionality for MOB Scan, by setting a specific PrefixFilter for scan	Put, Scan	PASS
-15	
+| Validate the functionality for MOB Scan, by setting a specific PrefixFilter&nbsp;for scan
+| Put, Scan
+| PASS
+|-
+| 15
+| <br/>
+| 
 testPutAndScanForMultipleMOBs
 
-Perform multiple put operations to insert multiple MOBs to different rows, and then use scan to query the result.	Put, Scan	PASS
-HBase Administration Operation Test
+| Perform multiple put operations to insert multiple MOBs to different rows, and then use scan to query the result.
+| Put, Scan
+| PASS
+|}
 
-#	Test Suite 	Test Case	Test Result
-1	Table Create/Drop/Enable/Disable	Create Table Normally	PASS
-2	
-Drop Table Normally	PASS
-3	
-Create Table Twice	PASS
-4	
-Drop Table Twice	PASS
-5	
-Re-create Table (Create -> Drop -> Create)	PASS
-6	
-Enable/Disable Table Normally	PASS
-7	Alter Table Schema	
+== HBase Administration Operation Test ==
+
+{| border="1" cellspacing="1" cellpadding="1" style="width: 500px;"
+|-
+! scope="col" style="background-color: rgb(153, 204, 255);" | #
+! scope="col" style="background-color: rgb(153, 204, 255);" | Test Suite&nbsp;
+! scope="col" style="background-color: rgb(153, 204, 255);" | Test Case
+! scope="col" style="background-color: rgb(153, 204, 255);" | Test Result
+|-
+| 1
+| Table Create/Drop/Enable/Disable
+| Create&nbsp;Table Normally
+| PASS
+|-
+| 2
+| <br/>
+| Drop Table Normally
+| PASS
+|-
+| 3
+| <br/>
+| Create&nbsp;Table Twice
+| PASS
+|-
+| 4
+| <br/>
+| Drop Table Twice
+| PASS
+|-
+| 5
+| <br/>
+| Re-create Table (Create -> Drop -> Create)
+| PASS
+|-
+| 6
+| <br/>
+| Enable/Disable Table Normally
+| PASS
+|-
+| 7
+| Alter Table Schema
+| 
 Modify Column Test (add column, delete column, re-add column, modify column)
 
-PASS
-8	
-Modify Table Test (modify column family for which MOB is enabled)	PASS
-9	
-Modify Table Test (modify column family for which MOB is not enabled)	PASS
-10	Compaction
+| PASS
+|-
+| 8
+| <br/>
+| Modify Table Test (modify column family for which MOB is enabled)
+| PASS
+|-
+| 9
+| <br/>
+| Modify Table Test (modify column family for which MOB is not enabled)
+| PASS
+|-
+| 10
+| colspan="1" | Compaction<br/>
+| 
 Major Compaction
 
-PASS
-11	
+| PASS
+|-
+| 11
+| colspan="1" | <br/>
+| 
 Minor Compaction
 
-PASS
-Housekeeping Test
+| PASS
+|}
 
-#	Test Suite	Test Case	Test Result
-1	
+== Housekeeping Test ==
+
+{| border="1" cellspacing="1" cellpadding="1" style="width: 500px;"
+|-
+! scope="col" style="background-color: rgb(153, 204, 255);" | #
+! scope="col" style="background-color: rgb(153, 204, 255);" | Test Suite
+! scope="col" style="background-color: rgb(153, 204, 255);" | Test Case
+! scope="col" style="background-color: rgb(153, 204, 255);" | Test Result
+|-
+| 1
+| colspan="1" | 
 ExpiredMobFileCleaner Test
 
+| 
 Positive Case:
 
-MOB file expired
-minVersion==0
-PASS
-2	
+*MOB file expired
+*minVersion==0
+
+| PASS
+|-
+| 2
+| colspan="1" | <br/>
+| 
 Negative Case:
 
-MOB file expired
-minVersion!=0
-PASS
-3	
+*MOB file expired
+*minVersion!=0
+
+| PASS
+|-
+| 3
+| colspan="1" | <br/>
+| 
 Negative Case
 
-MOB file NOT expired
-minVersion!=0
-PASS
-4	
+*MOB file NOT expired
+*minVersion!=0
+
+| PASS
+|-
+| 4
+| colspan="1" | <br/>
+| 
 Negative Case
 
-MOB file NOT expired
-minVersion!=0
-PASS
-5	Sweep Tool Standalone Test	
+*MOB file NOT expired
+*minVersion!=0
+
+| PASS
+|-
+| 5
+| colspan="1" | Sweep Tool Standalone Test
+| 
 Positive Case:
 
-MOB file expired
-minVersion==0
-PASS
-6	
+*MOB file expired
+*minVersion==0
+
+| PASS
+|-
+| 6
+| colspan="1" | <br/>
+| 
 Positive Case:
 
-MOB file expired
-minVersion!=0
-PASS
-7	
+*MOB file expired
+*minVersion!=0
+
+| PASS
+|-
+| 7
+| colspan="1" | <br/>
+| 
 Positive Case:
 
-MOB file expired
-MOB file too small (size < configured bytes)
-Too many records are deleted in MOB file
-PASS
-8	
+*MOB file expired
+*MOB file too small (size < configured bytes)
+*Too many records are deleted in MOB file
+
+| PASS
+|-
+| 8
+| colspan="1" | <br/>
+| 
 Positive Case:
 
-MOB file expired
-MOB file too small (size < configured bytes)
-No record are deleted in MOB file
-PASS
-9	
+*MOB file expired
+*MOB file too small (size < configured bytes)
+*No record are deleted in MOB file
+
+| PASS
+|-
+| 9
+| colspan="1" | <br/>
+| 
 Positive Case:
 
-MOB file expired
-MOB file NOT small (size >= configured bytes)
-Too many records are deleted in MOB file
-PASS
-10	
+*MOB file expired
+*MOB file NOT small (size >= configured bytes)
+*Too many records are deleted in MOB file
+
+| PASS
+|-
+| 10
+| colspan="1" | <br/>
+| 
 Negative Case:
 
-MOB file expired
-MOB file NOT small (size >= configured bytes)
-No record are deleted in MOB file
-minVersion==0
-PASS
-11	
+*MOB file expired
+*MOB file NOT small (size >= configured bytes)
+*No record are deleted in MOB file
+*minVersion==0
+
+| PASS
+|-
+| 11
+| colspan="1" | <br/>
+| 
 Negative Case:
 
-MOB file expired
-MOB file NOT small (size >= configured bytes)
-No record are deleted in MOB file
-minVersion!=0
-PASS
-12	Sweep Tool Integration Test (Manual)	
+*MOB file expired
+*MOB file NOT small (size >= configured bytes)
+*No record are deleted in MOB file
+*minVersion!=0
+
+| PASS
+|-
+| 12
+| colspan="1" | Sweep Tool Integration Test (Manual)
+| 
 Start Sweep Tool when there is already a running sweep process. It should quit directly.
 
-PASS
-13	
+| PASS
+|-
+| 13
+| colspan="1" | <br/>
+| 
 Start Sweep Tool when there is already a major compaction started. It should quit directly.
 
-PASS
-14	
+| PASS
+|-
+| 14
+| colspan="1" | <br/>
+| 
 Start Major Compaction when there is already a running sweep process. The major compaction should be changed to a minor one.
 
-PASS
-15	
-Perform update operation during Sweep Tool running, and then read the updated data. Sweep tool should NOT impact the data consistency.
+| PASS
+|-
+| 15
+| colspan="1" | <br/>
+| 
+Perform&nbsp;'''update&nbsp;'''operation during Sweep Tool&nbsp;running, and then read the updated data. Sweep tool should NOT impact the data consistency.
 
-PASS
-16	
-Perform delete operation during Sweep Tool running, and then read the deleted data. Sweep tool should NOT impact the data consistency.
+| PASS
+|-
+| 16
+| colspan="1" | <br/>
+| 
+Perform '''delete '''operation during Sweep Tool&nbsp;running, and then read the deleted data. Sweep tool should NOT impact the data consistency.
 
-PASS
-HBase Snapshot Support Test
+| PASS
+|}
 
-#	Test Suite	Test Case	Test Result
-1	 HBase Snapshot Test	take a snapshot (offline)	-
-2	
-take a snapshot (online)	-
-3	
-clone a snapshot	-
-4	
-clone a snapshot (with archived MOB files)	
-5	
-restore a snapshot	-
-6	
-restore a snapshot (with archived MOB files)	
-7	
-export a snapshot to another cluster	
-8	
-export a snapshot to another cluster (with archived MOB files)	
-9	
-list snapshot (no parameter)	-
-10	
-list snapshot (by regular expression)	-
-11	
-remove snapshot	-
-12	
-snapshot info	-
-Performance Test
+== HBase Snapshot Support Test ==
 
-Methodology:  Develop plugins (test driver and cases) and add them into SOAK reliability/performance test framework.
+{| border="1" cellspacing="1" cellpadding="1" style="width: 500px;"
+|-
+! scope="col" style="background-color: rgb(153, 204, 255);" | #
+! scope="col" style="background-color: rgb(153, 204, 255);" | Test Suite
+! scope="col" style="background-color: rgb(153, 204, 255);" | Test Case
+! scope="col" style="background-color: rgb(153, 204, 255);" | Test Result
+|-
+| 1
+| &nbsp;HBase Snapshot Test
+| take a snapshot (offline)
+| -
+|-
+| 2
+| <br/>
+| take a snapshot (online)
+| -
+|-
+| 3
+| <br/>
+| clone a snapshot
+| -
+|-
+| 4
+| <br/>
+| clone a snapshot (with archived MOB files)
+| <br/>
+|-
+| 5
+| <br/>
+| restore a snapshot
+| -
+|-
+| 6
+| <br/>
+| restore&nbsp;a snapshot (with archived MOB files)
+| <br/>
+|-
+| 7
+| <br/>
+| export a snapshot to another cluster
+| <br/>
+|-
+| 8
+| <br/>
+| export a snapshot to another cluster&nbsp;(with&nbsp;archived MOB files)
+| <br/>
+|-
+| 9
+| <br/>
+| list snapshot (no parameter)
+| -
+|-
+| 10
+| <br/>
+| list snapshot (by regular expression)
+| -
+|-
+| 11
+| <br/>
+| remove snapshot
+| -
+|-
+| 12
+| <br/>
+| snapshot info
+| -
+|}
+
+= Performance Test =
+
+'''Methodology''': &nbsp;Develop plugins (test driver and cases) and add them into SOAK reliability/performance test framework.
 
 The following test scenarios will be covered:
 
-Test Scenario ID	Test Scenario Name/Description	Comments
+{| style="width: 800px" border="1" cellspacing="1" cellpadding="1"
+|-
+! style="background-color: rgb(153,204,255)" scope="col" | Test Scenario ID
+! style="background-color: rgb(153,204,255)" scope="col" | Test Scenario Name/Description
+! style="background-color: rgb(153,204,255)" scope="col" | Comments
+|-
+| 
 Test Scenario 1
 
+| 
 Data Insertion (With WAL)
 
-64 threads on 4clients, to insert 500GB data (5M per record)
-Test Scenario 2	
+| 64 threads on 4clients, to insert 500GB data (5M per record)
+|-
+| Test Scenario 2
+| 
 Data Random Get
 
-64 threads on 4clients,  to random get for 20 minutes
-Test Scenario 3	
+| 64 threads on 4clients, &nbsp;to random get for 20 minutes
+|-
+| Test Scenario 3
+| 
 Data Sequential Scan
 
+| 
 1 thread on single client, to scan 10000 records
 
-Please refer to here for detail performance test result.
+|}
 
-Failure Test
+Please refer to [[QA MOB Perf Test Result 2nd|here]] for detail performance test result.
+
+= Failure Test =
 
 Failure test will validate the correctness of all the MOB functionality test cases, when some non-critical service is down on cluster node. (e.g. )
 
-#	Test Scenario	Functionality Test Cases to Validate	Test Result
-1	Basic failure test with Chaos Monkey mechanism	
-Run MOB integration test with Chaos Monkey enabled -- 'serverKilling' failure mode 
+{| border="1" cellspacing="1" cellpadding="1" style="width: 500px;"
+|-
+! scope="col" style="background-color: rgb(153, 204, 255);" | #
+! scope="col" style="background-color: rgb(153, 204, 255);" | Test Scenario
+! scope="col" style="background-color: rgb(153, 204, 255);" | Functionality Test Cases to Validate
+! scope="col" style="background-color: rgb(153, 204, 255);" | Test Result
+|-
+| 1
+| colspan="1" | Basic failure test with Chaos Monkey mechanism
+| 
+Run MOB integration test with Chaos Monkey enabled -- 'serverKilling' failure mode&nbsp;
 
- (IntegrationTestIngestMOB -m serverKilling)
+&nbsp;(IntegrationTestIngestMOB -m serverKilling)
 
-PASS
-2	
-Run MOB integration test with Chaos Monkey enabled -- 'slowDeterministic' failure mode   (IntegrationTestIngestMOB -m slowDeterministic)
+| PASS
+|-
+| 2
+| colspan="1" | <br/>
+| 
+Run MOB integration test with Chaos Monkey enabled -- 'slowDeterministic' failure mode&nbsp; &nbsp;(IntegrationTestIngestMOB -m slowDeterministic)
 
-PASS
-3	HBase Region Server Down
+| PASS
+|-
+| 3
+| colspan="1" | HBase Region Server Down<br/>
+| 
 HTable APITest
 
--
-4	
+| -
+|-
+| 4
+| colspan="1" | <br/>
+| 
 HBase Administration Operation Test
 
--
-5	
- MOB Housekeeping Test
+| -
+|-
+| 5
+| colspan="1" | <br/>
+| 
+&nbsp;MOB Housekeeping Test
 
--
-6	
+| -
+|-
+| 6
+| colspan="1" | <br/>
+| 
 MOB HBase Snapshot Support Testing
 
--
-7	HDFS Datanode Server Down
+| -
+|-
+| 7
+| colspan="1" | HDFS Datanode Server Down<br/>
+| 
 HTable APITest
 
--
-8	
+| -
+|-
+| 8
+| colspan="1" | <br/>
+| 
 HBase Administration Operation Test
 
--
-9	
- MOB Housekeeping Test
+| -
+|-
+| 9
+| colspan="1" | <br/>
+| 
+&nbsp;MOB Housekeeping Test
 
--
-10	
+| -
+|-
+| 10
+| colspan="1" | <br/>
+| 
 MOB HBase Snapshot Support Testing
 
--
-Issue Tracking
+| -
+|}
 
-Please refer to here for MOB issue tracking.
+= Issue Tracking =
+
+Please refer to [https://github.com/intel-hadoop/HBase-LOB/issues/ here] for MOB issue tracking.
