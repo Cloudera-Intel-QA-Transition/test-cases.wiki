@@ -57,15 +57,15 @@ Currently the latest version is the attachment &nbsp;'HBase MOB Design-v4.pdf' o
 
 DEV status:
 
-*HBASE-11339(MOB feature) has been divided into 10 sub-tasks.
-*7 of 10 sub-tasks have been resolved and the patches have been committed to Apache hbase-11339 branch. (this branch will be merged back to Apache HBase trunk in future.). Jon from Cloudera is working on back-porting them to CDH 5.2.
+*HBASE-11339(MOB feature) has been divided into more than 10 sub-tasks.
+*All the sub-tasks which target CDH5.2 have been resolved and the patches have been committed to Apache hbase-11339 branch. (this branch will be merged back to Apache HBase trunk in future.). Jon from Cloudera is working on back-porting them to CDH 5.2.
 *The left 3 sub-tasks will NOT target CDH5.2, and the development work is in progress.
 
 QA status:
 
-*Test plan is completed according to latest feature design change. &nbsp;Test case dev for CDH5.2 target sub-tasks has almost been completed. Test case dev for other sub-tasks is in progress and depends on feature complete.
-*For unit test and integration test, test has been conducted continuously and 16 issues have been reported/fixed/verified.
-*For functionality test, now 45+ functionality test cases have been developed. 1st round functionality test for current completed sub-features has been done. 2 issues have been reported/fixed/verified so far.&nbsp;
+*Test plan is completed according to latest feature design change. &nbsp;Test case dev for CDH5.2 target sub-tasks has been completed. Test case dev for other sub-tasks is in progress and depends on feature complete.
+*For unit test and integration test, test has been conducted continuously and 10+ issues have been reported/fixed/verified.
+*For functionality test, now 63 functionality test cases have been developed. Functionality test for current completed sub-features has been done (based on dev branch and Apache hbase-11339 branch). And 3 issues have been reported/fixed/verified.
 *For performance test, it's mainly focused on MOB data insertion, data random read and data sequential scan. The test drivers/cases have been ready. Performance data collection and analysis have been completed after 3 rounds' testing and the result is good as expected.
 *For failure test, basic test with ChaosMonkey has been conducted and no obvious issue is found. Will conduct full test after feature complete and functionality test fully passed.
 
