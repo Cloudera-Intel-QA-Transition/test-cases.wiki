@@ -46,11 +46,11 @@ JIRA entry for MOB feature in Apache HBase project
 Currently the latest version is the attachment &nbsp;'HBase MOB Design-v4.pdf' on JIRA entry&nbsp;[https://issues.apache.org/jira/i#browse/HBASE-11339 HBASE-11339]
 
 |-
-| [https://github.com/intel-hadoop/HBase-LOB Current Dev Branch]
-| <div id="imcontent" dir="ltr"><br/></div><div dir="ltr"><span dir="ltr" style="font-family:'Segoe UI';word-wrap:break-word;color:#000000;font-size:10pt;direction:ltr">Dev Branch on GitHub (intel-hadoop account):&nbsp;</span>[https://github.com/JingchengDu/hbase/tree/hbase-11339 https://github.com/JingchengDu/hbase/tree/hbase-11339]</div><div dir="ltr"><br/></div>
+| Code Base
+| <div id="imcontent" dir="ltr"><br/></div><div dir="ltr"><span dir="ltr" style="font-family:'Segoe UI';word-wrap:break-word;color:#000000;font-size:10pt;direction:ltr">Dev Branch on GitHub (intel-hadoop account):&nbsp;</span>[https://github.com/JingchengDu/hbase/tree/hbase-11339-all https://github.com/JingchengDu/hbase/tree/hbase-11339-all]</div><div dir="ltr"><br/></div><div dir="ltr">All the sub-tasks which target CDH5.2 have been resolved and the patches have been committed to Apache hbase-11339 branch. This branch will be merged back to Apache HBase trunk in future.</div><div dir="ltr"><br/></div>
 |-
 | user level document
-| Currently the latest version is the attachment &nbsp;'MOB user guide_v4.docx' on JIRA entry&nbsp;[https://issues.apache.org/jira/i#browse/HBASE-11339 HBASE-11339]
+| Currently the latest version is the attachment &nbsp;'MOB user guide_v5.docx' on JIRA entry&nbsp;[https://issues.apache.org/jira/i#browse/HBASE-11339 HBASE-11339]
 |}
 
 == Status Tracking ==
