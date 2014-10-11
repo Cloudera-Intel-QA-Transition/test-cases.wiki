@@ -57,17 +57,17 @@ Currently the latest version is the attachment &nbsp;'HBase MOB Design-v4.pdf' o
 
 DEV status:
 
-*HBASE-11339(MOB feature) has been divided into more than 10 sub-tasks.
-*All the sub-tasks which target CDH5.2 have been resolved and the patches have been committed to Apache hbase-11339 branch. (this branch will be merged back to Apache HBase trunk in future.). Jon from Cloudera is working on back-porting them to CDH 5.2.
+*HBASE-11339(MOB feature) has been divided into more than serveral sub-tasks.
+*All the sub-tasks which target CDH5.2 have been resolved and the patches have been committed to Apache hbase-11339 branch. (this branch will be merged back to Apache HBase trunk in future.). Jon from Cloudera has back-ported them to CDH 5.2.
 *The left 3 sub-tasks will NOT target CDH5.2, and the development work is in progress.
 
 QA status:
 
 *Test plan is completed according to latest feature design change. &nbsp;Test case dev for CDH5.2 target sub-tasks has been completed. Test case dev for other sub-tasks is in progress and depends on feature complete.
 *For unit test and integration test, test has been conducted continuously and 10+ issues have been reported/fixed/verified.
-*For functionality test, now 63 functionality test cases have been developed. Functionality test for current completed sub-features has been done (based on dev branch and Apache hbase-11339 branch). And 3 issues have been reported/fixed/verified.
+*For functionality test, now 63 automatic functionality test cases have been developed. Functionality test for current completed sub-features has been done (based on dev branch and Apache hbase-11339 branch). And 4 issues have been reported/fixed/verified.
 *For performance test, it's mainly focused on MOB data insertion, data random read and data sequential scan. The test drivers/cases have been ready. Performance data collection and analysis have been completed after 3 rounds' testing and the result is good as expected.
-*For failure test, basic test with ChaosMonkey has been conducted and no obvious issue is found. Will conduct full test after feature complete and functionality test fully passed.
+*For failure test, test with ChaosMonkey has been conducted and no obvious issue is found.
 
 = Test Category/Scenario Summary =
 
@@ -106,7 +106,11 @@ Use HBase IntegrationTest framework/driver to test MOB data read & write, along 
 
 [https://github.com/intel-hadoop/HBase-LOB/issues/13 Issue 13]
 
+[https://github.com/intel-hadoop/HBase-LOB/issues/15 Issue 15]
 
+[https://github.com/intel-hadoop/HBase-LOB/issues/16 Issue 16]
+
+(All issues are fixed/verified now.)
 
 |-
 ! scope="row" | '''Functionality Test'''
@@ -122,12 +126,20 @@ Test MOB functionality via HTable API:
 
 , to validate whether there is any conformance issue when MOB is used.
 
-| &nbsp;15
+
+
+Both default namespace and non-default namespace are covered.
+
+| &nbsp;30
 | 100%
 | 
 [https://github.com/intel-hadoop/HBase-LOB/issues/1 Issue 1]
 
 [https://github.com/intel-hadoop/HBase-LOB/issues/3 Issue 3]
+
+
+
+(All issues are fixed/verified now.)
 
 |-
 ! scope="row" | <br/>
@@ -141,7 +153,11 @@ Test MOB functionality via HBase Administration operations:
 
 , to validate whether there is any conformance issue when MOB is used.
 
-| &nbsp;11
+
+
+Both default namespace and non-default namespace are covered.
+
+| &nbsp;22
 | 100%
 | PASS
 |-
@@ -154,6 +170,32 @@ Validate the correctness of the following 2 housekeeping ways which MOB supports
 *Use sweeper tool to clean the unused and expired MOB data (triggered by user)
 
 | &nbsp;16
+| 100%
+| 
+[https://issues.apache.org/jira/browse/HBASE-12201 HBASE-12201]
+
+(The patch has been committed to Apache hbase-11339 branch and verified.)
+
+|-
+! scope="row" | <br/>
+| MapReduce over HBase Test for MOB
+| <div><br/></div><div>Validate the functionality of MapReduce over HBase for MOB by the following case:</div>
+*Import data to a HBase table with MOB enabled on a column faimily
+*Then perform HBase table row count via MapReduce
+
+| 1
+| 100%
+| PASS
+|-
+! scope="row" | <br/>
+| HBase Bulkload Test for MOB
+| <div>Validate the functionality of HBase bulkload for MOB by the following case:</div>
+*<div>Prepare data in HDFS, and load data from HDFS into Hive<br/></div>
+*<div>Create a table in HBase with MOB enabled on a column family<br/></div>
+*<div>HBase bulkload stage 1 - importtsv<br/></div>
+*<div>HBase bulkload stage 2 - completebulkload</div>
+
+| 1
 | 100%
 | PASS
 |-
@@ -169,9 +211,7 @@ Validate whether hbase snapshot feature could be well supported when MOB is enab
 *remove snapshot
 *exporting a snapshot to another cluster
 
-| 
-12
-
+| 12
 | 70%
 | NOT target CDH5.2 now. DEV in progress.
 |-
@@ -229,9 +269,9 @@ Validate the correctness of all the functionality test cases, when there are 1~2
 
 (Suppose data replication is 3)
 
-| 54
 | N/A
-| Will do test after all functionality test done
+| N/A
+| PASS
 |-
 ! scope="row" | <br/>
 | HDFS Datanode Down
@@ -240,9 +280,9 @@ Validate the correctness of all the functionality test cases, when there are 1~2
 
 (Suppose data replication is 3)
 
-| 54
 | N/A
-| Will do test after all functionality test done
+| N/A
+| PASS
 |}
 
 = Integration Test =
@@ -256,6 +296,8 @@ Please refer to&nbsp;[[MOB IntegrationTest Support|here]]&nbsp;for see detail ta
 = Functionality Test =
 
 == HTable API Test ==
+
+Both default namespace and non-default namespace are covered.
 
 {| border="1" cellspacing="1" cellpadding="1" style="width: 800px;"
 |-
@@ -415,6 +457,8 @@ testPutAndScanForMultipleMOBs
 |}
 
 == HBase Administration Operation Test ==
+
+Both default namespace and non-default namespace are covered.
 
 {| border="1" cellspacing="1" cellpadding="1" style="width: 500px;"
 |-
@@ -649,6 +693,68 @@ Perform '''delete '''operation during Sweep Tool&nbsp;running, and then read the
 | PASS
 |}
 
+== MapReduce over HBase Test ==
+
+{| border="1" cellspacing="1" cellpadding="1" style="width: 500px;"
+|-
+! scope="col" style="background-color: rgb(153, 204, 255);" | #
+! scope="col" style="background-color: rgb(153, 204, 255);" | Test Suite
+! scope="col" style="background-color: rgb(153, 204, 255);" | Test Steps
+! scope="col" style="background-color: rgb(153, 204, 255);" | Test Result
+|-
+| 1
+| &nbsp;MapReduce over HBase
+| Step 1:Import data to a HBase table with MOB enabled on a column faimily
+| 
+PASS
+
+|-
+| 2
+| <br/>
+| Step 2:Perform HBase table row count via MapReduce
+| 
+PASS
+
+|}
+
+== HBase Bulkload Test ==
+
+{| border="1" cellspacing="1" cellpadding="1" style="width: 500px;"
+|-
+! scope="col" style="background-color: rgb(153, 204, 255);" | #
+! scope="col" style="background-color: rgb(153, 204, 255);" | Test Suite
+! scope="col" style="background-color: rgb(153, 204, 255);" | Test Steps
+! scope="col" style="background-color: rgb(153, 204, 255);" | Test Result
+|-
+| 1
+| &nbsp;HBase Blukload Test
+| Step 1:Prepare data in HDFS, and load data from HDFS into Hive
+| 
+PASS
+
+|-
+| 2
+| <br/>
+| Step 2:Create a table in HBase with MOB enabled on a column family
+| 
+PASS
+
+|-
+| 3
+| <br/>
+| Step 3:HBase bulkload stage 1 - importtsv
+| 
+PASS
+
+|-
+| 4
+| <br/>
+| Step 4:HBase bulkload stage 2 - completebulkload
+| 
+PASS
+
+|}
+
 == HBase Snapshot Support Test ==
 
 {| border="1" cellspacing="1" cellpadding="1" style="width: 500px;"
@@ -785,59 +891,13 @@ Run MOB integration test with Chaos Monkey enabled -- 'slowDeterministic' failur
 |-
 | 3
 | colspan="1" | HBase Region Server Down<br/>
-| 
-HTable APITest
-
-| -
+| <div>Validate the correctness of all the functionality test cases, when there are 1~2 HBase region servers down.<br/></div><div>(Suppose data replication is 3)</div>
+| PASS
 |-
 | 4
-| colspan="1" | <br/>
-| 
-HBase Administration Operation Test
-
-| -
-|-
-| 5
-| colspan="1" | <br/>
-| 
-&nbsp;MOB Housekeeping Test
-
-| -
-|-
-| 6
-| colspan="1" | <br/>
-| 
-MOB HBase Snapshot Support Testing
-
-| -
-|-
-| 7
 | colspan="1" | HDFS Datanode Server Down<br/>
-| 
-HTable APITest
-
-| -
-|-
-| 8
-| colspan="1" | <br/>
-| 
-HBase Administration Operation Test
-
-| -
-|-
-| 9
-| colspan="1" | <br/>
-| 
-&nbsp;MOB Housekeeping Test
-
-| -
-|-
-| 10
-| colspan="1" | <br/>
-| 
-MOB HBase Snapshot Support Testing
-
-| -
+| <div>Validate the correctness of all the functionality test cases, when there are 1~2 HDFS datanode servers down.</div><div>(Suppose data replication is 3)</div>
+| PASS
 |}
 
 = Issue Tracking =
