@@ -23,7 +23,7 @@ Currently our testing is based on OpenSource version (Bigtop-0.8.0, Apache HBase
 
 Test driver/case for CSBT_CDH has been updated. Basic test env based on CDH packager is ready, and testing is in progress.
 <div><br/></div>
-{| style="width: 1000px" border="1" cellpadding="1" cellspacing="1" width="857"
+{| style="width: 1000px" border="1" width="857" cellpadding="1" cellspacing="1"
 |-
 ! scope="row" bgcolor="#3399ff" | '''Category'''<br/>
 ! scope="col" bgcolor="#3399ff" | '''Items'''<br/>
@@ -246,7 +246,7 @@ Delete the hierarchy among the clusters.
 
 ==== <span class="mw-headline" id="APIs_Summary">APIs Summary</span> ====
 
-{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="1058"
+{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" width="1058" cellpadding="1" cellspacing="1"
 |-
 | bgcolor="#3399ff" | '''Items'''<br/>
 | bgcolor="#3399ff" | '''Description'''<br/>
@@ -531,7 +531,7 @@ Beside the two APIs in the HTables, we add two more APIs to execute the coproces
 
 ==== <span class="mw-headline" id="APIs_Summary_2">APIs Summary</span> ====
 
-{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="1073"
+{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" width="1073" cellpadding="1" cellspacing="1"
 |-
 | bgcolor="#3399ff" | '''Items'''<br/>
 | bgcolor="#3399ff" | '''Description'''<br/>
@@ -714,7 +714,7 @@ Beside the two APIs in the HTables, we add two more APIs to execute the coproces
 
 Here is the HBase Shell functions summary supported currently.
 
-{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="807"
+{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" width="807" cellpadding="1" cellspacing="1"
 |-
 ! scope="col" bgcolor="#3399ff" | '''Category'''
 ! scope="col" bgcolor="#3399ff" | Description<br/>
@@ -792,9 +792,19 @@ You can refer to&nbsp;[[QA CSBT SHELL|QA_CSBT_HBaseShell_Details]]&nbsp;for test
 |-
 ! scope="col" style="background-color: rgb(153, 204, 255)" | #
 ! scope="col" style="background-color: rgb(153, 204, 255)" | Test Category
-! scope="col" style="background-color: rgb(153, 204, 255)" | Description
+! scope="col" style="background-color: rgb(153, 204, 255)" | Description<br/>
 ! scope="col" style="background-color: rgb(153, 204, 255)" | Test Case No.
-! scope="col" style="background-color: rgb(153, 204, 255)" | Test Result<br/>
+! scope="col" style="background-color: rgb(153, 204, 255)" | OpenSourceTest Result<br/>
+! scope="col" style="background-color: rgb(153, 204, 255)" | 
+CDH5.2_RC1
+
+Test Result
+
+! scope="col" style="background-color: rgb(153, 204, 255)" | 
+CDH5.2_RC8
+
+Test Result
+
 |-
 | 1
 | 
@@ -813,6 +823,8 @@ Java API Test to cover all the interfaces in&nbsp;CrossSiteHBaseAdmin&nbsp;
 
 [https://github.com/intel-hadoop/CSBT/issues/10 issue10]
 
+| PASS<br/>
+| PASS<br/>
 |-
 | 2
 | 
@@ -822,6 +834,8 @@ Functionaltity Test for CrossSiteHTable
 Java API Test to cover all the interfaces in&nbsp;CrossSiteHTable
 
 | 49<br/>
+| PASS<br/>
+| PASS<br/>
 | PASS<br/>
 |-
 | 3
@@ -833,6 +847,8 @@ Validate CSBT functionality when there are some global zookeepers node down
 
 | 6<br/>
 | PASS<br/>
+| PASS<br/>
+| PASS<br/>
 |-
 | 4
 | 
@@ -843,6 +859,8 @@ Validate get/scan failover functionality for CSBT
 
 | 16<br/>
 | [https://github.com/intel-hadoop/CSBT/issues/5 issue5]<br/>
+| PASS<br/>
+| PASS<br/>
 |-
 | 5
 | 
@@ -863,6 +881,8 @@ Validate CSBT functionality via HBase Shell
 
 [https://github.com/intel-hadoop/CSBT/issues/9 issue9]
 
+| PASS<br/>
+| PASS<br/>
 |-
 | 6<br/>
 | 
@@ -873,6 +893,8 @@ Validate MapReduce over HBase functionality for CSBT
 
 | 10<br/>
 | PASS<br/>
+| PASS<br/>
+| PASS<br/>
 |}
 
 == Test Category 1: Functionaltity Test for CrossSiteHBaseAdmin ==
@@ -881,7 +903,7 @@ Here is the case summaries. You can refer to the case details in the last chapte
 
 
 
-{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="1007"
+{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" width="1007" cellpadding="1" cellspacing="1"
 |-
 ! scope="col" bgcolor="#3399ff" | Test API<br/>
 ! scope="col" bgcolor="#3399ff" | Reference Detail Case NO.<br/>
@@ -1216,7 +1238,7 @@ and cover the two values of boolean perClusterCheck.
 
 Here is the case summaries. You can refer to the case details in the last chapter.And due to space limitations,we only provide the positive cases details.The reference case numbers of the positive cases for each api are noted in the column "Reference Detail Case NO.".
 
-{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="919"
+{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" width="919" cellpadding="1" cellspacing="1"
 |-
 | bgcolor="#3399ff" | &nbsp;&nbsp;'''&nbsp; Test API'''<br/>
 | bgcolor="#3399ff" | '''Reference Detail Case NO.'''
@@ -1306,7 +1328,7 @@ case2-5,case2-6
 <li>Here is the case summaries. (here we take 3 global zookeepers for instance.) You can refer to the case details in the last chapter.And due to space limitations,we only provide the positive cases details.The reference case numbers of the positive cases for each api are noted in the column "Reference Detail Case NO.".</li>
 </ul>
 
-{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="787"
+{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" width="787" cellpadding="1" cellspacing="1"
 |-
 ! scope="col" bgcolor="#3399ff" | Test Case
 ! scope="col" bgcolor="#3399ff" | Reference Detail Case NO.
@@ -1348,7 +1370,7 @@ case2-5,case2-6
 
 === <span class="mw-headline" id="Failover_Test_without_hierarchy"><span id="Failover_Test_without_hierarchy" class="mw-headline">Failover Test without hierarchy</span></span> ===
 
-{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-;  width: 1000px;  height: 19px" border="1" cellpadding="1" cellspacing="1" width="820"
+{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-;  width: 1000px;  height: 19px" border="1" width="820" cellpadding="1" cellspacing="1"
 |-
 ! scope="col" bgcolor="#3399ff" | Case Name<br/>
 ! scope="col" bgcolor="#3399ff" | Reference Detail Case NO.
@@ -1401,7 +1423,7 @@ shut down peer ClusterA, and scan table against clusterB;
 
 '''Negative Test Case:'''
 
-{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="813"
+{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" width="813" cellpadding="1" cellspacing="1"
 |-
 ! scope="col" bgcolor="#3399ff" | Case Name
 ! scope="col" bgcolor="#3399ff" | Test Cases
@@ -1414,7 +1436,7 @@ shut down peer ClusterA, and scan table against clusterB;
 
 === <span class="mw-headline" id="Failover_Test_with_hierarchy">Failover Test with hierarchy</span> ===
 
-{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-;  height: 19px;  width: 1000px" border="1" cellpadding="1" cellspacing="1" width="820"
+{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-;  height: 19px;  width: 1000px" border="1" width="820" cellpadding="1" cellspacing="1"
 |-
 ! scope="col" bgcolor="#3399ff" | Case Name<br/>
 ! scope="col" bgcolor="#3399ff" | Reference Detail Case NO.
@@ -1468,7 +1490,7 @@ case4-15,case4-16
 
 '''Negative Test Case:'''
 
-{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="813"
+{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" width="813" cellpadding="1" cellspacing="1"
 |-
 ! scope="col" bgcolor="#3399ff" | Case Name
 ! scope="col" bgcolor="#3399ff" | Test Cases
@@ -1525,7 +1547,7 @@ we have developed the failover test driver . Here we use a simple case to show t
 
 Here is the case summaries. You can refer to the case details in the last chapter.And due to space limitations,we only provide the positive cases details.The reference case numbers of the positive cases for each api are noted in the column "Reference Detail Case NO."
 
-{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-;  height: 19px;  width: 1000px" border="1" cellpadding="1" cellspacing="1" width="839"
+{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-;  height: 19px;  width: 1000px" border="1" width="839" cellpadding="1" cellspacing="1"
 |-
 ! scope="col" bgcolor="#3399ff" | Test Catalog
 ! scope="col" bgcolor="#3399ff" | Reference Detail Case NO.<br/>
@@ -1700,7 +1722,7 @@ case5-3,case5-4
 
 == <span class="mw-headline" id="Test_Category_5:_HBase_Shell_Test">Test Category 6: &nbsp;MapReduce over HBase&nbsp;Test</span> ==
 
-{| style="font-size: 12.7273px;  color: rgb(0, 0, 0);  font-family: sans-serif;  height: 100px;  width: 800px" border="1" cellpadding="1" cellspacing="1" width="666"
+{| style="font-size: 12.7273px;  color: rgb(0, 0, 0);  font-family: sans-serif;  height: 100px;  width: 800px" border="1" width="666" cellpadding="1" cellspacing="1"
 |-
 | bgcolor="#3399ff" | '''Test catalog'''<br/>
 | bgcolor="#3399ff" | '''Reference detail cases no.'''<br/>
@@ -1760,7 +1782,7 @@ Due to space limitations here,we only provide the typical positive cases details
 
 === <span class="mw-headline" id="case1-1_Add_cross_site_tables">case1-1 create cross site tables</span> ===
 
-{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="645"
+{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" width="645" cellpadding="1" cellspacing="1"
 |-
 ! scope="col" bgcolor="#3399ff" | Test Steps<br/>
 ! scope="col" bgcolor="#3399ff" | Expected Test Result<br/>
@@ -1777,7 +1799,7 @@ Due to space limitations here,we only provide the typical positive cases details
 
 === <span class="mw-headline" id=".C2.A0Case1-2_Delete_the_cross_site_Table"><span id=".C2.A0Case1-2_Delete_the_cross_site_Table" class="mw-headline">&nbsp;Case1-2&nbsp;<span lang="EN-US">Delete</span>&nbsp;<span lang="EN-US">the cross site&nbsp;</span>Table</span></span> ===
 
-{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="645"
+{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" width="645" cellpadding="1" cellspacing="1"
 |-
 ! scope="col" bgcolor="#3399ff" | Test Steps<br/>
 ! scope="col" bgcolor="#3399ff" | Expected Test Result<br/>
@@ -1797,7 +1819,7 @@ Due to space limitations here,we only provide the typical positive cases details
 
 === <span class="mw-headline" id="case1-3_Modify_the_cross_site_table"><span id="case1-3_Modify_the_cross_site_table" class="mw-headline">case1-3 Modify the cross site table</span></span> ===
 
-{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="645"
+{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" width="645" cellpadding="1" cellspacing="1"
 |-
 ! scope="col" bgcolor="#3399ff" | Test Steps<br/>
 ! scope="col" bgcolor="#3399ff" | Expected Test Result<br/>
@@ -1817,7 +1839,7 @@ Due to space limitations here,we only provide the typical positive cases details
 
 === <span class="mw-headline" id="case1-4_Add.2FDelete.2FModify_columns">case1-4 Add/Delete/Modify columns</span> ===
 
-{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="645"
+{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" width="645" cellpadding="1" cellspacing="1"
 |-
 ! scope="col" bgcolor="#3399ff" | Test Steps<br/>
 ! scope="col" bgcolor="#3399ff" | Expected Test Result<br/>
@@ -1849,7 +1871,7 @@ Due to space limitations here,we only provide the typical positive cases details
 
 === <span class="mw-headline" id="case1-5_Disable.2FEnable_the_the_cross_site_Table"><span id="case1-5_Disable.2FEnable_the_the_cross_site_Table" class="mw-headline">case1-5 Disable/Enable the&nbsp;<span lang="EN-US">the cross site&nbsp;</span>Table</span></span> ===
 
-{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="645"
+{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" width="645" cellpadding="1" cellspacing="1"
 |-
 ! scope="col" bgcolor="#3399ff" | Test Steps<br/>
 ! scope="col" bgcolor="#3399ff" | Expected Test Result<br/>
@@ -1872,7 +1894,7 @@ Due to space limitations here,we only provide the typical positive cases details
 
 === <span class="mw-headline" id="case1-6_isTableAvailable"><span id="case1-6_isTableAvailable" class="mw-headline">case1-6 isTableAvailable</span></span> ===
 
-{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="645"
+{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" width="645" cellpadding="1" cellspacing="1"
 |-
 ! scope="col" bgcolor="#3399ff" | Test Steps<br/>
 ! scope="col" bgcolor="#3399ff" | Expected Test Result<br/>
@@ -1886,7 +1908,7 @@ Due to space limitations here,we only provide the typical positive cases details
 
 === <span class="mw-headline" id="case1-7_getTableNames.28all.29"><span id="case1-7_getTableNames.28all.29" class="mw-headline">case1-7 getTableNames(all)</span></span> ===
 
-{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="645"
+{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" width="645" cellpadding="1" cellspacing="1"
 |-
 ! scope="col" bgcolor="#3399ff" | Test Steps<br/>
 ! scope="col" bgcolor="#3399ff" | Expected Test Result<br/>
@@ -1903,7 +1925,7 @@ Due to space limitations here,we only provide the typical positive cases details
 
 === <span class="mw-headline" id="Case1-8_getTableNames_.28matching_the_your_given_pattern_.29"><span id="Case1-8_getTableNames_.28matching_the_your_given_pattern_.29" class="mw-headline">Case1-8 getTableNames (matching the your given pattern )</span></span> ===
 
-{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="645"
+{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" width="645" cellpadding="1" cellspacing="1"
 |-
 ! scope="col" bgcolor="#3399ff" | Test Steps<br/>
 ! scope="col" bgcolor="#3399ff" | Expected Test Result<br/>
@@ -1920,7 +1942,7 @@ Due to space limitations here,we only provide the typical positive cases details
 
 === <span class="mw-headline" id="case1-9_getTableNames.28matching_the_given_regex.29"><span id="case1-9_getTableNames.28matching_the_given_regex.29" class="mw-headline">case1-9 getTableNames(matching the given regex)</span></span> ===
 
-{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="645"
+{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" width="645" cellpadding="1" cellspacing="1"
 |-
 ! scope="col" bgcolor="#3399ff" | Test Steps<br/>
 ! scope="col" bgcolor="#3399ff" | Expected Test Result<br/>
@@ -1937,7 +1959,7 @@ Due to space limitations here,we only provide the typical positive cases details
 
 === <span class="mw-headline" id="case1-10_getTableDescriptors.28one_table.29"><span id="case1-10_getTableDescriptors.28one_table.29" class="mw-headline">case1-10 getTableDescriptors(one table)</span></span> ===
 
-{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="645"
+{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" width="645" cellpadding="1" cellspacing="1"
 |-
 ! scope="col" bgcolor="#3399ff" | Test Steps<br/>
 ! scope="col" bgcolor="#3399ff" | Expected Test Result<br/>
@@ -1954,7 +1976,7 @@ Due to space limitations here,we only provide the typical positive cases details
 
 === <span class="mw-headline" id="case1-11_getTableDescriptors.28a_list_of_tables.29"><span id="case1-11_getTableDescriptors.28a_list_of_tables.29" class="mw-headline">case1-11 getTableDescriptors(a list of tables)</span></span> ===
 
-{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="645"
+{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" width="645" cellpadding="1" cellspacing="1"
 |-
 ! scope="col" bgcolor="#3399ff" | Test Steps<br/>
 ! scope="col" bgcolor="#3399ff" | Expected Test Result<br/>
@@ -1971,7 +1993,7 @@ Due to space limitations here,we only provide the typical positive cases details
 
 === <span class="mw-headline" id="case1-12_listTables.28all.29"><span id="case1-12_listTables.28all.29" class="mw-headline">case1-12 listTables(all)</span></span> ===
 
-{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="645"
+{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" width="645" cellpadding="1" cellspacing="1"
 |-
 ! scope="col" bgcolor="#3399ff" | Test Steps<br/>
 ! scope="col" bgcolor="#3399ff" | Expected Test Result<br/>
@@ -1988,7 +2010,7 @@ Due to space limitations here,we only provide the typical positive cases details
 
 === <span class="mw-headline" id="case1-13_listTables.28matching_the_given_pattern.29"><span id="case1-13_listTables.28matching_the_given_pattern.29" class="mw-headline">case1-13 listTables(matching the given pattern)</span></span> ===
 
-{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="645"
+{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" width="645" cellpadding="1" cellspacing="1"
 |-
 ! scope="col" bgcolor="#3399ff" | Test Steps<br/>
 ! scope="col" bgcolor="#3399ff" | Expected Test Result<br/>
@@ -2005,7 +2027,7 @@ Due to space limitations here,we only provide the typical positive cases details
 
 === <span class="mw-headline" id="case1-14_listTables.28matching_the_given_regex_.29"><span id="case1-14_listTables.28matching_the_given_regex_.29" class="mw-headline">case1-14 listTables(matching the given regex )</span></span> ===
 
-{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="645"
+{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" width="645" cellpadding="1" cellspacing="1"
 |-
 ! scope="col" bgcolor="#3399ff" | Test Steps<br/>
 ! scope="col" bgcolor="#3399ff" | Expected Test Result<br/>
@@ -2022,7 +2044,7 @@ Due to space limitations here,we only provide the typical positive cases details
 
 === <span class="mw-headline" id="case1-15_flush"><span id="case1-15_flush" class="mw-headline">case1-15 flush</span></span> ===
 
-{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="645"
+{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" width="645" cellpadding="1" cellspacing="1"
 |-
 ! scope="col" bgcolor="#3399ff" | Test Steps<br/>
 ! scope="col" bgcolor="#3399ff" | Expected Test Result<br/>
@@ -2039,7 +2061,7 @@ Due to space limitations here,we only provide the typical positive cases details
 
 === <span class="mw-headline" id="case1-16_close"><span id="case1-16_close" class="mw-headline">case1-16 close</span></span> ===
 
-{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="645"
+{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" width="645" cellpadding="1" cellspacing="1"
 |-
 ! scope="col" bgcolor="#3399ff" | Test Steps<br/>
 ! scope="col" bgcolor="#3399ff" | Expected Test Result<br/>
@@ -2056,7 +2078,7 @@ Due to space limitations here,we only provide the typical positive cases details
 
 === <span class="mw-headline" id="Case1-17_Add_a_cluster_after_a_cross_site_table_is_created"><span id="Case1-17_Add_a_cluster_after_a_cross_site_table_is_created" class="mw-headline">Case1-17 Add a cluster after a cross site table is created</span></span> ===
 
-{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="645"
+{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" width="645" cellpadding="1" cellspacing="1"
 |-
 ! scope="col" bgcolor="#3399ff" | Test Steps<br/>
 ! scope="col" bgcolor="#3399ff" | Expected Test Result<br/>
@@ -2073,7 +2095,7 @@ Due to space limitations here,we only provide the typical positive cases details
 
 === <span class="mw-headline" id="case1-18_Add_a_cluster_whose_REPLICATION_SCOPE_is_0">case1-18 Add a cluster with different zookeeper sequence from hbase-site.xml</span> ===
 
-{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="645"
+{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" width="645" cellpadding="1" cellspacing="1"
 |-
 ! scope="col" bgcolor="#3399ff" | Test Steps<br/>
 ! scope="col" bgcolor="#3399ff" | Expected Test Result<br/>
@@ -2099,7 +2121,7 @@ Due to space limitations here,we only provide the typical positive cases details
 
 === <span class="mw-headline" id="case1-19_Delete_a_new_added_cluster">case1-19 Delete a new added cluster</span> ===
 
-{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="645"
+{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" width="645" cellpadding="1" cellspacing="1"
 |-
 ! scope="col" bgcolor="#3399ff" | Test Steps<br/>
 ! scope="col" bgcolor="#3399ff" | Expected Test Result<br/>
@@ -2116,7 +2138,7 @@ Due to space limitations here,we only provide the typical positive cases details
 
 === <span class="mw-headline" id="case1-20_delete_an_old_existing_cluster"><span id="case1-20_delete_an_old_existing_cluster" class="mw-headline">case1-20&nbsp;<span lang="EN-US">delete an old existing cluster</span></span></span> ===
 
-{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="645"
+{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" width="645" cellpadding="1" cellspacing="1"
 |-
 ! scope="col" bgcolor="#3399ff" | Test Steps<br/>
 ! scope="col" bgcolor="#3399ff" | Expected Test Result<br/>
@@ -2133,7 +2155,7 @@ Due to space limitations here,we only provide the typical positive cases details
 
 === <span class="mw-headline" id="Case1-21_Add_the_peers_for_the_target_cluster"><span id="Case1-21_Add_the_peers_for_the_target_cluster" class="mw-headline">Case1-21&nbsp;<span lang="EN-US">Add peers for the target cluster</span></span></span> ===
 
-{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="645"
+{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" width="645" cellpadding="1" cellspacing="1"
 |-
 ! scope="col" bgcolor="#3399ff" | Test Steps<br/>
 ! scope="col" bgcolor="#3399ff" | Expected Test Result<br/>
@@ -2159,7 +2181,7 @@ Due to space limitations here,we only provide the typical positive cases details
 
 === <span class="mw-headline" id="Case1-22.C2.A0_Delete_all_the_peers_from_the_target_cluster.5Bedit.5D"><span id="Case1-22.C2.A0_Delete_all_the_peers_from_the_target_cluster" class="mw-headline"><span lang="EN-US">Case1-22&nbsp;&nbsp;Delete all the peers from the target cluster</span></span></span> ===
 
-{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="645"
+{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" width="645" cellpadding="1" cellspacing="1"
 |-
 ! scope="col" bgcolor="#3399ff" | Test Steps<br/>
 ! scope="col" bgcolor="#3399ff" | Expected Test Result<br/>
@@ -2176,7 +2198,7 @@ Due to space limitations here,we only provide the typical positive cases details
 
 === <span class="mw-headline" id="Case1-23.C2.A0_Delete_part_of.C2.A0_the_peers_from_the_target_cluster.5Bedit.5D"><span id="Case1-23.C2.A0_Delete_part_of.C2.A0_the_peers_from_the_target_cluster" class="mw-headline"><span lang="EN-US">Case1-23&nbsp;&nbsp;Delete part of&nbsp; the peers from the target cluster</span></span></span> ===
 
-{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="645"
+{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" width="645" cellpadding="1" cellspacing="1"
 |-
 ! scope="col" bgcolor="#3399ff" | Test Steps<br/>
 ! scope="col" bgcolor="#3399ff" | Expected Test Result<br/>
@@ -2193,7 +2215,7 @@ Due to space limitations here,we only provide the typical positive cases details
 
 === <span class="mw-headline" id="Case1-24_Add_a_hierarchy_among_the_clusters.281_level.29.5Bedit.5D"><span id="Case1-24_Add_a_hierarchy_among_the_clusters.281_level.29" class="mw-headline"><span lang="EN-US">Case1-24 Add a hierarchy among the clusters</span>(1 level)</span></span> ===
 
-{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="645"
+{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" width="645" cellpadding="1" cellspacing="1"
 |-
 ! scope="col" bgcolor="#3399ff" | Test Steps<br/>
 ! scope="col" bgcolor="#3399ff" | Expected Test Result<br/>
@@ -2222,7 +2244,7 @@ Due to space limitations here,we only provide the typical positive cases details
 
 === <span class="mw-headline" id="Case1-25_Add_two_hierarchies_among_the_clusters.282_levels.29.5Bedit.5D"><span id="Case1-25_Add_two_hierarchies_among_the_clusters.282_levels.29" class="mw-headline"><span lang="EN-US">Case1-25 Add Hierachies among the clusters</span>(2 levels)</span></span> ===
 
-{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="645"
+{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" width="645" cellpadding="1" cellspacing="1"
 |-
 ! scope="col" bgcolor="#3399ff" | Test Steps<br/>
 ! scope="col" bgcolor="#3399ff" | Expected Test Result<br/>
@@ -2257,7 +2279,7 @@ Due to space limitations here,we only provide the typical positive cases details
 
 === <span class="mw-headline" id="Case1-26_Delete.C2.A0_part_of_the_hierarchy_among_the_clusters.5Bedit.5D"><span id="Case1-26_Delete.C2.A0_part_of_the_hierarchy_among_the_clusters" class="mw-headline"><span lang="EN-US">Case1-26&nbsp;Delete&nbsp; part of the hierarchy among the clusters</span></span></span> ===
 
-{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="645"
+{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" width="645" cellpadding="1" cellspacing="1"
 |-
 ! scope="col" bgcolor="#3399ff" | Test Steps<br/>
 ! scope="col" bgcolor="#3399ff" | Expected Test Result<br/>
@@ -2280,7 +2302,7 @@ Due to space limitations here,we only provide the typical positive cases details
 
 === <span class="mw-headline" id="Case1-27_Delete.C2.A0_all_the_hierarchies_among_the_clusters.5Bedit.5D"><span id="Case1-27_Delete.C2.A0_all_the_hierarchies_among_the_clusters" class="mw-headline"><span lang="EN-US">Case1-27 Delete all the hierachies among the clusters</span></span></span> ===
 
-{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="645"
+{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" width="645" cellpadding="1" cellspacing="1"
 |-
 ! scope="col" bgcolor="#3399ff" | Test Steps<br/>
 ! scope="col" bgcolor="#3399ff" | Expected Test Result<br/>
@@ -2307,7 +2329,7 @@ The following cases are all based on case1-1,including 3clusters:clusterA,cluste
 
 === <span class="mw-headline" id="case2-1_get_certain_cells.5Bedit.5D"><span id="case2-1_get_certain_cells" class="mw-headline">case2-1 get certain cells</span></span> ===
 
-{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="732"
+{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" width="732" cellpadding="1" cellspacing="1"
 |-
 ! scope="col" bgcolor="#3399ff" | Test Steps<br/>
 ! scope="col" bgcolor="#3399ff" | Expected Test Result<br/>
@@ -2327,7 +2349,7 @@ The following cases are all based on case1-1,including 3clusters:clusterA,cluste
 
 === <span class="mw-headline" id="case2-2_get_RegionLocation.5Bedit.5D"><span id="case2-2_get_RegionLocation" class="mw-headline">case2-2 get RegionLocation</span></span> ===
 
-{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="732"
+{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" width="732" cellpadding="1" cellspacing="1"
 |-
 ! scope="col" bgcolor="#3399ff" | Test Steps<br/>
 ! scope="col" bgcolor="#3399ff" | Expected Test Result<br/>
@@ -2353,7 +2375,7 @@ The following cases are all based on case1-1,including 3clusters:clusterA,cluste
 
 === <span class="mw-headline" id="Case2-3_Scan_the_cross_site_table_in_all_the_clusters.5Bedit.5D"><span id="Case2-3_Scan_the_cross_site_table_in_all_the_clusters" class="mw-headline">Case2-3 Scan the cross site table against all the clusters</span></span> ===
 
-{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="661"
+{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" width="661" cellpadding="1" cellspacing="1"
 |-
 ! scope="col" bgcolor="#3399ff" | Test Steps<br/>
 ! scope="col" bgcolor="#3399ff" | Expected Test Result<br/>
@@ -2370,7 +2392,7 @@ The following cases are all based on case1-1,including 3clusters:clusterA,cluste
 
 === <span class="mw-headline" id="Case2-4_Scan_the_cross_site_table_only_in_part_of_the_clusters.5Bedit.5D"><span id="Case2-4_Scan_the_cross_site_table_only_in_part_of_the_clusters" class="mw-headline">Case2-4 Scan the cross site table only against part of the clusters</span></span> ===
 
-{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="658"
+{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" width="658" cellpadding="1" cellspacing="1"
 |-
 ! scope="col" bgcolor="#3399ff" | Test Steps<br/>
 ! scope="col" bgcolor="#3399ff" | Expected Test Result<br/>
@@ -2387,7 +2409,7 @@ The following cases are all based on case1-1,including 3clusters:clusterA,cluste
 
 === <span class="mw-headline" id="Case2-5_Scan_the_cross_site_table_in_the_parent_cluster_with_hierarchy.5Bedit.5D"><span id="Case2-5_Scan_the_cross_site_table_in_the_parent_cluster_with_hierarchy" class="mw-headline">Case2-5 Scan the cross site table against the parent cluster with hierarchy</span></span> ===
 
-{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="661"
+{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" width="661" cellpadding="1" cellspacing="1"
 |-
 ! scope="col" bgcolor="#3399ff" | Test Steps<br/>
 ! scope="col" bgcolor="#3399ff" | Expected Test Result<br/>
@@ -2407,7 +2429,7 @@ The following cases are all based on case1-1,including 3clusters:clusterA,cluste
 
 === <span class="mw-headline" id="Case2-6_Scan_the_cross_site_table_in_the_children_cluster_with_hierarchy.5Bedit.5D"><span id="Case2-6_Scan_the_cross_site_table_in_the_children_cluster_with_hierarchy" class="mw-headline">Case2-6 Scan the cross site table against the children cluster with hierarchy</span></span> ===
 
-{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="664"
+{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" width="664" cellpadding="1" cellspacing="1"
 |-
 ! scope="col" bgcolor="#3399ff" | Test Steps<br/>
 ! scope="col" bgcolor="#3399ff" | Expected Test Result<br/>
@@ -2427,7 +2449,7 @@ The following cases are all based on case1-1,including 3clusters:clusterA,cluste
 
 === <span class="mw-headline" id="case2-7_getRegions_In_a_Range.5Bedit.5D"><span id="case2-7_getRegions_In_a_Range" class="mw-headline">case2-7 getRegions In a Range</span></span> ===
 
-{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="664"
+{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" width="664" cellpadding="1" cellspacing="1"
 |-
 ! scope="col" bgcolor="#3399ff" | Test Steps<br/>
 ! scope="col" bgcolor="#3399ff" | Expected Test Result<br/>
@@ -2447,7 +2469,7 @@ The following cases are all based on case1-1,including 3clusters:clusterA,cluste
 
 === <span class="mw-headline" id="case2-8_Put_some_data_in_the_table.5Bedit.5D"><span id="case2-8_Put_some_data_in_the_table" class="mw-headline">case2-8 Put some data in the table</span></span> ===
 
-{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="732"
+{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" width="732" cellpadding="1" cellspacing="1"
 |-
 ! scope="col" bgcolor="#3399ff" | Test Steps<br/>
 ! scope="col" bgcolor="#3399ff" | Expected Test Result<br/>
@@ -2469,7 +2491,7 @@ The following cases are all based on case1-1,including 3clusters:clusterA,cluste
 
 === <span class="mw-headline" id="case2-9_Increment.5Bedit.5D"><span id="case2-9_Increment" class="mw-headline">case2-9 Increment</span></span> ===
 
-{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="667"
+{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" width="667" cellpadding="1" cellspacing="1"
 |-
 ! scope="col" bgcolor="#3399ff" | Test Steps<br/>
 ! scope="col" bgcolor="#3399ff" | Expected Test Result<br/>
@@ -2495,7 +2517,7 @@ The following cases are all based on case1-1,including 3clusters:clusterA,cluste
 
 === <span class="mw-headline" id="case2-10_delete_.5Bedit.5D"><span id="case2-10_delete" class="mw-headline">case2-10 delete</span></span>some data from the table ===
 
-{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="667"
+{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" width="667" cellpadding="1" cellspacing="1"
 |-
 ! scope="col" bgcolor="#3399ff" | Test Steps<br/>
 ! scope="col" bgcolor="#3399ff" | Expected Test Result<br/>
@@ -2521,7 +2543,7 @@ The following cases are all based on case1-1,including 3clusters:clusterA,cluste
 
 === <span class="mw-headline" id="Case2-11_Execute_the_coprocessor_in_all_the_clusters.5Bedit.5D"><span id="Case2-11_Execute_the_coprocessor_in_all_the_clusters" class="mw-headline">Case2-11 Execute the coprocessor in all the clusters</span></span> ===
 
-{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="667"
+{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" width="667" cellpadding="1" cellspacing="1"
 |-
 ! scope="col" bgcolor="#3399ff" | Test Steps<br/>
 ! scope="col" bgcolor="#3399ff" | Expected Test Result<br/>
@@ -2538,7 +2560,7 @@ The following cases are all based on case1-1,including 3clusters:clusterA,cluste
 
 === <span class="mw-headline" id="Case2-12_Execute_the_coprocessor_only_in_part_of_the_clusters.5Bedit.5D"><span id="Case2-12_Execute_the_coprocessor_only_in_part_of_the_clusters" class="mw-headline">Case2-12 Execute the coprocessor only in part of the clusters</span></span> ===
 
-{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="667"
+{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" width="667" cellpadding="1" cellspacing="1"
 |-
 ! scope="col" bgcolor="#3399ff" | Test Steps<br/>
 ! scope="col" bgcolor="#3399ff" | Expected Test Result<br/>
@@ -2555,7 +2577,7 @@ The following cases are all based on case1-1,including 3clusters:clusterA,cluste
 
 === <span class="mw-headline" id="Case2-11_Execute_the_coprocessor_in_all_the_clusters.5Bedit.5D"><span id="Case2-11_Execute_the_coprocessor_in_all_the_clusters" class="mw-headline">Case2-13 Execute the coprocessor in all the clusters</span></span> in batch ===
 
-{| border="1" cellpadding="1" cellspacing="1" width="667"
+{| border="1" width="667" cellpadding="1" cellspacing="1"
 |-
 ! scope="col" bgcolor="#3399ff" | Test Steps<br/>
 ! scope="col" bgcolor="#3399ff" | Expected Test Result<br/>
@@ -2572,7 +2594,7 @@ The following cases are all based on case1-1,including 3clusters:clusterA,cluste
 
 === <span class="mw-headline" id="Case2-12_Execute_the_coprocessor_only_in_part_of_the_clusters.5Bedit.5D"><span id="Case2-12_Execute_the_coprocessor_only_in_part_of_the_clusters" class="mw-headline">Case2-14 Execute the coprocessor only in part of the clusters</span></span> in batch ===
 
-{| border="1" cellpadding="1" cellspacing="1" width="667"
+{| border="1" width="667" cellpadding="1" cellspacing="1"
 |-
 ! scope="col" bgcolor="#3399ff" | Test Steps<br/>
 ! scope="col" bgcolor="#3399ff" | Expected Test Result<br/>
@@ -2591,7 +2613,7 @@ The following cases are all based on case1-1,including 3clusters:clusterA,cluste
 
 === <span class="mw-headline" id="case3-1_Zookeeper_HA_Test_without_hierarchy.28shut_down_one_global_zookeeper_.29.5Bedit.5D"><span id="case3-1_Zookeeper_HA_Test_without_hierarchy.28shut_down_one_global_zookeeper_.29" class="mw-headline">case3-1 Zookeeper HA Test without hierarchy(shut down one global zookeeper )</span></span> ===
 
-{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="667"
+{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" width="667" cellpadding="1" cellspacing="1"
 |-
 ! scope="col" bgcolor="#3399ff" | Test Steps<br/>
 ! scope="col" bgcolor="#3399ff" | Expected Test Result<br/>
@@ -2626,7 +2648,7 @@ The following cases are all based on case1-1,including 3clusters:clusterA,cluste
 
 === <span class="mw-headline" id="case3-1_Zookeeper_HA_Test_without_hierarchy.28shut_down_one_global_zookeeper_.29.5Bedit.5D"><span id="case3-1_Zookeeper_HA_Test_without_hierarchy.28shut_down_one_global_zookeeper_.29" class="mw-headline">case3-2 Zookeeper HA Test without hierarchy(shut down two global zookeepers )</span></span> ===
 
-{| border="1" cellpadding="1" cellspacing="1" width="667"
+{| border="1" width="667" cellpadding="1" cellspacing="1"
 |-
 ! scope="col" bgcolor="#3399ff" | Test Steps<br/>
 ! scope="col" bgcolor="#3399ff" | Expected Test Result<br/>
@@ -2661,7 +2683,7 @@ The following cases are all based on case1-1,including 3clusters:clusterA,cluste
 
 === <span class="mw-headline" id="case3-2_Zookeeper_HA_Test_with_hierarchy.28shut_down_the_global_zookeeper_of_the_parent_cluster.29.5Bedit.5D"><span id="case3-2_Zookeeper_HA_Test_with_hierarchy.28shut_down_the_global_zookeeper_of_the_parent_cluster.29" class="mw-headline">case3-3 Zookeeper HA Test with hierarchy(shut down one global zookeeper)</span></span> ===
 
-{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="667"
+{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" width="667" cellpadding="1" cellspacing="1"
 |-
 ! scope="col" bgcolor="#3399ff" | Test Steps<br/>
 ! scope="col" bgcolor="#3399ff" | Expected Test Result<br/>
@@ -2702,7 +2724,7 @@ The following cases are all based on case1-1,including 3clusters:clusterA,cluste
 
 === <span class="mw-headline" id="case3-2_Zookeeper_HA_Test_with_hierarchy.28shut_down_the_global_zookeeper_of_the_parent_cluster.29.5Bedit.5D"><span id="case3-2_Zookeeper_HA_Test_with_hierarchy.28shut_down_the_global_zookeeper_of_the_parent_cluster.29" class="mw-headline">case3-4 Zookeeper HA Test with hierarchy(shut down two global zookeepers</span></span> ===
 
-{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="667"
+{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" width="667" cellpadding="1" cellspacing="1"
 |-
 ! scope="col" bgcolor="#3399ff" | Test Steps<br/>
 ! scope="col" bgcolor="#3399ff" | Expected Test Result<br/>
@@ -2745,7 +2767,7 @@ The following cases are all based on case1-1,including 3clusters:clusterA,cluste
 
 === <span class="mw-headline" id="case4-1_Get_Failover_Test_in_Cluster_without_hierarchy.5Bedit.5D"><span id="case4-1_Get_Failover_Test_in_Cluster_without_hierarchy" class="mw-headline">case4-1 Get Failover Test in Cluster without hierarchy</span></span> scenario1 ===
 
-{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="857"
+{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" width="857" cellpadding="1" cellspacing="1"
 |-
 ! scope="col" bgcolor="#3399ff" | '''Test Steps'''<br/>
 ! scope="col" bgcolor="#3399ff" | '''Expected Result'''s<br/>
@@ -2782,7 +2804,7 @@ The following cases are all based on case1-1,including 3clusters:clusterA,cluste
 
 === <span class="mw-headline" id="case4-1_Get_Failover_Test_in_Cluster_without_hierarchy.5Bedit.5D"><span id="case4-1_Get_Failover_Test_in_Cluster_without_hierarchy" class="mw-headline">case4-2 Get Failover Test in Cluster without hierarchy</span></span> scenario2 ===
 
-{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="857"
+{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" width="857" cellpadding="1" cellspacing="1"
 |-
 ! scope="col" bgcolor="#3399ff" | '''Test Steps'''<br/>
 ! scope="col" bgcolor="#3399ff" | '''Expected Result'''s<br/>
@@ -2808,7 +2830,7 @@ The following cases are all based on case1-1,including 3clusters:clusterA,cluste
 
 === <span class="mw-headline" id="case4-1_Get_Failover_Test_in_Cluster_without_hierarchy.5Bedit.5D"><span id="case4-1_Get_Failover_Test_in_Cluster_without_hierarchy" class="mw-headline">case4-3 Get Failover Test in Cluster without hierarchy</span></span> scenario3 ===
 
-{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="857"
+{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" width="857" cellpadding="1" cellspacing="1"
 |-
 ! scope="col" bgcolor="#3399ff" | '''Test Steps'''<br/>
 ! scope="col" bgcolor="#3399ff" | '''Expected Result'''s<br/>
@@ -2845,7 +2867,7 @@ The following cases are all based on case1-1,including 3clusters:clusterA,cluste
 
 === <span class="mw-headline" id="case4-1_Get_Failover_Test_in_Cluster_without_hierarchy.5Bedit.5D"><span id="case4-1_Get_Failover_Test_in_Cluster_without_hierarchy" class="mw-headline">case4-4 Scan Failover Test in Cluster without hierarchy</span></span> scenario1 ===
 
-{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="857"
+{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" width="857" cellpadding="1" cellspacing="1"
 |-
 ! scope="col" bgcolor="#3399ff" | '''Test Steps'''<br/>
 ! scope="col" bgcolor="#3399ff" | '''Expected Result'''s<br/>
@@ -2882,7 +2904,7 @@ The following cases are all based on case1-1,including 3clusters:clusterA,cluste
 
 === <span class="mw-headline" id="case4-1_Get_Failover_Test_in_Cluster_without_hierarchy.5Bedit.5D"><span id="case4-1_Get_Failover_Test_in_Cluster_without_hierarchy" class="mw-headline">case4-5</span></span><span class="mw-headline" id="case4-1_Get_Failover_Test_in_Cluster_without_hierarchy.5Bedit.5D"><span id="case4-1_Get_Failover_Test_in_Cluster_without_hierarchy" class="mw-headline">Scan</span></span><span class="mw-headline" id="case4-1_Get_Failover_Test_in_Cluster_without_hierarchy.5Bedit.5D"><span id="case4-1_Get_Failover_Test_in_Cluster_without_hierarchy" class="mw-headline">Failover Test in Cluster without hierarchy</span></span> scenario2 ===
 
-{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="857"
+{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" width="857" cellpadding="1" cellspacing="1"
 |-
 ! scope="col" bgcolor="#3399ff" | '''Test Steps'''<br/>
 ! scope="col" bgcolor="#3399ff" | '''Expected Result'''s<br/>
@@ -2908,7 +2930,7 @@ The following cases are all based on case1-1,including 3clusters:clusterA,cluste
 
 === <span class="mw-headline" id="case4-1_Get_Failover_Test_in_Cluster_without_hierarchy.5Bedit.5D"><span id="case4-1_Get_Failover_Test_in_Cluster_without_hierarchy" class="mw-headline">case4-6</span></span><span class="mw-headline" id="case4-1_Get_Failover_Test_in_Cluster_without_hierarchy.5Bedit.5D"><span id="case4-1_Get_Failover_Test_in_Cluster_without_hierarchy" class="mw-headline">Scan</span></span><span class="mw-headline" id="case4-1_Get_Failover_Test_in_Cluster_without_hierarchy.5Bedit.5D"><span id="case4-1_Get_Failover_Test_in_Cluster_without_hierarchy" class="mw-headline">Failover Test in Cluster without hierarchy</span></span> scenario3 ===
 
-{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="857"
+{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" width="857" cellpadding="1" cellspacing="1"
 |-
 ! scope="col" bgcolor="#3399ff" | '''Test Steps'''<br/>
 ! scope="col" bgcolor="#3399ff" | '''Expected Result'''s<br/>
@@ -2945,7 +2967,7 @@ The following cases are all based on case1-1,including 3clusters:clusterA,cluste
 
 === <span class="mw-headline" id="case4-3_Get_Failover_Test_in_Cluster_with_hierarchy.5Bedit.5D"><span id="case4-3_Get_Failover_Test_in_Cluster_with_hierarchy" class="mw-headline">case4-7 Get Failover Test in Cluster with hierarchy</span></span> scenario1 ===
 
-{| border="1" cellpadding="1" cellspacing="1" width="857"
+{| border="1" width="857" cellpadding="1" cellspacing="1"
 |-
 ! scope="col" bgcolor="#3399ff" | '''Test Steps'''<br/>
 ! scope="col" bgcolor="#3399ff" | '''Expected Result'''s<br/>
@@ -2982,7 +3004,7 @@ The following cases are all based on case1-1,including 3clusters:clusterA,cluste
 
 === <span class="mw-headline" id="case4-3_Get_Failover_Test_in_Cluster_with_hierarchy.5Bedit.5D"><span id="case4-3_Get_Failover_Test_in_Cluster_with_hierarchy" class="mw-headline">case4-8 Get Failover Test in Cluster with hierarchy</span></span> scenario2 ===
 
-{| border="1" cellpadding="1" cellspacing="1" width="857"
+{| border="1" width="857" cellpadding="1" cellspacing="1"
 |-
 ! scope="col" bgcolor="#3399ff" | '''Test Steps'''<br/>
 ! scope="col" bgcolor="#3399ff" | '''Expected Result'''s<br/>
@@ -3019,7 +3041,7 @@ The following cases are all based on case1-1,including 3clusters:clusterA,cluste
 
 === <span class="mw-headline" id="case4-3_Get_Failover_Test_in_Cluster_with_hierarchy.5Bedit.5D"><span id="case4-3_Get_Failover_Test_in_Cluster_with_hierarchy" class="mw-headline">case4-9 Get Failover Test in Cluster with hierarchy</span></span> scenario3 ===
 
-{| border="1" cellpadding="1" cellspacing="1" width="857"
+{| border="1" width="857" cellpadding="1" cellspacing="1"
 |-
 ! scope="col" bgcolor="#3399ff" | '''Test Steps'''<br/>
 ! scope="col" bgcolor="#3399ff" | '''Expected Result'''s<br/>
@@ -3056,7 +3078,7 @@ The following cases are all based on case1-1,including 3clusters:clusterA,cluste
 
 === <span class="mw-headline" id="case4-3_Get_Failover_Test_in_Cluster_with_hierarchy.5Bedit.5D"><span id="case4-3_Get_Failover_Test_in_Cluster_with_hierarchy" class="mw-headline">case4-10 Get Failover Test in Cluster with hierarchy</span></span> scenario4 ===
 
-{| border="1" cellpadding="1" cellspacing="1" width="857"
+{| border="1" width="857" cellpadding="1" cellspacing="1"
 |-
 ! scope="col" bgcolor="#3399ff" | '''Test Steps'''<br/>
 ! scope="col" bgcolor="#3399ff" | '''Expected Result'''s<br/>
@@ -3093,7 +3115,7 @@ The following cases are all based on case1-1,including 3clusters:clusterA,cluste
 
 === <span class="mw-headline" id="case4-3_Get_Failover_Test_in_Cluster_with_hierarchy.5Bedit.5D"><span id="case4-3_Get_Failover_Test_in_Cluster_with_hierarchy" class="mw-headline">case4-11 Get Failover Test in Cluster with hierarchy</span></span> scenario5 ===
 
-{| border="1" cellpadding="1" cellspacing="1" width="857"
+{| border="1" width="857" cellpadding="1" cellspacing="1"
 |-
 ! scope="col" bgcolor="#3399ff" | '''Test Steps'''<br/>
 ! scope="col" bgcolor="#3399ff" | '''Expected Result'''s<br/>
@@ -3130,7 +3152,7 @@ The following cases are all based on case1-1,including 3clusters:clusterA,cluste
 
 === <span class="mw-headline" id="case4-3_Get_Failover_Test_in_Cluster_with_hierarchy.5Bedit.5D"><span id="case4-3_Get_Failover_Test_in_Cluster_with_hierarchy" class="mw-headline">case4-12 Scan Failover Test in Cluster with hierarchy</span></span> scenario1 ===
 
-{| border="1" cellpadding="1" cellspacing="1" width="857"
+{| border="1" width="857" cellpadding="1" cellspacing="1"
 |-
 ! scope="col" bgcolor="#3399ff" | '''Test Steps'''<br/>
 ! scope="col" bgcolor="#3399ff" | '''Expected Result'''s<br/>
@@ -3167,7 +3189,7 @@ The following cases are all based on case1-1,including 3clusters:clusterA,cluste
 
 === <span class="mw-headline" id="case4-3_Get_Failover_Test_in_Cluster_with_hierarchy.5Bedit.5D"><span id="case4-3_Get_Failover_Test_in_Cluster_with_hierarchy" class="mw-headline">case4-13</span></span><span class="mw-headline" id="case4-3_Get_Failover_Test_in_Cluster_with_hierarchy.5Bedit.5D"><span id="case4-3_Get_Failover_Test_in_Cluster_with_hierarchy" class="mw-headline">Scan</span></span><span class="mw-headline" id="case4-3_Get_Failover_Test_in_Cluster_with_hierarchy.5Bedit.5D"><span id="case4-3_Get_Failover_Test_in_Cluster_with_hierarchy" class="mw-headline">Failover Test in Cluster with hierarchy</span></span> scenario2 ===
 
-{| border="1" cellpadding="1" cellspacing="1" width="857"
+{| border="1" width="857" cellpadding="1" cellspacing="1"
 |-
 ! scope="col" bgcolor="#3399ff" | '''Test Steps'''<br/>
 ! scope="col" bgcolor="#3399ff" | '''Expected Result'''s<br/>
@@ -3204,7 +3226,7 @@ The following cases are all based on case1-1,including 3clusters:clusterA,cluste
 
 === <span class="mw-headline" id="case4-3_Get_Failover_Test_in_Cluster_with_hierarchy.5Bedit.5D"><span id="case4-3_Get_Failover_Test_in_Cluster_with_hierarchy" class="mw-headline">case4-14</span></span><span class="mw-headline" id="case4-3_Get_Failover_Test_in_Cluster_with_hierarchy.5Bedit.5D"><span id="case4-3_Get_Failover_Test_in_Cluster_with_hierarchy" class="mw-headline">Scan</span></span><span class="mw-headline" id="case4-3_Get_Failover_Test_in_Cluster_with_hierarchy.5Bedit.5D"><span id="case4-3_Get_Failover_Test_in_Cluster_with_hierarchy" class="mw-headline">Failover Test</span></span><span class="mw-headline" id="case4-3_Get_Failover_Test_in_Cluster_with_hierarchy.5Bedit.5D"><span id="case4-3_Get_Failover_Test_in_Cluster_with_hierarchy" class="mw-headline">in Cluster with hierarchy</span></span> scenario3 ===
 
-{| border="1" cellpadding="1" cellspacing="1" width="857"
+{| border="1" width="857" cellpadding="1" cellspacing="1"
 |-
 ! scope="col" bgcolor="#3399ff" | '''Test Steps'''<br/>
 ! scope="col" bgcolor="#3399ff" | '''Expected Result'''s<br/>
@@ -3241,7 +3263,7 @@ The following cases are all based on case1-1,including 3clusters:clusterA,cluste
 
 === <span class="mw-headline" id="case4-3_Get_Failover_Test_in_Cluster_with_hierarchy.5Bedit.5D"><span id="case4-3_Get_Failover_Test_in_Cluster_with_hierarchy" class="mw-headline">case4-15</span></span><span class="mw-headline" id="case4-3_Get_Failover_Test_in_Cluster_with_hierarchy.5Bedit.5D"><span id="case4-3_Get_Failover_Test_in_Cluster_with_hierarchy" class="mw-headline">Scan</span></span><span class="mw-headline" id="case4-3_Get_Failover_Test_in_Cluster_with_hierarchy.5Bedit.5D"><span id="case4-3_Get_Failover_Test_in_Cluster_with_hierarchy" class="mw-headline">Failover Test in Cluster with hierarchy</span></span> scenario4 ===
 
-{| border="1" cellpadding="1" cellspacing="1" width="857"
+{| border="1" width="857" cellpadding="1" cellspacing="1"
 |-
 ! scope="col" bgcolor="#3399ff" | '''Test Steps'''<br/>
 ! scope="col" bgcolor="#3399ff" | '''Expected Result'''s<br/>
@@ -3278,7 +3300,7 @@ The following cases are all based on case1-1,including 3clusters:clusterA,cluste
 
 === <span class="mw-headline" id="case4-3_Get_Failover_Test_in_Cluster_with_hierarchy.5Bedit.5D"><span id="case4-3_Get_Failover_Test_in_Cluster_with_hierarchy" class="mw-headline">case4-16</span></span><span class="mw-headline" id="case4-3_Get_Failover_Test_in_Cluster_with_hierarchy.5Bedit.5D"><span id="case4-3_Get_Failover_Test_in_Cluster_with_hierarchy" class="mw-headline">Scan</span></span><span class="mw-headline" id="case4-3_Get_Failover_Test_in_Cluster_with_hierarchy.5Bedit.5D"><span id="case4-3_Get_Failover_Test_in_Cluster_with_hierarchy" class="mw-headline">Failover Test in Cluster with hierarchy</span></span> scenario5 ===
 
-{| border="1" cellpadding="1" cellspacing="1" width="857"
+{| border="1" width="857" cellpadding="1" cellspacing="1"
 |-
 ! scope="col" bgcolor="#3399ff" | '''Test Steps'''<br/>
 ! scope="col" bgcolor="#3399ff" | '''Expected Result'''s<br/>
@@ -3317,7 +3339,7 @@ The following cases are all based on case1-1,including 3clusters:clusterA,cluste
 
 === <span class="mw-headline" id="case5-1_add_a_cluster_when_no_cross_site_table_is_created_yet.5Bedit.5D"><span id="case5-1_add_a_cluster_when_no_cross_site_table_is_created_yet" class="mw-headline">case5-1 add a cluster when no cross site table is created yet</span></span> ===
 
-{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="645"
+{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" width="645" cellpadding="1" cellspacing="1"
 |-
 ! bgcolor="#3399ff" | Test Steps
 ! bgcolor="#3399ff" | Expected Test Result
@@ -3334,7 +3356,7 @@ The following cases are all based on case1-1,including 3clusters:clusterA,cluste
 
 === <span class="mw-headline" id="case5-2_add_a_cluster_after_a_cross_site_table_is_created.5Bedit.5D"><span id="case5-2_add_a_cluster_after_a_cross_site_table_is_created" class="mw-headline">case5-2 add a cluster after a cross site table is created</span></span> ===
 
-{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="645"
+{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" width="645" cellpadding="1" cellspacing="1"
 |-
 ! bgcolor="#3399ff" | Test Steps
 ! bgcolor="#3399ff" | Expected Test Result
@@ -3354,7 +3376,7 @@ The following cases are all based on case1-1,including 3clusters:clusterA,cluste
 
 === <span class="mw-headline" id="case5-3_Delete_a_new_added_cluster.5Bedit.5D"><span id="case5-3_Delete_a_new_added_cluster" class="mw-headline">case5-3 Delete a new added cluster</span></span> ===
 
-{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="645"
+{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" width="645" cellpadding="1" cellspacing="1"
 |-
 ! bgcolor="#3399ff" | Test Steps
 ! bgcolor="#3399ff" | Expected Test Result
@@ -3371,7 +3393,7 @@ The following cases are all based on case1-1,including 3clusters:clusterA,cluste
 
 === <span class="mw-headline" id="case5-4_delete_an_old_existing_cluster.5Bedit.5D"><span id="case5-4_delete_an_old_existing_cluster" class="mw-headline">case5-4 delete an old existing cluster</span></span> ===
 
-{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="645"
+{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" width="645" cellpadding="1" cellspacing="1"
 |-
 ! bgcolor="#3399ff" | Test Steps
 ! bgcolor="#3399ff" | Expected Test Result
@@ -3388,7 +3410,7 @@ The following cases are all based on case1-1,including 3clusters:clusterA,cluste
 
 === <span class="mw-headline" id="case5-5_Add_2_peers_.28B.2C_C.29_for_an_existing_cluster_A.5Bedit.5D"><span id="case5-5_Add_2_peers_.28B.2C_C.29_for_an_existing_cluster_A" class="mw-headline">case5-5 Add 2 peers (B, C) for an existing cluster A</span></span> ===
 
-{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="645"
+{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" width="645" cellpadding="1" cellspacing="1"
 |-
 ! bgcolor="#3399ff" | Test Steps
 ! bgcolor="#3399ff" | Expected Test Result
@@ -3405,7 +3427,7 @@ The following cases are all based on case1-1,including 3clusters:clusterA,cluste
 
 === <span class="mw-headline" id="case5-6_Delete_all_peers_for_an_existing_cluster_A.5Bedit.5D"><span id="case5-6_Delete_all_peers_for_an_existing_cluster_A" class="mw-headline">case5-6 Delete all peers for an existing cluster A</span></span> ===
 
-{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="645"
+{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" width="645" cellpadding="1" cellspacing="1"
 |-
 ! bgcolor="#3399ff" | Test Steps
 ! bgcolor="#3399ff" | Expected Test Result
@@ -3422,7 +3444,7 @@ The following cases are all based on case1-1,including 3clusters:clusterA,cluste
 
 === <span class="mw-headline" id="case5-7_Delete_part_of_the_peers_for_an_existing_cluster_A.5Bedit.5D"><span id="case5-7_Delete_part_of_the_peers_for_an_existing_cluster_A" class="mw-headline">case5-7 Delete part of the peers for an existing cluster A</span></span> ===
 
-{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="645"
+{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" width="645" cellpadding="1" cellspacing="1"
 |-
 ! bgcolor="#3399ff" | Test Steps
 ! bgcolor="#3399ff" | Expected Test Result
@@ -3439,7 +3461,7 @@ The following cases are all based on case1-1,including 3clusters:clusterA,cluste
 
 === <span class="mw-headline" id="case5-8_Create_Cross-Site_Big_Table_directly">case5-8 Create Cross-Site Big Table</span> ===
 
-{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="645"
+{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" width="645" cellpadding="1" cellspacing="1"
 |-
 ! bgcolor="#3399ff" | Test Steps
 ! bgcolor="#3399ff" | Expected Test Result
@@ -3456,7 +3478,7 @@ The following cases are all based on case1-1,including 3clusters:clusterA,cluste
 
 === <span class="mw-headline" id="case5-9_enable.2Fdisable_a_Cross-Site_Table">case5-9 enable/disable a Cross-Site Table</span> ===
 
-{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="645"
+{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" width="645" cellpadding="1" cellspacing="1"
 |-
 ! bgcolor="#3399ff" | Test Steps
 ! bgcolor="#3399ff" | Expected Test Result
@@ -3479,7 +3501,7 @@ The following cases are all based on case1-1,including 3clusters:clusterA,cluste
 
 === <span class="mw-headline" id="case5-10_delete_a_Cross-Site_Table">case5-10 delete a Cross-Site Table</span> ===
 
-{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="645"
+{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" width="645" cellpadding="1" cellspacing="1"
 |-
 ! bgcolor="#3399ff" | Test Steps
 ! bgcolor="#3399ff" | Expected Test Result
@@ -3499,7 +3521,7 @@ The following cases are all based on case1-1,including 3clusters:clusterA,cluste
 
 === <span class="mw-headline" id="case5-11_list_all_cross_site_tables">case5-11 list all cross site tables</span> ===
 
-{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="645"
+{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" width="645" cellpadding="1" cellspacing="1"
 |-
 ! bgcolor="#3399ff" | Test Steps
 ! bgcolor="#3399ff" | Expected Test Result
@@ -3516,7 +3538,7 @@ The following cases are all based on case1-1,including 3clusters:clusterA,cluste
 
 === <span class="mw-headline" id="case5-14_Add_hierarchy_to_assign_cluster_A_to_the_parent_of_cluster_B_.26_C">case5-12 Add hierarchy to assign cluster A to the parent of cluster B & C</span> ===
 
-{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="645"
+{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" width="645" cellpadding="1" cellspacing="1"
 |-
 ! bgcolor="#3399ff" | Test Steps
 ! bgcolor="#3399ff" | Expected Test Result
@@ -3533,7 +3555,7 @@ The following cases are all based on case1-1,including 3clusters:clusterA,cluste
 
 === <span class="mw-headline" id="case5-15_Add_two_hierarchies_among_the_clusters.282_levels.29">case5-13 Add two hierarchies among the clusters(2 levels)</span> ===
 
-{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="645"
+{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" width="645" cellpadding="1" cellspacing="1"
 |-
 ! bgcolor="#3399ff" | Test Steps
 ! bgcolor="#3399ff" | Expected Test Result
@@ -3553,7 +3575,7 @@ The following cases are all based on case1-1,including 3clusters:clusterA,cluste
 
 === <span class="mw-headline" id="case5-16_Delete_all_the_hierarchies_among_the_clusters.5Bedit.5D"><span id="case5-16_Delete_all_the_hierarchies_among_the_clusters" class="mw-headline">case5-14 Delete all the hierarchies among the clusters</span></span> ===
 
-{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="645"
+{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" width="645" cellpadding="1" cellspacing="1"
 |-
 ! bgcolor="#3399ff" | Test Steps
 ! bgcolor="#3399ff" | Expected Test Result
@@ -3570,7 +3592,7 @@ The following cases are all based on case1-1,including 3clusters:clusterA,cluste
 
 === <span class="mw-headline" id="case5-17_Delete_part_of_the_hierarchy_among_the_clusters.5Bedit.5D"><span id="case5-17_Delete_part_of_the_hierarchy_among_the_clusters" class="mw-headline">case5-15 Delete part of the hierarchy among the clusters</span></span> ===
 
-{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="645"
+{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" width="645" cellpadding="1" cellspacing="1"
 |-
 ! bgcolor="#3399ff" | Test Steps
 ! bgcolor="#3399ff" | Expected Test Result
@@ -3587,7 +3609,7 @@ The following cases are all based on case1-1,including 3clusters:clusterA,cluste
 
 === <span class="mw-headline" id="case5-17_Delete_part_of_the_hierarchy_among_the_clusters.5Bedit.5D">case5-16 put a row into csbt</span> ===
 
-{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="645"
+{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" width="645" cellpadding="1" cellspacing="1"
 |-
 ! bgcolor="#3399ff" | Test Steps
 ! bgcolor="#3399ff" | Expected Test Result
@@ -3604,7 +3626,7 @@ The following cases are all based on case1-1,including 3clusters:clusterA,cluste
 
 === case5-17 put some rows into csbt ===
 
-{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="645"
+{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" width="645" cellpadding="1" cellspacing="1"
 |-
 ! bgcolor="#3399ff" | Test Steps
 ! bgcolor="#3399ff" | Expected Test Result
@@ -3621,7 +3643,7 @@ The following cases are all based on case1-1,including 3clusters:clusterA,cluste
 
 === case5-18 scan the whole table ===
 
-{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="645"
+{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" width="645" cellpadding="1" cellspacing="1"
 |-
 ! bgcolor="#3399ff" | Test Steps
 ! bgcolor="#3399ff" | Expected Test Result
@@ -3638,7 +3660,7 @@ The following cases are all based on case1-1,including 3clusters:clusterA,cluste
 
 === case5-19 scan csbt against the specific cluster ===
 
-{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="645"
+{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" width="645" cellpadding="1" cellspacing="1"
 |-
 ! bgcolor="#3399ff" | Test Steps
 ! bgcolor="#3399ff" | Expected Test Result
@@ -3655,7 +3677,7 @@ The following cases are all based on case1-1,including 3clusters:clusterA,cluste
 
 === case5-20 scan csbt with filters ===
 
-{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="645"
+{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" width="645" cellpadding="1" cellspacing="1"
 |-
 ! bgcolor="#3399ff" | Test Steps
 ! bgcolor="#3399ff" | Expected Test Result
@@ -3678,7 +3700,7 @@ The following cases are all based on case1-1,including 3clusters:clusterA,cluste
 
 === case5-21 delete a row from csbt ===
 
-{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="645"
+{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" width="645" cellpadding="1" cellspacing="1"
 |-
 ! bgcolor="#3399ff" | Test Steps
 ! bgcolor="#3399ff" | Expected Test Result
@@ -3695,7 +3717,7 @@ The following cases are all based on case1-1,including 3clusters:clusterA,cluste
 
 === case5-22 list all child clusters of a parent cluster ===
 
-{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="645"
+{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" width="645" cellpadding="1" cellspacing="1"
 |-
 ! bgcolor="#3399ff" | Test Steps
 ! bgcolor="#3399ff" | Expected Test Result
@@ -3712,7 +3734,7 @@ The following cases are all based on case1-1,including 3clusters:clusterA,cluste
 
 === case5-23 list only the direct child cluster of a parent cluster ===
 
-{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" cellpadding="1" cellspacing="1" width="645"
+{| style="font-size: 12.727272033691406px;  color: rgb(0, 0, 0);  font-family: sans-serif;  line-height: 19.049999237060547px" border="1" width="645" cellpadding="1" cellspacing="1"
 |-
 ! bgcolor="#3399ff" | Test Steps
 ! bgcolor="#3399ff" | Expected Test Result
@@ -3731,7 +3753,7 @@ The following cases are all based on case1-1,including 3clusters:clusterA,cluste
 
 === case6-1 rowcounter on a csbt in hbase command ===
 
-{| style="width: 800px" border="1" cellpadding="1" cellspacing="1" width="500"
+{| style="width: 800px" border="1" width="500" cellpadding="1" cellspacing="1"
 |-
 | bgcolor="#3399ff" | '''Test steps'''<br/>
 | bgcolor="#3399ff" | '''expected results'''
@@ -3751,7 +3773,7 @@ The following cases are all based on case1-1,including 3clusters:clusterA,cluste
 
 === case6-2 rowcounter on a csbt with both range in hbase command ===
 
-{| style="width: 800px" border="1" cellpadding="1" cellspacing="1" width="500"
+{| style="width: 800px" border="1" width="500" cellpadding="1" cellspacing="1"
 |-
 | bgcolor="#3399ff" | '''Test steps'''<br/>
 | bgcolor="#3399ff" | '''expected results'''
@@ -3771,7 +3793,7 @@ The following cases are all based on case1-1,including 3clusters:clusterA,cluste
 
 === case6-3 rowcounter on a csbt with only left range in hbase command ===
 
-{| style="width: 800px" border="1" cellpadding="1" cellspacing="1" width="500"
+{| style="width: 800px" border="1" width="500" cellpadding="1" cellspacing="1"
 |-
 | bgcolor="#3399ff" | '''Test steps'''<br/>
 | bgcolor="#3399ff" | '''expected results'''
@@ -3791,7 +3813,7 @@ The following cases are all based on case1-1,including 3clusters:clusterA,cluste
 
 === case6-4 rowcounter on a csbt with only right range in hbase command ===
 
-{| style="width: 800px" border="1" cellpadding="1" cellspacing="1" width="500"
+{| style="width: 800px" border="1" width="500" cellpadding="1" cellspacing="1"
 |-
 | bgcolor="#3399ff" | '''Test steps'''<br/>
 | bgcolor="#3399ff" | '''expected results'''<br/>
@@ -3811,7 +3833,7 @@ The following cases are all based on case1-1,including 3clusters:clusterA,cluste
 
 === case6-5 rowcounter on a csbt in hadoop command ===
 
-{| style="width: 800px" border="1" cellpadding="1" cellspacing="1" width="500"
+{| style="width: 800px" border="1" width="500" cellpadding="1" cellspacing="1"
 |-
 | bgcolor="#3399ff" | '''Test steps'''<br/>
 | bgcolor="#3399ff" | '''expected results'''
@@ -3831,7 +3853,7 @@ The following cases are all based on case1-1,including 3clusters:clusterA,cluste
 
 === case6-6 rowcounter on a csbt with both range in hadoop command ===
 
-{| style="width: 800px" border="1" cellpadding="1" cellspacing="1" width="500"
+{| style="width: 800px" border="1" width="500" cellpadding="1" cellspacing="1"
 |-
 | bgcolor="#3399ff" | '''Test steps'''<br/>
 | bgcolor="#3399ff" | '''expected results'''
@@ -3851,7 +3873,7 @@ The following cases are all based on case1-1,including 3clusters:clusterA,cluste
 
 === case6-7 rowcounter on a csbt with only left range in hadoop command ===
 
-{| style="width: 800px" border="1" cellpadding="1" cellspacing="1" width="500"
+{| style="width: 800px" border="1" width="500" cellpadding="1" cellspacing="1"
 |-
 | bgcolor="#3399ff" | '''Test steps'''<br/>
 | bgcolor="#3399ff" | '''expected results'''
@@ -3871,7 +3893,7 @@ The following cases are all based on case1-1,including 3clusters:clusterA,cluste
 
 === case6-8 rowcounter on a csbt with only right range in hadoop command ===
 
-{| style="width: 800px" border="1" cellpadding="1" cellspacing="1" width="500"
+{| style="width: 800px" border="1" width="500" cellpadding="1" cellspacing="1"
 |-
 | bgcolor="#3399ff" | '''Test steps'''<br/>
 | bgcolor="#3399ff" | '''expected results'''<br/>
@@ -4069,7 +4091,7 @@ enter hbase-csbt&nbsp; shell in one of the clusters.
 
 === <span class="mw-headline" id="Setup.C2.A0multiple_hadoop_clusters">Setup&nbsp;multiple hadoop clusters</span> ===
 
-<span class="mw-headline">1.setup three clusters based on bigtop-0.8.0.</span>
+<span class="mw-headline">1.setup three clusters with CM and CDH package.</span>
 
 <span class="mw-headline">2.get source code from github&nbsp;</span>[https://github.com/intel-hadoop/CSBT https://github.com/intel-hadoop/CSBT]
 
