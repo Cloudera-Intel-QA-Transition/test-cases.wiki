@@ -53,21 +53,6 @@ Test plan in progress
 
 |Integration test env is setup yet. Test plan (Conf+Perf) is ready. Running test from ww33.1.
 |-
-| '''SSE4.2'''<br/>
-| style="text-align: left; vertical-align: top" | 
-SSE4.2 Accelerated Compression Codec
-
-Support Intel License Issue, IGzip compression
-
-| <span style="font-family: verdana,geneva,sans-serif">Todd Lipcon (Cloudera)</span><br/>
-| Zhou, Yi / Ji, hong<br/>
-| [[SSE-4.2-Accelerated-Compression-Codec-Test-Plan|Test Plan]]<br/>
-| 
-Dev code scope is under the discussion
-
-Test plan is in progress
-
-|-
 | '''Native Task'''
 | Native Task<br/>
 | Zhong, Xiang
