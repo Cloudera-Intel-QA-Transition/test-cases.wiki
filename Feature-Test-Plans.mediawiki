@@ -39,20 +39,6 @@ Test plan is in progress.
 | <br/>
 | Test plan is in progress.<br/>
 |-
-| '''HAM'''<br/>
-| HAM based on SLURM + Lustre<br/>
-| 
-Kavali, Devaraj<br/>&nbsp;
-
-| Zhou, Yi / Hao, Xin<br/>
-| [[HAM-Test-Plan|Test Plan]]
-| 
-Have sent email to IEEL team, wait for their reply to finish test env setup
-
-Test plan in progress
-
-|Integration test env is setup yet. Test plan (Conf+Perf) is ready. Running test from ww33.1.
-|-
 | '''Native Task'''
 | Native Task<br/>
 | Zhong, Xiang
